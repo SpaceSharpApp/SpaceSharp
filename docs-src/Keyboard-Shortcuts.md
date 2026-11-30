@@ -12,7 +12,8 @@ About › **Keyboard shortcuts** (or F1 › Shortcuts) draws this list on your o
 | Mouse wheel, + and − | Zoom in or out |
 | Drag | Pan while zoomed in |
 | F5 | Rescan |
-| Ctrl+W | Close the scan and go back to the start screen |
+| Ctrl+W | Close the scan and go back to the start screen; with several tabs open, close the tab on screen |
+| Ctrl+Tab, Ctrl+Shift+Tab | Go to the next or the previous tab |
 | Esc | Stop a scan and go back to the start page; clear the filter; close the drawer |
 
 ## Select and act

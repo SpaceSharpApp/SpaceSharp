@@ -53,8 +53,11 @@ public class MftScannerTests
     [Fact]
     public void HiddenMetafilesAppearOnlyWhenAsked()
     {
-        FsNode root = Scan(Basic(), includeHidden: true);
-        Assert.Contains(root.Children, c => c.Name == "$MFT");
+        Assert.DoesNotContain(Scan(Basic()).Children, c => c.Name == "$MFT");
+
+        FsNode withHidden = Scan(Basic(), includeHidden: true);
+        Assert.Contains(withHidden.Children, c => c.Name == "$MFT");
+        Assert.Contains(withHidden.Children, c => c.Name == "Docs");   // and the ordinary folders are still there
     }
 
     [Theory]
@@ -193,11 +196,17 @@ public class MftScannerTests
         MftImage image = Basic();
         image.Put(A, image.FileRecord(A, 1, Docs, 2, "a.txt", size: 3000, allocated: 4096));   // Docs is sequence 1
         FsNode root = Scan(image);
-        Assert.DoesNotContain(Child(root, "Docs").Children, c => c.Name == "a.txt");
+        FsNode docs = Child(root, "Docs");
+        Assert.DoesNotContain(docs.Children, c => c.Name == "a.txt");
+        // Only that file is left out: its neighbor with the right parent sequence stays, and the totals are the neighbor's alone.
+        Assert.Equal(10, Child(docs, "b.bin").Size);
+        Assert.Equal(1, root.FileCount);
+        Assert.Equal(10, root.Size);
     }
 
-    [Fact]
-    public void HardLinkSizeCountedUnderTheSurvivingName()
+    /// <summary>The basic volume plus one 7000-byte file with two names: "primary.dat" in Other, listed first, and "second.dat" in Docs.</summary>
+    /// <returns>The image.</returns>
+    private static MftImage WithHardLink()
     {
         MftImage image = Basic();
         image.Put(Link, image.Record(Link, 1, flags: 1, baseRef: 0,
@@ -205,34 +214,58 @@ public class MftScannerTests
             MftImage.FileName(Other, 1, "primary.dat"),
             MftImage.FileName(Docs, 1, "second.dat"),
             MftImage.NonResidentData(0, 1, MftImage.Runs(new[] { (2L, 300L) }), 8192, 7000)));
+        return image;
+    }
 
-        FsNode root = Scan(image);
+    [Fact]
+    public void AHardLinksSizeIsCountedOnceUnderItsFirstName()
+    {
+        FsNode root = Scan(WithHardLink());
+
         FsNode primary = Child(Child(root, "Other"), "primary.dat");
         FsNode second = Child(Child(root, "Docs"), "second.dat");
         Assert.Equal(7000, primary.Size);
         Assert.False(primary.IsHardLinkDuplicate);
         Assert.True(second.IsHardLinkDuplicate);
-        Assert.Equal(0, second.Size);
-        Assert.Equal(7000, second.LinkedSize);
+        Assert.Equal(0, second.Size);                // the bytes are counted under the first name only
+        Assert.Equal(7000, second.LinkedSize);       // but the second name remembers what it points at
         Assert.Equal(3010 + 7000, root.Size);
+    }
 
-        // primary folder excluded
-        root = Scan(image, exclude: new[] { "Other" });
+    [Fact]
+    public void WhenTheFirstNamesFolderIsExcludedTheSizeMovesToTheNameThatIsLeft()
+    {
+        FsNode root = Scan(WithHardLink(), exclude: new[] { "Other" });
+
         Assert.DoesNotContain(root.Children, c => c.Name == "Other");
-        second = Child(Child(root, "Docs"), "second.dat");
+        FsNode second = Child(Child(root, "Docs"), "second.dat");
         Assert.False(second.IsHardLinkDuplicate);
         Assert.Equal(7000, second.Size);
         Assert.Equal(8192, second.Allocated);
-        Assert.Equal(3010 + 7000, root.Size);
+        Assert.Equal(3010 + 7000, root.Size);        // the file is still on the drive, so it is still counted
+    }
 
-        // primary name excluded
-        root = Scan(image, exclude: new[] { "primary.*" });
-        Assert.Equal(7000, Child(Child(root, "Docs"), "second.dat").Size);
+    [Fact]
+    public void WhenTheFirstNameItselfIsExcludedTheSizeMovesToTheNameThatIsLeft()
+    {
+        FsNode root = Scan(WithHardLink(), exclude: new[] { "primary.*" });
 
-        // secondary name excluded
-        root = Scan(image, exclude: new[] { "second.*" });
+        Assert.DoesNotContain(Child(root, "Other").Children, c => c.Name == "primary.dat");
+        FsNode second = Child(Child(root, "Docs"), "second.dat");
+        Assert.Equal(7000, second.Size);
+        Assert.False(second.IsHardLinkDuplicate);
+    }
+
+    [Fact]
+    public void ExcludingTheSecondNameLeavesTheFirstAsItWas()
+    {
+        FsNode root = Scan(WithHardLink(), exclude: new[] { "second.*" });
+
         Assert.DoesNotContain(Child(root, "Docs").Children, c => c.Name == "second.dat");
-        Assert.Equal(7000, Child(Child(root, "Other"), "primary.dat").Size);
+        FsNode primary = Child(Child(root, "Other"), "primary.dat");
+        Assert.Equal(7000, primary.Size);
+        Assert.False(primary.IsHardLinkDuplicate);
+        Assert.Equal(3010 + 7000, root.Size);
     }
 
     [Fact]
@@ -308,7 +341,8 @@ public class MftScannerTests
         image.Put(31, image.FileRecord(31, 1, Link, 1, "inside.bin", size: 4096, allocated: 4096));
         FsNode root = Scan(image);
         Assert.DoesNotContain(root.Children, c => c.Name == "Junction");
-        Assert.Equal(2, root.FileCount);
+        Assert.Equal(2, root.FileCount);   // a.txt and b.bin; inside.bin lives wherever the junction points and is not counted here
+        Assert.Equal(3010, root.Size);
     }
 
     [Fact]

@@ -1,0 +1,174 @@
+/* The saved-scan page, in the editor's own colors so it follows every VS Code theme. */
+body {
+    margin: 0;
+    padding: 0 20px 24px;
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+    color: var(--vscode-foreground);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 18px 0 14px;
+    background: var(--vscode-editor-background);
+    border-bottom: 1px solid var(--vscode-panel-border, var(--vscode-widget-border, transparent));
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 1.35em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#facts {
+    margin: 0;
+    color: var(--vscode-descriptionForeground);
+}
+
+#open {
+    padding: 6px 14px;
+    border: 1px solid var(--vscode-button-border, transparent);
+    border-radius: 4px;
+    color: var(--vscode-button-foreground);
+    background: var(--vscode-button-background);
+    font: inherit;
+    cursor: pointer;
+}
+
+#open:hover {
+    background: var(--vscode-button-hoverBackground);
+}
+
+#open:focus-visible,
+tr.opens:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: -1px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+}
+
+th {
+    position: sticky;
+    top: var(--head, 0);
+    padding: 8px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--vscode-descriptionForeground);
+    white-space: nowrap;
+}
+
+th:first-child {
+    text-align: left;
+}
+
+td {
+    padding: 4px 8px;
+    vertical-align: middle;
+}
+
+tr.opens {
+    cursor: pointer;
+}
+
+tbody tr:hover {
+    background: var(--vscode-list-hoverBackground);
+}
+
+td.name > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    overflow-wrap: anywhere;
+}
+
+td.name > div > .folder,
+td.name > div > .file {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.twist {
+    flex: none;
+    display: inline-block;
+    width: 16px;
+    color: var(--vscode-descriptionForeground);
+    transition: transform 0.12s ease;
+}
+
+tr.open > td.name > div > .twist {
+    transform: rotate(90deg);
+}
+
+.folder {
+    font-weight: 600;
+}
+
+.note {
+    flex: none;
+    margin-left: 10px;
+    font-size: 0.9em;
+    color: var(--vscode-descriptionForeground);
+}
+
+td.bar {
+    width: 18%;
+    min-width: 90px;
+}
+
+td.bar > div {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--vscode-editorWidget-border, rgba(128, 128, 128, 0.25));
+    overflow: hidden;
+}
+
+td.bar > div > div {
+    height: 100%;
+    border-radius: 3px;
+    background: #f5b82e;
+}
+
+td.number {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+td.strong {
+    font-weight: 600;
+}
+
+td.dim,
+tr.more td {
+    color: var(--vscode-descriptionForeground);
+}
+
+tr.waiting {
+    opacity: 0.6;
+}
+
+#problem {
+    margin-top: 24px;
+    color: var(--vscode-errorForeground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .twist {
+        transition: none;
+    }
+}

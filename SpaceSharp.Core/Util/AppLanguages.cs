@@ -12,6 +12,51 @@ public static class AppLanguages
     /// <summary>The Windows UI language.</summary>
     public static CultureInfo SystemCulture { get; } = CultureInfo.InstalledUICulture;
 
+    /// <summary>The strings stored under a culture's own name, without falling back to its parents.</summary>
+    /// <param name="culture">The culture to ask for.</param>
+    /// <returns>The resource set, or null when the build has no language file for the culture.</returns>
+    private static ResourceSet? OwnSet(CultureInfo culture)
+    {
+        try
+        {
+            return Strings.Manager.GetResourceSet(culture, createIfNotExists: true, tryParents: false);
+        }
+        catch (MissingManifestResourceException)
+        {
+            // No satellite assembly for this culture: it simply has no translation.
+            return null;
+        }
+    }
+
+    /// <summary>Whether the build has a language file for exactly this culture.</summary>
+    /// <remarks>
+    /// Asking the resource manager is not enough. Once a string has been looked up under a regional culture, "nb-NO" on a
+    /// Norwegian Windows or "fi-FI" on a Finnish one, the manager remembers the file it fell back to under that name as well,
+    /// and from then on answers as if the regional culture had a file. The remembered set is the very object of the culture
+    /// it came from, so a set that is also an ancestor's is a fallback and not a translation.
+    /// </remarks>
+    /// <param name="culture">A culture other than English.</param>
+    /// <returns>True when the culture's strings are its own; false when there are none or they are a parent's.</returns>
+    private static bool HasOwnTranslation(CultureInfo culture)
+    {
+        ResourceSet? own = OwnSet(culture);
+        if (own is null)
+        {
+            return false;
+        }
+
+        CultureInfo ancestor = culture;
+        while (!ancestor.Equals(CultureInfo.InvariantCulture))
+        {
+            ancestor = ancestor.Parent;
+            if (ReferenceEquals(own, OwnSet(ancestor)))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /// <summary>Every culture with a translation: English first, then reviewed, then machine translated, each by native name.</summary>
     /// <returns>A new list with English always present; the rest is whatever satellite resource files the build shipped.</returns>
     public static IReadOnlyList<CultureInfo> Available()
@@ -24,16 +69,9 @@ public static class AppLanguages
                 continue;
             }
 
-            try
+            if (HasOwnTranslation(culture))
             {
-                if (Strings.Manager.GetResourceSet(culture, createIfNotExists: true, tryParents: false) is not null)
-                {
-                    translated.Add(culture);
-                }
-            }
-            catch (System.Resources.MissingManifestResourceException)
-            {
-                // No satellite assembly for this culture: it simply has no translation.
+                translated.Add(culture);
             }
         }
 
@@ -55,16 +93,8 @@ public static class AppLanguages
             return false;
         }
 
-        try
-        {
-            ResourceSet? resources = Strings.Manager.GetResourceSet(culture, createIfNotExists: true, tryParents: false);
-            return string.Equals(resources?.GetString("Meta_MachineTranslated"), "true", StringComparison.OrdinalIgnoreCase);
-        }
-        catch (System.Resources.MissingManifestResourceException)
-        {
-            // A culture without a translation cannot be machine translated.
-            return false;
-        }
+        // A culture without a translation cannot be machine translated.
+        return string.Equals(OwnSet(culture)?.GetString("Meta_MachineTranslated"), "true", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>The culture in use.</summary>

@@ -46,6 +46,8 @@ CODEOWNERS text
 *.zip binary
 *.pdf binary
 *.sscan binary
+*.sharpmap binary
+*.vsix binary
 
 # Better hunk headers in diffs and blame ("@@ ... void ScanAsync()" instead of the nearest brace)
 *.cs diff=csharp

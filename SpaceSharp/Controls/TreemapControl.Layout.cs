@@ -281,44 +281,36 @@ public sealed partial class TreemapControl
     private CachedChildLayout ChildLayout(FsNode folder, Rect content)
     {
         IReadOnlyList<FsNode> allChildren = ChildrenOf(folder);
-        int cutoff;
-        if (!GroupSmall)
+        int cutoff = folder.IsGroup ? 0 : GroupCutoff(allChildren);
+        if (cutoff == 0)
         {
-            cutoff = allChildren.Count;
+            if (folder.IsGroup)
+            {
+                // Inside a group a member needs room to be read, not just seen, and the area is taken exactly: the remainder has
+                // the same pixels per byte as the group it is in, so at one zoom it stays closed instead of opening level after
+                // level on rounding luck.
+                double pixelsPerByte = content.Width * content.Height / Math.Max(1, folder.SizeFor(_measure));
+                cutoff = Grouping.Cutoff(allChildren, _measure, pixelsPerByte, Math.Max(VisibleArea, GroupMemberArea));
+            }
+            else
+            {
+                cutoff = Grouping.CutoffOnScreen(
+                    allChildren, _measure, folder.SizeFor(_measure), content.Width, content.Height, VisibleArea);
+            }
+
+            // Screen-based, so sticky on the way in: a layout already made with boxes keeps its cutoff while the zoom would only
+            // add more, and the remainder does the adding inside its own rectangle. Zooming back out below it lays out afresh, which
+            // lands on the same picture as before, since the same zoom gives the same cutoff.
+            if (!_liveKeepLayouts && _layoutCache.TryGetValue(folder, out CachedChildLayout? sticky) && sticky.Cutoff > 0 && cutoff >= sticky.Cutoff)
+            {
+                cutoff = sticky.Cutoff;
+            }
         }
-        else
+
+        // A group whose members are all too small to show lays out nothing; -1 keeps that cached.
+        if (cutoff == 0 && folder.IsGroup)
         {
-            cutoff = folder.IsGroup ? 0 : GroupCutoff(allChildren);
-            if (cutoff == 0)
-            {
-                if (folder.IsGroup)
-                {
-                    // Inside a group a member needs room to be read, not just seen, and the area is taken exactly: the remainder has
-                    // the same pixels per byte as the group it is in, so at one zoom it stays closed instead of opening level after
-                    // level on rounding luck.
-                    double pixelsPerByte = content.Width * content.Height / Math.Max(1, folder.SizeFor(_measure));
-                    cutoff = Grouping.Cutoff(allChildren, _measure, pixelsPerByte, Math.Max(VisibleArea, GroupMemberArea));
-                }
-                else
-                {
-                    cutoff = Grouping.CutoffOnScreen(
-                        allChildren, _measure, folder.SizeFor(_measure), content.Width, content.Height, VisibleArea);
-                }
-
-                // Screen-based, so sticky on the way in: a layout already made with boxes keeps its cutoff while the zoom would only
-                // add more, and the remainder does the adding inside its own rectangle. Zooming back out below it lays out afresh, which
-                // lands on the same picture as before, since the same zoom gives the same cutoff.
-                if (!_liveKeepLayouts && _layoutCache.TryGetValue(folder, out CachedChildLayout? sticky) && sticky.Cutoff > 0 && cutoff >= sticky.Cutoff)
-                {
-                    cutoff = sticky.Cutoff;
-                }
-            }
-
-            // A group whose members are all too small to show lays out nothing; -1 keeps that cached.
-            if (cutoff == 0 && folder.IsGroup)
-            {
-                cutoff = -1;
-            }
+            cutoff = -1;
         }
 
         double aspect = content.Height > 0 ? content.Width / content.Height : 0;

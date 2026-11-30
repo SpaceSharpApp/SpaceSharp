@@ -8,9 +8,9 @@
 - **The figures**: a row of tiles, each one number with a line under it and a small bar. Files (how many, in how many folders, and how many items sit directly inside); the share of the parent folder with its rank ("the largest of its 46 folders"); the share of the whole scan; and when it last changed, with the oldest change inside, or what happened since the compared scan when there is one.
 - **Notes**: a highlighted line when one thing holds most of the folder, with **Inspect it** to go straight to that item, and a line when the item is hard-linked or part of it could not be read.
 - **Where the space is**: the folder as one bar divided among its largest items, with the names on the widest parts, then a table of those items at any depth with a bar, size, share, how many files each holds and when it last changed. Six rows show at first and **Show all** opens the rest, up to eight; one last line sums everything else. Click a column heading (Folder or file, Size, Files, Changed) to sort by it, and again to flip the order.
-- **By type**: a bar divided among the kinds inside, then a line per kind with its color, file count, size and share, largest first; six kinds and then "n more". The heading carries the number of kinds and the median file size.
+- **By type**: a bar divided among the kinds inside, then a line per kind with its color, file count, size and share, largest first; six kinds and then "n more". The heading carries the number of kinds and the median file size. On a narrow window the file counts step aside so every name reads in full.
 - **By age**: the same for the four age bands, with the oldest change in the heading.
-- **Largest files**: the five biggest single files, each with the subfolder it sits in and when it changed, and its size.
+- **Largest files**: the five biggest single files, each with the subfolder it sits in and when it changed, and its size. A name too long for the card is shortened in the middle, so its start and its extension both show; hover for the full path.
 
 ## Moving around
 

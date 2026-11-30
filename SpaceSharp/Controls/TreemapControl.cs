@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using SpaceSharp.Models;
@@ -34,7 +35,7 @@ public sealed partial class TreemapControl : Panel
     {
         MapDensity.Sparse => BaseMinChildSize * 2,
         MapDensity.Dense => 2,
-        MapDensity.Maximum or MapDensity.Everything => 1,
+        MapDensity.Maximum => 1,
         _ => BaseMinChildSize
     };
 
@@ -193,6 +194,22 @@ public sealed partial class TreemapControl : Panel
     public event EventHandler<FsNode?>? SelectionChanged;
     /// <summary>Raised on the UI thread when a box is double-clicked, with its node; the window decides whether to zoom in or open it.</summary>
     public event EventHandler<FsNode>? NodeActivated;
+    /// <summary>Raised when a drag that started on a selected item has moved far enough to carry the selection, with its real files and folders.</summary>
+    public event EventHandler<IReadOnlyList<FsNode>>? CarryStarted;
+    /// <summary>Raised for every pointer move of a carry; the pointer is captured, so the positions go on outside the map.</summary>
+    public event EventHandler<PointerEventArgs>? CarryMoved;
+    /// <summary>Raised when a carry ends: with the release, for the window to see what is under it, or with null when the pointer was taken away.</summary>
+    public event EventHandler<PointerReleasedEventArgs?>? CarryEnded;
+    /// <summary>False turns carrying off, so a drag on a zoomed map always pans; the window sets it while nothing could take a drop.</summary>
+    public bool CanCarry { get; set; } = true;
+
+    private bool _carryArmed;
+    private bool _carrying;
+    private Point _carryStart;
+    private IPointer? _carryPointer;
+    /// <summary>The item pressed inside a multiple selection: the selection collapses to it on release unless the press became a carry.</summary>
+    private FsNode? _collapseOnRelease;
+
     /// <summary>Raised on the UI thread when <see cref="FocusedFolder"/> changes, after a layout or camera move.</summary>
     public event EventHandler? FocusChanged;
     /// <summary>Raised on the UI thread whenever the camera moves: wheel, pan, every animation frame, a new root or live snapshot.</summary>
@@ -488,7 +505,6 @@ public sealed partial class TreemapControl : Panel
     private bool _folderShowSizes = true;
     private bool _folderShowCounts;
 
-    private bool GroupSmall => _density != MapDensity.Everything;
     /// <summary>How small a box may get before its siblings are merged into a group; see <see cref="MapDensity"/>. A change re-lays out.</summary>
     public MapDensity Density
     {

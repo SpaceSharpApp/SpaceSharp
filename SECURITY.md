@@ -17,7 +17,7 @@ Three things read more than metadata, and each only when you start it. **Find du
 **Writing.** It writes only to places under your own profile:
 
 - `%AppData%\SpaceSharp\settings.json`: settings, including the choices on Settings › Accessibility and, if you entered one, your supporter key.
-- `%LocalAppData%\SpaceSharp\scans`: the last scan of each drive, so the map reopens without rescanning. These `.sscan` files are gzip-compressed and contain the full paths, sizes and dates of what was scanned, nothing else. Settings › Behavior › Keep saved scans for controls how long they are kept (the default is 3 months); the start screen can delete one, and deleting the folder removes the whole record. A scan you save or export yourself (Ctrl+S, Export) goes where you choose and nowhere else.
+- `%LocalAppData%\SpaceSharp\scans`: the last scan of each drive, so the map reopens without rescanning. These `.sharpmap` files are gzip-compressed and contain the full paths, sizes and dates of what was scanned, nothing else. Settings › Behavior › Keep saved scans for controls how long they are kept (the default is 3 months); the start screen can delete one, and deleting the folder removes the whole record. A scan you save or export yourself (Ctrl+S, Export) goes where you choose and nowhere else.
 - `%LocalAppData%\SpaceSharp\palettes`: custom palettes, with an example file and a short README the first time.
 - `%LocalAppData%\SpaceSharp\achievements.json`: which achievements are unlocked and when.
 - `%LocalAppData%\SpaceSharp\instance.lock`: an empty file held open while the app runs, so a second launch can find the first.

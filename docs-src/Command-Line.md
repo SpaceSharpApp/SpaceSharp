@@ -5,9 +5,9 @@
 | `SpaceSharp.exe` | Starts normally, on the start screen |
 | `SpaceSharp.exe D:\` | Scans a drive or folder right away |
 | `SpaceSharp.exe --scan D:\` | The same, explicit |
-| `SpaceSharp.exe scan.sscan` | Opens a saved scan |
-| `SpaceSharp.exe --open scan.sscan` | The same, explicit |
-| `SpaceSharp.exe --compare old.sscan D:\` | Scans `D:\` and compares it with a saved scan, opening the Changes view |
+| `SpaceSharp.exe scan.sharpmap` | Opens a saved scan |
+| `SpaceSharp.exe --open scan.sharpmap` | The same, explicit |
+| `SpaceSharp.exe --compare old.sharpmap D:\` | Scans `D:\` and compares it with a saved scan, opening the Changes view |
 | `SpaceSharp.exe --help` | Prints this list (`-h` and `/?` work too) |
 
 **One window.** SpaceSharp runs one instance per session. A second launch hands its arguments to the running window over a local named pipe and exits, so `SpaceSharp.exe D:\` from Explorer's right-click entry or a script scans in the window you already have open.

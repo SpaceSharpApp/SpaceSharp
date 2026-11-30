@@ -201,6 +201,7 @@ public partial class MainWindow
         Treemap.ClearSelection();
         Treemap.Root = null;
         _root = null;
+        PruneBasket();
         _duplicateRoot = null;
         _duplicateResult = null;
         _scanRoot = null;
@@ -216,11 +217,13 @@ public partial class MainWindow
         FolderTreeView.DropRows();
         RefreshTopList();
         BuildRecentScans();
+        BuildDrives();
         UpdateNavigation();
         UpdateScanStatus();
         ApplyView();
         RefreshInsights();
+        BuildTabs();
     }
 
-    private void CloseScan_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => CloseScan();
+    private void CloseScan_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => CloseTab(_tab);
 }

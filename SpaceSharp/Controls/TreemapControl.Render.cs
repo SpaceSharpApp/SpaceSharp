@@ -363,10 +363,11 @@ public sealed partial class TreemapControl
     private static readonly ImmutableSolidColorBrush GlyphBrushLight = new(Color.FromArgb(0xD8, 0xFF, 0xFF, 0xFF));
     private static Geometry? _fileGlyph;
 
-    /// <summary>The Modern file label: the file's icon, its name, and its size and date, centered, each line dropped as the box runs out of
-    /// room. The text follows the box: three quarters of the label size in a small box, the label size from 110 px, and growing again
-    /// from 220 px to almost twice the size in a box that fills the window, so zooming in makes the labels larger and zooming out
-    /// brings them back.</summary>
+    /// <summary>The Modern file label: the file's icon, its name, and its size and date, centered. Nothing in it is cut off: a name that
+    /// is too wide goes over up to three lines, the size and the date are each shown whole or not at all, and only a name too long
+    /// for its lines is shortened, from the middle, in a box wide enough for that to say something. The text follows the box: three
+    /// quarters of the label size in a small box, the label size from 110 px, and growing again from 220 px to almost twice the size
+    /// in a box that fills the window, so zooming in makes the labels larger and zooming out brings them back.</summary>
     /// <param name="dc">The map layer's drawing context.</param>
     /// <param name="item">The file box.</param>
     /// <param name="box">The box's visible rectangle.</param>
@@ -386,29 +387,48 @@ public sealed partial class TreemapControl
             return;
         }
 
-        // The icon grows less than the text: Windows hands out 32 px icons, and past half again that size they blur.
-        double iconSize = Math.Clamp(Math.Round(side / 4), 16, Math.Round(FileIcons.PixelSize * (1 + growth * 0.5)));
-        string sizeText = SizeLabel(node.SizeFor(_measure));
-        string? dateText = node.IsGroup ? node.FileCount > 0 ? Strings.Format("Group_FilesCount", node.FileCount) : null
-            : _fileShowDates && node.LastWriteUtc > DateTime.MinValue ? node.LastWriteUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture) : null;   // date and time to the minute
-        string? facts = _fileShowSizes ? dateText is null ? sizeText : sizeText + "  ·  " + dateText : null;
-
-        // What fits, from the top: icon, name, facts on one line, facts on two lines.
-        bool showIcon = _showFileIcons && !node.IsGroup && box.Height >= iconSize + lineHeight * 2 + 10 && box.Width >= 56 * scale;
-        bool showFacts = facts is not null && box.Height >= lineHeight * 2 + 4 + (showIcon ? iconSize + 4 : 0);
-        bool factsFit = facts is null || MeasureWidth(facts, fontSize) <= box.Width - 8;
-        bool twoFactLines = showFacts && dateText is not null && !factsFit && box.Height >= lineHeight * 3 + 6 + (showIcon ? iconSize + 4 : 0);
-        if (showFacts && dateText is not null && !factsFit && !twoFactLines)
-        {
-            // No room for the date beside or under the size: the size alone, whole, beats a date cut in half.
-            facts = sizeText;
-        }
-        int lines = 1 + (showFacts ? twoFactLines ? 2 : 1 : 0);
-        double stackHeight = lines * lineHeight + (showIcon ? iconSize + 4 : 0);
-        double top = box.Y + (box.Height - stackHeight) / 2;
+        // Measured at the size and width the lines are drawn at: quarter points, and the width in 4 px steps so a moving map reuses its lines.
+        double drawSize = Math.Round(fontSize * 4) / 4;
         double textLeft = box.X + 4;
         double textWidth = box.Width - 8;
+        double fitWidth = Math.Floor(textWidth / 4) * 4;
 
+        // The icon grows less than the text: Windows hands out 32 px icons, and past half again that size they blur.
+        double iconSize = Math.Clamp(Math.Round(side / 4), 16, Math.Round(FileIcons.PixelSize * (1 + growth * 0.5)));
+        bool showIcon = _showFileIcons && !node.IsGroup && box.Height >= iconSize + lineHeight * 2 + 10 && box.Width >= 56 * scale;
+        double iconHeight = showIcon ? iconSize + 4 : 0;
+
+        // The facts under the name: size and date on one line when both fit, else each on its own line if it fits whole and there is room.
+        _factLines.Clear();
+        if (_fileShowSizes && box.Height >= lineHeight * 2 + 4 + iconHeight)
+        {
+            string sizeText = SizeLabel(node.SizeFor(_measure));
+            string? dateText = ModernDateText(node);
+            string together = dateText is null ? sizeText : sizeText + "  ·  " + dateText;
+            if (TextWidth(together, _normalFace, drawSize) <= fitWidth)
+            {
+                _factLines.Add(together);
+            }
+            else
+            {
+                if (dateText is not null && TextWidth(sizeText, _normalFace, drawSize) <= fitWidth)
+                {
+                    _factLines.Add(sizeText);
+                }
+                bool roomForDate = box.Height >= lineHeight * (2 + _factLines.Count) + 6 + iconHeight;
+                if (dateText is not null && roomForDate && TextWidth(dateText, _normalFace, drawSize) <= fitWidth)
+                {
+                    _factLines.Add(dateText);
+                }
+            }
+        }
+
+        Typeface nameFace = node.IsGroup ? _normalFace : _headerFace;
+        int roomForName = (int)((box.Height - 4 - iconHeight - _factLines.Count * lineHeight) / lineHeight);
+        string[] nameLines = NameLines(node.Name, nameFace, drawSize, fitWidth, Math.Clamp(roomForName, 1, MaxNameLines));
+
+        double stackHeight = (nameLines.Length + _factLines.Count) * lineHeight + iconHeight;
+        double top = box.Y + (box.Height - stackHeight) / 2;
         if (showIcon)
         {
             double iconLeft = Math.Round(box.X + (box.Width - iconSize) / 2);
@@ -425,25 +445,84 @@ public sealed partial class TreemapControl
                     DrawFileGlyph(dc, iconRect, textBrush);
                 }
             }
-            top += iconSize + 4;
+            top += iconHeight;
         }
 
-        Typeface nameFace = node.IsGroup ? _normalFace : _headerFace;
-        DrawLabel(dc, node.Name, nameFace, textBrush, textLeft, top, textWidth, TextAlignment.Center, fontSize / _labelScale);
-        top += lineHeight;
-        if (!showFacts)
+        foreach (string line in nameLines)
         {
-            return;
+            DrawLabel(dc, line, nameFace, textBrush, textLeft, top, textWidth, TextAlignment.Center, fontSize / _labelScale);
+            top += lineHeight;
         }
-        if (twoFactLines)
+        foreach (string line in _factLines)
         {
-            DrawLabel(dc, sizeText, _normalFace, textBrush, textLeft, top, textWidth, TextAlignment.Center, fontSize / _labelScale);
-            DrawLabel(dc, dateText!, _normalFace, textBrush, textLeft, top + lineHeight, textWidth, TextAlignment.Center, fontSize / _labelScale);
+            DrawLabel(dc, line, _normalFace, textBrush, textLeft, top, textWidth, TextAlignment.Center, fontSize / _labelScale);
+            top += lineHeight;
+        }
+    }
+
+    /// <summary>The most lines a file's name is spread over.</summary>
+    private const int MaxNameLines = 3;
+    /// <summary>A name shortened from the middle must keep at least this many characters, the mark included, or it is left out: "U…e" names nothing.</summary>
+    private const int MinShortenedName = 9;
+    /// <summary>The fact lines of the label being drawn; reused, since the map draws one label at a time.</summary>
+    private readonly List<string> _factLines = new(2);
+    /// <summary>How each name was broken for a typeface, font size, width and number of lines; an empty array is a name that is not shown.</summary>
+    private readonly Dictionary<(string Name, Typeface Face, double Size, double Width, int Lines), string[]> _nameLines = new();
+
+    /// <summary>The line under the size: a file's date and time to the minute when dates are shown, a group's file count.</summary>
+    /// <param name="node">The file or group.</param>
+    /// <returns>The text, or null when there is none to show.</returns>
+    private string? ModernDateText(FsNode node)
+    {
+        if (node.IsGroup)
+        {
+            return node.FileCount > 0 ? Strings.Format("Group_FilesCount", node.FileCount) : null;
+        }
+        return _fileShowDates && node.LastWriteUtc > DateTime.MinValue ? node.LastWriteUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture) : null;
+    }
+
+    /// <summary>A name as the lines it is drawn in: whole on one line, whole over several, shortened from the middle, or not at all.</summary>
+    /// <param name="name">The file's or group's name.</param>
+    /// <param name="face">The typeface it is drawn in.</param>
+    /// <param name="fontSize">The font size it is drawn at.</param>
+    /// <param name="width">The width a line may take.</param>
+    /// <param name="maxLines">How many lines there is room for, 1 to <see cref="MaxNameLines"/>.</param>
+    /// <returns>The lines, each of which fits; none when the box is too narrow to say anything of the name.</returns>
+    private string[] NameLines(string name, Typeface face, double fontSize, double width, int maxLines)
+    {
+        double fullWidth = TextWidth(name, face, fontSize);
+        if (fullWidth <= width)
+        {
+            // The common case allocates nothing new once the one-line array is cached.
+            maxLines = 1;
+        }
+        (string, Typeface, double, double, int) key = (name, face, fontSize, width, maxLines);
+        if (_nameLines.TryGetValue(key, out string[]? lines))
+        {
+            return lines;
+        }
+        if (_nameLines.Count >= MaxCachedTexts)
+        {
+            _nameLines.Clear();
+        }
+
+        bool Fits(string line) => TextWidth(line, face, fontSize) <= width;
+        if (fullWidth <= width)
+        {
+            lines = new[] { name };
         }
         else
         {
-            DrawLabel(dc, facts!, _normalFace, textBrush, textLeft, top, textWidth, TextAlignment.Center, fontSize / _labelScale);
+            int guess = (int)(name.Length * width / fullWidth);
+            lines = LabelWrap.Split(name, maxLines, Fits, guess);
+            if (lines is null)
+            {
+                string shortened = MiddleEllipsis.Shorten(name, Fits);
+                lines = shortened.Length >= MinShortenedName ? new[] { shortened } : Array.Empty<string>();
+            }
         }
+        _nameLines[key] = lines;
+        return lines;
     }
 
     /// <summary>The width of a line of label text at a given font size.</summary>
@@ -797,11 +876,12 @@ public sealed partial class TreemapControl
         return bitmap;
     }
 
-    /// <summary>Paints the overlay layer: a white frame with a dark outline around the hovered box (unless it is selected) and a <see
+    /// <summary>Paints the overlay layer: the gray veil over set-aside boxes, a white frame with a dark outline around the hovered box (unless it is selected) and a <see
     /// cref="HighlightColor"/> frame around every selected box that is laid out.</summary>
     /// <param name="dc">The overlay layer's drawing context.</param>
     private void DrawOverlayLayer(DrawingContext dc)
     {
+        DrawAside(dc);
         if (!_snapshotting && _hoveredNode is not null && !_selection.Contains(_hoveredNode) &&
             _index.TryGetValue(_hoveredNode, out TreemapItem hovered))
         {

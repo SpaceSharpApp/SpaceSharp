@@ -93,6 +93,11 @@ internal sealed class AppSettings
     public bool AnimateZoom { get; set; } = true;
     /// <summary>True draws the map while a folder walk runs; file-table scans never draw live.</summary>
     public bool LiveMap { get; set; } = true;
+    /// <summary>True shows moving boxes in the map's place while a file-table scan has nothing to draw; false shows a still, dotted background.</summary>
+    public bool ScanAnimation { get; set; } = true;
+    /// <summary>The app version whose Visual Studio Code extension was last installed from Settings; empty when it never was. A
+    /// record of what was done, not a preference, so a reset leaves it.</summary>
+    public string VsCodeExtensionVersion { get; set; } = string.Empty;
     /// <summary>Where the scanning card sits over the map: "BottomRight", "BottomLeft", "TopRight", "TopLeft" or "Center".</summary>
     public string ScanCardPlace { get; set; } = "BottomRight";
     /// <summary>The minimap shown while the map is zoomed in: a card in a corner ("BottomLeft", "BottomRight", "TopLeft", "TopRight"),
@@ -137,9 +142,10 @@ internal sealed class AppSettings
         get; set;
     }                     // null = detect
     // Treemap options
-    /// <summary>How small a box may get before its siblings are grouped: "Sparse", "Normal", "Dense", "Maximum" or "Everything".</summary>
+    /// <summary>How small a box may get before its siblings are grouped: "Sparse", "Normal", "Dense" or "Maximum".</summary>
     public string Density { get; set; } = "Dense";
-    /// <summary>The density to return to when "Everything" is switched off again; null when it was never switched on.</summary>
+    /// <summary>Only read from settings saved before 3.0, where it held the density to return to from "Everything" (no grouping);
+    /// <see cref="LeaveRetiredDensity"/> uses it once and clears it.</summary>
     public string? DensityBeforeEverything
     {
         get; set;
@@ -164,9 +170,9 @@ internal sealed class AppSettings
     /// <summary>Pillow: how far the shadow reaches in from the edge, in percent from 0 to 100.</summary>
     public int PillowSoftness { get; set; } = 45;
     /// <summary>Sheen: the strength of the light in percent, 0 to 100.</summary>
-    public int SheenStrength { get; set; } = 44;
+    public int SheenStrength { get; set; } = 45;
     /// <summary>Sheen: how far down a file the light reaches, in percent from 0 to 100.</summary>
-    public int SheenSpread { get; set; } = 78;
+    public int SheenSpread { get; set; } = 80;
     /// <summary>Layers: how far files stand off their folder, in percent from 0 to 100.</summary>
     public int LayerLift { get; set; } = 50;
     /// <summary>Layers: true draws each folder as a shallow tray.</summary>
@@ -174,9 +180,9 @@ internal sealed class AppSettings
     /// <summary>Side light: the strength of the slope in percent, 0 to 100.</summary>
     public int SideStrength { get; set; } = 55;
     /// <summary>The tone of shaded files in percent, 0 to 100, where 50 leaves the palette color unchanged; folder colors are never affected.</summary>
-    public int Brightness { get; set; } = 52;
+    public int Brightness { get; set; } = 50;
     /// <summary>How much shading survives each nesting level, in percent from 0 to 100.</summary>
-    public int ShadingScale { get; set; } = 68;
+    public int ShadingScale { get; set; } = 70;
     /// <summary>The cushion switch of versions before 2.9, read once so that a map that was shaded stays shaded; never written.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool CushionEnabled
@@ -325,6 +331,7 @@ internal sealed class AppSettings
         MergeChains = defaults.MergeChains;
         AnimateZoom = defaults.AnimateZoom;
         LiveMap = defaults.LiveMap;
+        ScanAnimation = defaults.ScanAnimation;
         ScanCardPlace = defaults.ScanCardPlace;
         MinimapPlace = defaults.MinimapPlace;
         MinimapLevels = defaults.MinimapLevels;
@@ -401,6 +408,17 @@ internal sealed class AppSettings
         FileTextColor = defaults.FileTextColor;
     }
 
+    /// <summary>Moves settings off the "Everything" density, which 3.0 removed: back to the density used before it, or to Maximum.</summary>
+    public void LeaveRetiredDensity()
+    {
+        if (string.Equals(Density, "Everything", StringComparison.OrdinalIgnoreCase))
+        {
+            bool usable = DensityBeforeEverything is "Sparse" or "Normal" or "Dense" or "Maximum";
+            Density = usable ? DensityBeforeEverything! : "Maximum";
+        }
+        DensityBeforeEverything = null;
+    }
+
     /// <summary>Moves settings off the two Color-blind safe palettes, which 2.11 replaced with a color vision setting that adjusts every
     /// palette: the theme goes back to its default palette, and the setting is turned on for the most common deficiency unless one is
     /// already chosen.</summary>
@@ -455,6 +473,7 @@ internal sealed class AppSettings
                 }
                 loaded.CushionEnabled = false;
                 loaded.LeaveRetiredPalettes();
+                loaded.LeaveRetiredDensity();
 
                 return loaded;
             }

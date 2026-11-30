@@ -2,6 +2,7 @@ using SpaceSharp.Models;
 
 namespace SpaceSharp.Tests;
 
+/// <summary>The tree's node: paths, totals summed up the tree, removing and replacing parts, free space, and finding things in it.</summary>
 public class FsNodeTests
 {
     private static FsNode SampleTree()
@@ -40,16 +41,61 @@ public class FsNodeTests
     }
 
     [Fact]
-    public void RescannedFolderTakesItsPlaceInThePath()
+    public void ARescannedFolderTakesTheOldOnesPlaceNameAndPath()
     {
         FsNode root = SampleTree();
         FsNode old = root.Children.Single(c => c.Name == "Videos");
-        FsNode fresh = TestTree.Dir(@"C:\Videos");
+        FsNode fresh = TestTree.Dir(@"C:\Videos");   // a rescan's root is named by its full path
         TestTree.File(fresh, "c.avi", 700);
         TestTree.Finish(fresh);
+
         root.ReplaceChild(old, fresh, SizeMeasure.FileSize);
+
+        Assert.Same(root, fresh.Parent);
+        Assert.Null(old.Parent);
+        Assert.Contains(fresh, root.Children);
+        Assert.DoesNotContain(old, root.Children);
         Assert.Equal("Videos", fresh.Name);
         Assert.Equal(@"C:\Videos\c.avi", fresh.Children[0].FullPath);
+    }
+
+    [Fact]
+    public void ARescannedFolderUpdatesEveryAncestorsTotalsAndOrder()
+    {
+        // The sample tree with one more folder, two levels down: C:\Docs\Inner holding 5 bytes.
+        FsNode root = SampleTree();
+        FsNode docs = root.Children.Single(c => c.Name == "Docs");
+        FsNode inner = TestTree.Dir("Inner", docs);
+        TestTree.File(inner, "small.txt", 5);
+        TestTree.Finish(root);
+        root.AddFreeSpace(1000);
+        FsNode fresh = TestTree.Dir(@"C:\Docs\Inner");
+        TestTree.File(fresh, "one.bin", 800, allocated: 1024, modified: new DateTime(2026, 6, 1, 0, 0, 0, DateTimeKind.Utc));
+        TestTree.File(fresh, "two.bin", 100);
+        TestTree.Finish(fresh);
+
+        docs.ReplaceChild(inner, fresh, SizeMeasure.FileSize);
+
+        // Inner went from 5 bytes in one file to 900 in two: Docs and the root both follow.
+        Assert.Equal(50 + 900, docs.Size);
+        Assert.Equal(50 + 1024 + 100, docs.Allocated);
+        Assert.Equal(1 + 2, docs.FileCount);
+        Assert.Equal(1000 + 500 + 950 + 10, root.Size);
+        Assert.Equal(2 + 3 + 1, root.FileCount);
+        Assert.Equal(new DateTime(2026, 6, 1, 0, 0, 0, DateTimeKind.Utc), root.LastWriteUtc);
+        // Docs is now larger than Videos, and Inner larger than notes.txt; free space stays the largest.
+        Assert.Same(root.FreeSpaceNode, root.Children[0]);
+        Assert.Equal(new[] { "Docs", "Videos", "readme.md" }, root.Children.Skip(1).Select(c => c.Name));
+        Assert.Equal(new[] { "Inner", "notes.txt" }, docs.Children.Select(c => c.Name));
+    }
+
+    [Fact]
+    public void ReplacingANodeThatIsNotAChildThrows()
+    {
+        FsNode root = SampleTree();
+        FsNode stranger = TestTree.Dir("Stranger");
+
+        Assert.Throws<InvalidOperationException>(() => root.ReplaceChild(stranger, TestTree.Dir("New"), SizeMeasure.FileSize));
     }
 
     [Fact]

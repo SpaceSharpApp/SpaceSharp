@@ -32,10 +32,12 @@ public class MiddleEllipsisTests
         const string name = "a_rather_long_file_name_with_no_spaces.tar.gz";
         string shortened = MiddleEllipsis.Shorten(name, UpTo(room));
 
+        // One place goes to the mark; the rest is split between the start and the end, and the start gets the odd one.
+        int kept = room - 1;
+        int fromTheEnd = kept / 2;
+        int fromTheStart = kept - fromTheEnd;
+        Assert.Equal(name[..fromTheStart] + MiddleEllipsis.Mark + name[^fromTheEnd..], shortened);
         Assert.Equal(room, shortened.Length);
-        Assert.Contains(MiddleEllipsis.Mark, shortened);
-        Assert.StartsWith(name[..((room - 1 + 1) / 2)], shortened);
-        Assert.EndsWith(name[^((room - 1) / 2)..], shortened);
     }
 
     [Fact]

@@ -164,7 +164,7 @@
   <data name="Dialog_SaveScan" xml:space="preserve"><value>Taramayı kaydet</value></data>
   <data name="Dialog_ScanFailed" xml:space="preserve"><value>Tarama başarısız</value></data>
   <data name="Dialog_OutOfMemory32" xml:space="preserve"><value>32 bit derleme, tarama bitmeden belleği tüketti. Bilgisayarda ne kadar RAM olursa olsun 32 bit bir işlem yalnızca birkaç gigabayt adresleyebilir; bu kadar çok dosya içeren bir sürücü için 64 bit derleme (SpaceSharp-win-x64) gerekir.</value></data>
-  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp taraması (*.sscan)|*.sscan</value></data>
+  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp taraması (*.sharpmap)|*.sharpmap;*.sscan</value></data>
   <data name="Drive_Free" xml:space="preserve"><value>{0} boş</value></data>
   <data name="Drive_UsedOf" xml:space="preserve"><value>{1} alanın {0} kadarı kullanılıyor · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Yerel Disk</value></data>
@@ -226,7 +226,6 @@
   <data name="Key_Copy" xml:space="preserve"><value>Seçili yolları kopyala</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Seçili öğeyi Geri Dönüşüm Kutusu'na taşı</value></data>
   <data name="Key_Filter" xml:space="preserve"><value>Haritayı filtrele</value></data>
-  <data name="Key_Grouping" xml:space="preserve"><value>Yoğunluğu Her şey (gruplama yok) seçeneğine geçir ve geri al</value></data>
   <data name="Key_Inspect" xml:space="preserve"><value>Seçimi incele</value></data>
   <data name="Key_NextColor" xml:space="preserve"><value>Sonraki renk modu</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Kaydedilmiş bir tarama aç</value></data>
@@ -722,7 +721,7 @@
   <data name="Settings_Treemap" xml:space="preserve"><value>Ağaç haritası</value></data>
   <data name="Settings_Treemap_Desc" xml:space="preserve"><value>Bunların hiçbiri zorunlu değil ama haritanın nasıl okunduğunu değiştirirler.</value></data>
   <data name="Treemap_Density" xml:space="preserve"><value>Yoğunluk</value></data>
-  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Harita, küçük öğeleri tek bir "312 dosya" kutusunda gruplamadan ya da dışarıda bırakmadan önce kaç tanesini çizer. Seyrek sakindir, En yüksek yalnızca en ufakları gruplar, Her şey hiç gruplamaz. Kısayol: G, Her şey'e geçer ve geri döner.</value></data>
+  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Harita, küçük öğeleri tek bir "312 dosya" kutusunda gruplamadan ya da dışarıda bırakmadan önce kaç tanesini çizer. Seyrek sakindir, En yüksek yalnızca en ufakları gruplar.</value></data>
   <data name="Density_Sparse" xml:space="preserve"><value>Seyrek</value></data>
   <data name="Density_Normal" xml:space="preserve"><value>Normal</value></data>
   <data name="Density_Dense" xml:space="preserve"><value>Yoğun</value></data>
@@ -748,7 +747,6 @@
   <data name="Treemap_ShowDates" xml:space="preserve"><value>Tarihleri göster</value></data>
   <data name="Treemap_ShowCounts" xml:space="preserve"><value>Dosya sayılarını göster</value></data>
   <data name="Group_FilesCount" xml:space="preserve"><value>{0:N0} dosya</value></data>
-  <data name="Density_Everything" xml:space="preserve"><value>Her şey (gruplama yok)</value></data>
   <data name="Status_Density" xml:space="preserve"><value>Yoğunluk: {0}</value></data>
   <data name="SettingsTab_General" xml:space="preserve"><value>Genel</value></data>
   <data name="SettingsTab_Appearance" xml:space="preserve"><value>Görünüm</value></data>
@@ -979,7 +977,7 @@
   <data name="Palette_NoCustom" xml:space="preserve"><value>Henüz kendi paletiniz yok. Yeni palet… düzenleyicide bir tane oluşturur; palet klasörü JSON dosyalarını da alır (Ayarlar › Görünüm).</value></data>
   <data name="Palette_SwitchesTheme" xml:space="preserve"><value>Bunlardan birini seçmek {0} temaya geçirir</value></data>
   <data name="Palette_CustomAbout" xml:space="preserve"><value>Palet klasörünüzden · {0}</value></data>
-  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Gri üzerinde yumuşak renkler; varsayılan</value></data>
+  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Gri üzerinde yumuşak renkler</value></data>
   <data name="PaletteAbout_Ocean" xml:space="preserve"><value>Maviler ve turkuazlar</value></data>
   <data name="PaletteAbout_Sunset" xml:space="preserve"><value>Kırmızıdan altın üzerinden eriğe</value></data>
   <data name="PaletteAbout_Forest" xml:space="preserve"><value>Yeşiller, yosun ve kabuk</value></data>
@@ -989,8 +987,8 @@
   <data name="PaletteAbout_Twilight" xml:space="preserve"><value>Çivit, mor ve biraz pembe</value></data>
   <data name="PaletteAbout_Copper" xml:space="preserve"><value>Bakır, pirinç, zeytin ve pas</value></data>
   <data name="PaletteAbout_Prism" xml:space="preserve"><value>Tayf tam gücünde</value></data>
-  <data name="PaletteAbout_Monochrome" xml:space="preserve"><value>Griler, vurgu için kehribar</value></data>
-  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Her rengin yumuşak tonları; açık temanın varsayılanı</value></data>
+  <data name="PaletteAbout_Canyon" xml:space="preserve"><value>Kızıl kaya, adaçayı, turkuaz ve kum</value></data>
+  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Her rengin yumuşak tonları</value></data>
   <data name="PaletteAbout_Paper" xml:space="preserve"><value>Kâğıt üzerinde solmuş tonlar</value></data>
   <data name="PaletteAbout_Candy" xml:space="preserve"><value>Tatlı ve parlak</value></data>
   <data name="PaletteAbout_Nordic" xml:space="preserve"><value>Nord renkleri, kırağı ve kuzey ışıkları</value></data>
@@ -1315,6 +1313,12 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Ach_NewestFirst" xml:space="preserve"><value>En yeniler önce</value></data>
   <data name="Ach_StillOut" xml:space="preserve"><value>Hâlâ bulunmayı bekleyenler</value></data>
   <data name="Ach_StillOutHint" xml:space="preserve"><value>İpucu için birine tıklayın. Sonuncusu olan {0}, {1} temasıyla birlikte gelir.</value></data>
+  <data name="AchGroup_BetweenScans" xml:space="preserve"><value>İki tarama arasında</value></data>
+  <data name="AchGroup_Scanning" xml:space="preserve"><value>Tarama</value></data>
+  <data name="AchGroup_Finds" xml:space="preserve"><value>Bir taramanın buldukları</value></data>
+  <data name="AchGroup_CleaningUp" xml:space="preserve"><value>Temizlik</value></data>
+  <data name="AchGroup_AroundTheApp" xml:space="preserve"><value>Uygulamanın içinde</value></data>
+  <data name="AchGroup_Last" xml:space="preserve"><value>Sonuncusu</value></data>
   <data name="Ach_NoneYet" xml:space="preserve"><value>Henüz yok. Uygulamayı kullandıkça ortaya çıkarlar.</value></data>
   <data name="Ach_AllFound" xml:space="preserve"><value>Bulunacak bir şey kalmadı.</value></data>
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Kilitli. Nasıl kazanıldığı, kazanana kadar sır olarak kalır.</value></data>
@@ -1518,7 +1522,7 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Scan_Stop" xml:space="preserve"><value>Durdur</value></data>
   <data name="Scan_StopTip" xml:space="preserve"><value>Taramayı durdur ve başlangıç sayfasına dön; şimdiye kadar okunanlar atılır (Esc)</value></data>
   <data name="Settings_ScanCard" xml:space="preserve"><value>Tarama kartı</value></data>
-  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Tarama sürerken ilerleme kartının durduğu yer. Ya da kartı haritanın bir köşesine sürükleyin.</value></data>
+  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Tarama sürerken ilerleme kartının durduğu yer. Ya da kartı haritanın bir köşesine veya ortasına sürükleyin.</value></data>
   <data name="Settings_Minimap" xml:space="preserve"><value>Mini harita</value></data>
   <data name="Settings_Minimap_Desc" xml:space="preserve"><value>Yakınlaştırılmışken: haritanın bir köşesinde, taramadaki en büyük klasörlerin küçük ve sade bir görüntüsü ve bulunduğunuz yeri gösteren bir kutu. Taşımak için içine tıklayın veya sürükleyin. Ya da kenar işaretleri: haritanın kenarlarında hiçbir şeyi örtmeyen iki ince çubuk. Gizlemek için görüntüye sağ tıklayın.</value></data>
   <data name="Settings_MinimapLevels" xml:space="preserve"><value>Mini harita düzeyleri</value></data>
@@ -1552,4 +1556,47 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Destekçiler</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp ücretsizdir ve ücretsiz kalacaktır. Bu kişiler bir [destekçi anahtarı](https://spacesharp.app/supporter/) alarak katkıda bulundu:</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp ücretsizdir ve ücretsiz kalacaktır. [Destekçi anahtarı](https://spacesharp.app/supporter/) teşekkür etmenin bir yoludur ve adınızı buraya ekler.</value></data>
+  <data name="Tip_LargestHere" xml:space="preserve"><value>Buradaki {0:N0} dosyanın en büyüğü</value></data>
+  <data name="Tip_GrewSince" xml:space="preserve"><value>Son taramadan bu yana {0} büyüdü</value></data>
+  <data name="Tip_ShrankSince" xml:space="preserve"><value>Son taramadan bu yana {0} küçüldü</value></data>
+  <data name="Tip_UnchangedSince" xml:space="preserve"><value>Son taramadan bu yana değişmedi</value></data>
+  <data name="Tip_HintZoom" xml:space="preserve"><value>Yakınlaştırmak için çift tıklayın</value></data>
+  <data name="Tip_HintZoomFolder" xml:space="preserve"><value>Klasörüne gitmek için çift tıklayın</value></data>
+  <data name="Tip_HintInspect" xml:space="preserve"><value>İncelemek için {0}</value></data>
+  <data name="Tip_HintMenu" xml:space="preserve"><value>Daha fazlası için sağ tıklayın</value></data>
+  <data name="Basket_Title" xml:space="preserve"><value>Sepet</value></data>
+  <data name="Basket_Summary" xml:space="preserve"><value>Sepette {0}, {1} boşalacak</value></data>
+  <data name="Basket_Empty" xml:space="preserve"><value>Sepet boş. Haritadan dosya veya klasörleri sepete sürükleyin ya da birine sağ tıklayıp Sepete ekle'yi seçin. Burada karar verene kadar hiçbir şey silinmez.</value></data>
+  <data name="Basket_Add" xml:space="preserve"><value>Sepete ekle</value></data>
+  <data name="Basket_EmptyIt" xml:space="preserve"><value>Sepeti boşalt</value></data>
+  <data name="Basket_Remove" xml:space="preserve"><value>Sepetten çıkar</value></data>
+  <data name="Basket_DropHint" xml:space="preserve"><value>Toplamak için sepete bırakın</value></data>
+  <data name="Basket_ReleaseHint" xml:space="preserve"><value>Eklemek için bırakın</value></data>
+  <data name="Basket_Carry" xml:space="preserve"><value>{0:N0} seçili · {1}</value></data>
+  <data name="Basket_Added" xml:space="preserve"><value>Sepete eklendi: {0:N0}</value></data>
+  <data name="Basket_AlreadyIn" xml:space="preserve"><value>Zaten sepette</value></data>
+  <data name="Basket_LeftOut" xml:space="preserve"><value>Sistem gerektirdiği için dışarıda bırakıldı: {0}</value></data>
+  <data name="Basket_Protected" xml:space="preserve"><value>Sistem bunu gerektirdiği için silinemez</value></data>
+  <data name="Protect_Refused" xml:space="preserve"><value>Sistem gerektirdiği için silinmedi: {0}</value></data>
+  <data name="Switch_NotScanned" xml:space="preserve"><value>Henüz taranmadı</value></data>
+  <data name="Switch_ScanNow" xml:space="preserve"><value>Şimdi tara</value></data>
+  <data name="Switch_Scans" xml:space="preserve"><value>Taramalar</value></data>
+  <data name="Switch_ScannedAgo" xml:space="preserve"><value>{0} tarandı</value></data>
+  <data name="Switch_Showing" xml:space="preserve"><value>Şu an ekranda</value></data>
+  <data name="Switch_ScansHint" xml:space="preserve"><value>Yeni sekmede açmak için birine tıklayın. Hiçbir şey yeniden taranmaz.</value></data>
+  <data name="Switch_InTab" xml:space="preserve"><value>Bir sekmede açık</value></data>
+  <data name="Tabs_New" xml:space="preserve"><value>Yeni sekme</value></data>
+  <data name="Tabs_Close" xml:space="preserve"><value>Sekmeyi kapat</value></data>
+  <data name="Tabs_Limit" xml:space="preserve"><value>{0} tarama açık; aynı anda en fazla bu kadar açılabilir. Başka birini açmak için birini kapatın.</value></data>
+  <data name="Key_NextTab" xml:space="preserve"><value>Sonraki sekme</value></data>
+  <data name="Settings_ScanAnimation" xml:space="preserve"><value>Dosya tablosu taraması sırasında hareketli kutular</value></data>
+  <data name="Settings_ScanAnimation_Desc" xml:space="preserve"><value>Dosya tablosu okunurken çizilecek bir harita yoktur; bu yüzden yerinde sade kutular hareket eder. Kapalıyken hareketsiz, noktalı bir arka plan gösterilir.</value></data>
+  <data name="Settings_VsCode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="Settings_VsCodeExtension" xml:space="preserve"><value>VS Code'da SpaceSharp</value></data>
+  <data name="Settings_VsCodeExtension_Desc" xml:space="preserve"><value>Kaydedilmiş taramaları VS Code içinde tablo olarak gösterir ve Gezgin'indeki klasör menüsüne "Scan in SpaceSharp" ekler. Uzantı SpaceSharp ile birlikte gelir; hiçbir şey indirilmez.</value></data>
+  <data name="VsCode_Install" xml:space="preserve"><value>Uzantıyı yükle</value></data>
+  <data name="VsCode_Installed" xml:space="preserve"><value>Yüklendi</value></data>
+  <data name="VsCode_NotFound" xml:space="preserve"><value>Bu bilgisayarda Visual Studio Code bulunamadı. Yükleyin veya "code" komutunun PATH içinde olduğundan emin olun ve yeniden deneyin.</value></data>
+  <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code uzantıyı yükleyemedi.</value></data>
+  <data name="VsCode_InstallAgain" xml:space="preserve"><value>Yeniden yükle</value></data>
 </root>

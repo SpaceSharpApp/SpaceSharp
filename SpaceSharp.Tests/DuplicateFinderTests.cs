@@ -87,6 +87,7 @@ public class DuplicateFinderTests : IDisposable
 
         DuplicateResult result = DuplicateFinder.Find(_root, 0, null, CancellationToken.None);
 
+        Assert.Equal(2, result.Candidates);   // same size, so both were looked at
         Assert.Empty(result.Groups);
     }
 
@@ -103,7 +104,10 @@ public class DuplicateFinderTests : IDisposable
 
         DuplicateResult result = DuplicateFinder.Find(_root, 0, null, CancellationToken.None);
 
+        Assert.Equal(2, result.Candidates);
         Assert.Empty(result.Groups);
+        // The samples matched, so each file was read twice: three 16 KB samples, then all of it.
+        Assert.Equal(2L * ((3 * 16 * 1024) + first.Length), result.BytesRead);
     }
 
     [Fact]
@@ -132,34 +136,49 @@ public class DuplicateFinderTests : IDisposable
         byte[] same = Bytes(120_000, 9);
         Add("k1.bin", same);
         FsNode changed = Add("k2.bin", same);
-        File.WriteAllBytes(changed.FullPath, Bytes(130_000, 9));   // longer now than the scan recorded
+        File.WriteAllBytes(changed.FullPath, Bytes(130_000, 9));   // longer now than the scan recorded, with the same first 120,000 bytes
         TestTree.Finish(_root);
 
         DuplicateResult result = DuplicateFinder.Find(_root, 0, null, CancellationToken.None);
 
+        Assert.Equal(2, result.Candidates);   // the scan says they are the same size
         Assert.Empty(result.Groups);
     }
 
-    [Fact]
-    public void SmallFilesAndHardLinkDuplicatesAreSkipped()
+    [Theory]
+    [InlineData(999, 0)]       // one byte under the minimum: not looked at
+    [InlineData(1_000, 1)]     // the minimum itself is large enough
+    public void FilesUnderTheMinimumSizeAreSkipped(int length, int groups)
     {
-        byte[] tiny = Bytes(100, 4);
-        Add("t1.bin", tiny);
-        Add("t2.bin", tiny);
-        byte[] big = Bytes(5_000, 5);
-        Add("big1.bin", big);
-        FsNode link = Add("big2.bin", big);
+        byte[] same = Bytes(length, 4);
+        Add("t1.bin", same);
+        Add("t2.bin", same);
+        TestTree.Finish(_root);
+
+        DuplicateResult result = DuplicateFinder.Find(_root, minimumSize: 1_000, null, CancellationToken.None);
+
+        Assert.Equal(groups, result.Groups.Count);
+        Assert.Equal(groups * 2, result.Candidates);
+    }
+
+    [Fact]
+    public void ASecondNameForTheSameFileIsNotACopy()
+    {
+        // A hard link is one file under two names: deleting one frees nothing, so it is never offered as a duplicate.
+        byte[] same = Bytes(5_000, 5);
+        Add("first-name.bin", same);
+        FsNode link = Add("second-name.bin", same);
         link.IsHardLinkDuplicate = true;
         TestTree.Finish(_root);
 
-        DuplicateResult result = DuplicateFinder.Find(_root, 1_000, null, CancellationToken.None);
+        DuplicateResult result = DuplicateFinder.Find(_root, 0, null, CancellationToken.None);
 
         Assert.Empty(result.Groups);
         Assert.Equal(0, result.Candidates);
     }
 
     [Fact]
-    public void ProgressReportsEveryStageAndCancellationStops()
+    public void ProgressReportsEveryStageInOrder()
     {
         byte[] same = Bytes(70_000, 6);
         Add("p.bin", same);
@@ -170,11 +189,20 @@ public class DuplicateFinderTests : IDisposable
 
         DuplicateFinder.Find(_root, 0, progress, CancellationToken.None);
 
-        Assert.Contains(1, stages);
-        Assert.Contains(2, stages);
-        Assert.Contains(3, stages);
+        Assert.Equal(new[] { 1, 2, 3 }, stages.Distinct());        // sizes, samples, whole files
+        Assert.Equal(stages.OrderBy(stage => stage), stages);       // and never back to an earlier stage
+    }
+
+    [Fact]
+    public void ACancelledSearchThrows()
+    {
+        byte[] same = Bytes(70_000, 6);
+        Add("p.bin", same);
+        Add("q.bin", same);
+        TestTree.Finish(_root);
         using var cancelled = new CancellationTokenSource();
         cancelled.Cancel();
+
         Assert.Throws<OperationCanceledException>(() => DuplicateFinder.Find(_root, 0, null, cancelled.Token));
     }
 

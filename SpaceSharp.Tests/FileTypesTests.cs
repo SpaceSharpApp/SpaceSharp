@@ -9,10 +9,25 @@ public class FileTypesTests
     public void TheEmbeddedTableLoadsAndIsLarge()
     {
         Assert.True(FileCategories.Known.Count > 900, $"only {FileCategories.Known.Count} extensions");
-        Assert.Equal(FileCategory.Images, FileCategories.Categorize(".jpg"));
-        Assert.Equal(FileCategory.Images, FileCategories.Categorize(".JPG"));
-        Assert.Equal(FileCategory.Other, FileCategories.Categorize(".nothing-like-this"));
-        Assert.Equal(FileCategory.Other, FileCategories.Categorize(string.Empty));
+    }
+
+    [Fact]
+    public void EveryCategoryButOtherHasExtensions()
+    {
+        // Other is what a file is when the table does not know its extension, so nothing is listed under it.
+        HashSet<FileCategory> used = FileCategories.Known.Select(FileCategories.Categorize).ToHashSet();
+
+        Assert.Equal(Enum.GetValues<FileCategory>().Where(category => category != FileCategory.Other).ToHashSet(), used);
+    }
+
+    [Theory]
+    [InlineData(".jpg", FileCategory.Images)]
+    [InlineData(".JPG", FileCategory.Images)]                 // case does not matter
+    [InlineData(".nothing-like-this", FileCategory.Other)]    // unknown
+    [InlineData("", FileCategory.Other)]                      // no extension
+    public void CategorizeLooksUpTheExtensionWithoutCase(string extension, FileCategory expected)
+    {
+        Assert.Equal(expected, FileCategories.Categorize(extension));
     }
 
     [Fact]

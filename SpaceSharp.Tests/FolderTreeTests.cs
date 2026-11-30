@@ -108,7 +108,24 @@ public class FolderTreeTests
         FsNode empty = Child(root, "Empty");
 
         Assert.Empty(FolderTree.Lines(empty, SizeMeasure.FileSize, includeFiles: true, TreeSort.Size, descending: true));
-        Assert.Equal(0.0, FolderTree.Lines(root, SizeMeasure.FileSize, includeFiles: true, TreeSort.Size, descending: true).Last().ShareOfParent);
+        TreeLine itsLine = FolderTree.Lines(root, SizeMeasure.FileSize, includeFiles: true, TreeSort.Size, descending: true).Single(line => line.Node == empty);
+        Assert.Equal(0.0, itsLine.ShareOfParent);
+    }
+
+    [Fact]
+    public void InAFolderOfNoBytesEveryShareIsZero()
+    {
+        // Nothing to divide by: the shares must come out as 0, not as "not a number".
+        FsNode root = TestTree.Dir(@"C:\");
+        FsNode hollow = TestTree.Dir("Hollow", root);
+        TestTree.File(hollow, "zero.txt", 0);
+        TestTree.Dir("Inner", hollow);
+        TestTree.Finish(root);
+
+        List<TreeLine> lines = FolderTree.Lines(hollow, SizeMeasure.FileSize, includeFiles: true, TreeSort.Size, descending: true);
+
+        Assert.Equal(2, lines.Count);
+        Assert.All(lines, line => Assert.Equal(0.0, line.ShareOfParent));
     }
 
     [Fact]
@@ -135,16 +152,36 @@ public class FolderTreeTests
         Assert.Equal("Empty", lines[3].Node.Name);
     }
 
-    [Fact]
-    public void FilesAndFoldersColumnsSortByTheirCounts()
+    /// <summary>Four folders whose order by size, by file count and by folder count all differ, so a sort by the wrong column shows.</summary>
+    /// <returns>The finished root: Big (1 file, 1000 bytes), Many (3 files, 30 bytes), Nested (1 file two folders down, 5 bytes) and Bare (nothing).</returns>
+    private static FsNode CountsTree()
     {
-        FsNode root = SampleTree();
+        FsNode root = TestTree.Dir(@"C:\");
+        TestTree.File(TestTree.Dir("Big", root), "big.bin", 1000);
+        FsNode many = TestTree.Dir("Many", root);
+        TestTree.File(many, "one.txt", 10);
+        TestTree.File(many, "two.txt", 10);
+        TestTree.File(many, "three.txt", 10);
+        TestTree.File(TestTree.Dir("y", TestTree.Dir("x", TestTree.Dir("Nested", root))), "deep.txt", 5);
+        TestTree.Dir("Bare", root);
+        return TestTree.Finish(root);
+    }
 
-        List<TreeLine> byFiles = FolderTree.Lines(root, SizeMeasure.FileSize, includeFiles: false, TreeSort.Files, descending: true);
-        List<TreeLine> byFolders = FolderTree.Lines(root, SizeMeasure.FileSize, includeFiles: false, TreeSort.Folders, descending: true);
+    [Fact]
+    public void TheFilesColumnSortsByFileCountAndTiesGoByName()
+    {
+        List<TreeLine> lines = FolderTree.Lines(CountsTree(), SizeMeasure.FileSize, includeFiles: false, TreeSort.Files, descending: true);
 
-        Assert.Equal(new[] { "Games", "Videos", "Empty" }, Names(byFiles));
-        Assert.Equal("Games", byFolders[0].Node.Name);
+        Assert.Equal(new[] { "Many", "Big", "Nested", "Bare" }, Names(lines));   // 3, then 1 and 1 by name, then 0
+    }
+
+    [Fact]
+    public void TheFoldersColumnSortsByFolderCountAndTiesGoByName()
+    {
+        List<TreeLine> lines = FolderTree.Lines(CountsTree(), SizeMeasure.FileSize, includeFiles: false, TreeSort.Folders, descending: true);
+
+        Assert.Equal(new[] { "Nested", "Bare", "Big", "Many" }, Names(lines));   // 2, then three with none by name
+        Assert.Equal(new[] { 2, 0, 0, 0 }, lines.Select(line => line.Folders));
     }
 
     [Fact]

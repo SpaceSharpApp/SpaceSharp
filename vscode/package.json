@@ -1,0 +1,103 @@
+{
+  "name": "spacesharp",
+  "displayName": "SpaceSharp",
+  "description": "Read SpaceSharp saved scans inside the editor, and scan a folder in SpaceSharp from the Explorer.",
+  "version": "3.0.0",
+  "publisher": "ClearanceClarence",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SpaceSharpApp/SpaceSharp"
+  },
+  "homepage": "https://spacesharp.app",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "disk space",
+    "treemap",
+    "folder size"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "extensionKind": [
+    "ui"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "spacesharp.scanFolder",
+        "title": "Scan in SpaceSharp",
+        "category": "SpaceSharp"
+      },
+      {
+        "command": "spacesharp.scanWorkspace",
+        "title": "Scan the Workspace Folder",
+        "category": "SpaceSharp"
+      },
+      {
+        "command": "spacesharp.openScan",
+        "title": "Open in SpaceSharp",
+        "category": "SpaceSharp"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "spacesharp.scanFolder",
+          "when": "explorerResourceIsFolder && resourceScheme == file",
+          "group": "navigation@90"
+        },
+        {
+          "command": "spacesharp.openScan",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(sharpmap|sscan)$/",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "spacesharp.scanFolder",
+          "when": "false"
+        },
+        {
+          "command": "spacesharp.openScan",
+          "when": "false"
+        },
+        {
+          "command": "spacesharp.scanWorkspace",
+          "when": "workspaceFolderCount > 0"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "spacesharp.scan",
+        "displayName": "SpaceSharp",
+        "selector": [
+          {
+            "filenamePattern": "*.sharpmap"
+          },
+          {
+            "filenamePattern": "*.sscan"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "SpaceSharp",
+      "properties": {
+        "spacesharp.executablePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "The full path of the SpaceSharp program. Leave empty to let the extension find it: SpaceSharp notes where it is when you install the extension from its Settings."
+        }
+      }
+    }
+  }
+}

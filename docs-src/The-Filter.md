@@ -28,9 +28,9 @@ The default filter face, a sheet over the right of the map, writes the same filt
 - **Show**: everything, files only, or folders only.
 - **Quick filters**: Large files (`>1GB is:file`), Big videos (`type:video >500MB`), Installers & archives (`type:archives,programs >100MB`), Untouched for 2 years, Big and old (`>500MB older than 1 year is:file`), Recently changed (`newer than 1 week is:file`).
 
-Settings › Map › Filter layout swaps the drawer for a **rail** under the path row, one pill per condition, for people who want the whole map visible while they filter.
+Settings › Map › Filter layout swaps the drawer for a **rail** under the row of tabs, one pill per condition, for people who want the whole map visible while they filter.
 
-<p align="center"><img src="images/filter-rail.png" width="900" alt="The rail layout: one pill per condition under the path row"></p>
+<p align="center"><img src="images/filter-rail.png" width="900" alt="The rail layout: one pill per condition under the row of tabs"></p>
 
 ## Acting on the matches
 

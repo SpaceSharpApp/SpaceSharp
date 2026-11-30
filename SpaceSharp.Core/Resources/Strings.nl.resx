@@ -164,7 +164,7 @@
   <data name="Dialog_SaveScan" xml:space="preserve"><value>Scan opslaan</value></data>
   <data name="Dialog_ScanFailed" xml:space="preserve"><value>Scan mislukt</value></data>
   <data name="Dialog_OutOfMemory32" xml:space="preserve"><value>De 32-bits versie had onvoldoende geheugen voordat de scan klaar was. Een 32-bits proces kan maar enkele gigabytes adresseren, hoeveel RAM de pc ook heeft, dus een station met zoveel bestanden heeft de 64-bits versie nodig (SpaceSharp-win-x64).</value></data>
-  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp-scan (*.sscan)|*.sscan</value></data>
+  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp-scan (*.sharpmap)|*.sharpmap;*.sscan</value></data>
   <data name="Drive_Free" xml:space="preserve"><value>{0} vrij</value></data>
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} gebruikt van {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Lokale schijf</value></data>
@@ -226,7 +226,6 @@
   <data name="Key_Copy" xml:space="preserve"><value>De geselecteerde paden kopiëren</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Het geselecteerde item naar de Prullenbak verplaatsen</value></data>
   <data name="Key_Filter" xml:space="preserve"><value>De kaart filteren</value></data>
-  <data name="Key_Grouping" xml:space="preserve"><value>Dichtheid wisselen tussen Alles (geen groepering) en terug</value></data>
   <data name="Key_Inspect" xml:space="preserve"><value>De selectie inspecteren</value></data>
   <data name="Key_NextColor" xml:space="preserve"><value>Volgende kleurmodus</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Een opgeslagen scan openen</value></data>
@@ -722,7 +721,7 @@
   <data name="Settings_Treemap" xml:space="preserve"><value>Treemap</value></data>
   <data name="Settings_Treemap_Desc" xml:space="preserve"><value>Geen van deze is essentieel, maar ze veranderen hoe de kaart leest.</value></data>
   <data name="Treemap_Density" xml:space="preserve"><value>Dichtheid</value></data>
-  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Hoeveel kleine items de kaart tekent voordat ze worden gegroepeerd in één vak "312 bestanden" of worden weggelaten. Schaars is rustig, Maximaal groepeert alleen de allerkleinste, Alles groepeert nooit. Sneltoets: G schakelt naar Alles en terug.</value></data>
+  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Hoeveel kleine items de kaart tekent voordat ze worden gegroepeerd in één vak "312 bestanden" of worden weggelaten. Schaars is rustig, Maximaal groepeert alleen de allerkleinste.</value></data>
   <data name="Density_Sparse" xml:space="preserve"><value>Schaars</value></data>
   <data name="Density_Normal" xml:space="preserve"><value>Normaal</value></data>
   <data name="Density_Dense" xml:space="preserve"><value>Dicht</value></data>
@@ -748,7 +747,6 @@
   <data name="Treemap_ShowDates" xml:space="preserve"><value>Datums tonen</value></data>
   <data name="Treemap_ShowCounts" xml:space="preserve"><value>Aantal bestanden weergeven</value></data>
   <data name="Group_FilesCount" xml:space="preserve"><value>{0:N0} bestanden</value></data>
-  <data name="Density_Everything" xml:space="preserve"><value>Alles (geen groepering)</value></data>
   <data name="Status_Density" xml:space="preserve"><value>Dichtheid: {0}</value></data>
   <data name="SettingsTab_General" xml:space="preserve"><value>Algemeen</value></data>
   <data name="SettingsTab_Appearance" xml:space="preserve"><value>Uiterlijk</value></data>
@@ -979,7 +977,7 @@
   <data name="Palette_NoCustom" xml:space="preserve"><value>Nog geen eigen paletten. Nieuw palet… maakt er een in de editor; de palettenmap neemt ook JSON-bestanden (Instellingen › Uiterlijk).</value></data>
   <data name="Palette_SwitchesTheme" xml:space="preserve"><value>Een van deze kiezen schakelt naar het {0} thema</value></data>
   <data name="Palette_CustomAbout" xml:space="preserve"><value>Uit je palettenmap · {0}</value></data>
-  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Gedempte tinten op grijs; de standaard</value></data>
+  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Gedempte tinten op grijs</value></data>
   <data name="PaletteAbout_Ocean" xml:space="preserve"><value>Blauw en blauwgroen</value></data>
   <data name="PaletteAbout_Sunset" xml:space="preserve"><value>Rood via goud naar pruim</value></data>
   <data name="PaletteAbout_Forest" xml:space="preserve"><value>Groen, mos en schors</value></data>
@@ -989,8 +987,8 @@
   <data name="PaletteAbout_Twilight" xml:space="preserve"><value>Indigo, violet en een beetje roze</value></data>
   <data name="PaletteAbout_Copper" xml:space="preserve"><value>Koper, messing, olijf en roest</value></data>
   <data name="PaletteAbout_Prism" xml:space="preserve"><value>Het spectrum op volle sterkte</value></data>
-  <data name="PaletteAbout_Monochrome" xml:space="preserve"><value>Grijstinten, amber als accent</value></data>
-  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Zachte tinten van elke kleur; de standaard in het lichte thema</value></data>
+  <data name="PaletteAbout_Canyon" xml:space="preserve"><value>Rode rots, salie, turkoois en zand</value></data>
+  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Zachte tinten van elke kleur</value></data>
   <data name="PaletteAbout_Paper" xml:space="preserve"><value>Vervaagde tinten op papier</value></data>
   <data name="PaletteAbout_Candy" xml:space="preserve"><value>Zoet en fel</value></data>
   <data name="PaletteAbout_Nordic" xml:space="preserve"><value>De Nord-kleuren, vorst en noorderlicht</value></data>
@@ -1315,6 +1313,12 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Ach_NewestFirst" xml:space="preserve"><value>Nieuwste eerst</value></data>
   <data name="Ach_StillOut" xml:space="preserve"><value>Nog te vinden</value></data>
   <data name="Ach_StillOutHint" xml:space="preserve"><value>Klik op een ervan voor een hint. De laatste, {0}, komt met het thema {1}.</value></data>
+  <data name="AchGroup_BetweenScans" xml:space="preserve"><value>Tussen twee scans</value></data>
+  <data name="AchGroup_Scanning" xml:space="preserve"><value>Scannen</value></data>
+  <data name="AchGroup_Finds" xml:space="preserve"><value>Wat een scan vindt</value></data>
+  <data name="AchGroup_CleaningUp" xml:space="preserve"><value>Opruimen</value></data>
+  <data name="AchGroup_AroundTheApp" xml:space="preserve"><value>Rond de app</value></data>
+  <data name="AchGroup_Last" xml:space="preserve"><value>De laatste</value></data>
   <data name="Ach_NoneYet" xml:space="preserve"><value>Nog geen. Ze duiken op terwijl je de app gebruikt.</value></data>
   <data name="Ach_AllFound" xml:space="preserve"><value>Er valt niets meer te vinden.</value></data>
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Vergrendeld. Hoe je hem verdient blijft geheim tot je hem hebt.</value></data>
@@ -1518,7 +1522,7 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Scan_Stop" xml:space="preserve"><value>Stoppen</value></data>
   <data name="Scan_StopTip" xml:space="preserve"><value>De scan stoppen en terug naar de startpagina; wat tot nu toe is gelezen vervalt (Esc)</value></data>
   <data name="Settings_ScanCard" xml:space="preserve"><value>Scankaart</value></data>
-  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Waar de voortgangskaart ligt terwijl een scan loopt. Of sleep de voortgangskaart naar een hoek van de kaart.</value></data>
+  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Waar de voortgangskaart ligt terwijl een scan loopt. Of sleep de voortgangskaart naar een hoek van de kaart of naar het midden.</value></data>
   <data name="Settings_Minimap" xml:space="preserve"><value>Minikaart</value></data>
   <data name="Settings_Minimap_Desc" xml:space="preserve"><value>Zolang je bent ingezoomd: een kleine, eenvoudige afbeelding van de grootste mappen van de scan in een hoek van de kaart, met een vak waar je bent. Klik of sleep erin om te verplaatsen. Of randmarkeringen: twee dunne balken langs de randen van de kaart, die niets bedekken. Klik met de rechtermuisknop op de afbeelding om hem te verbergen.</value></data>
   <data name="Settings_MinimapLevels" xml:space="preserve"><value>Niveaus van de minikaart</value></data>
@@ -1552,4 +1556,47 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Supporters</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp is gratis en blijft gratis. Deze mensen hebben bijgedragen met een [supporterssleutel](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp is gratis en blijft gratis. Een [supporterssleutel](https://spacesharp.app/supporter/) is een manier om bedankt te zeggen, en zet uw naam hier neer.</value></data>
+  <data name="Tip_LargestHere" xml:space="preserve"><value>Grootste van {0:N0} bestanden hier</value></data>
+  <data name="Tip_GrewSince" xml:space="preserve"><value>{0} gegroeid sinds vorige scan</value></data>
+  <data name="Tip_ShrankSince" xml:space="preserve"><value>{0} gekrompen sinds vorige scan</value></data>
+  <data name="Tip_UnchangedSince" xml:space="preserve"><value>Ongewijzigd sinds vorige scan</value></data>
+  <data name="Tip_HintZoom" xml:space="preserve"><value>Dubbelklik om in te zoomen</value></data>
+  <data name="Tip_HintZoomFolder" xml:space="preserve"><value>Dubbelklik om naar de map te zoomen</value></data>
+  <data name="Tip_HintInspect" xml:space="preserve"><value>{0} om te inspecteren</value></data>
+  <data name="Tip_HintMenu" xml:space="preserve"><value>Rechtsklik voor meer</value></data>
+  <data name="Basket_Title" xml:space="preserve"><value>Mand</value></data>
+  <data name="Basket_Summary" xml:space="preserve"><value>{0} in de mand, {1} komt vrij</value></data>
+  <data name="Basket_Empty" xml:space="preserve"><value>De mand is leeg. Sleep bestanden of mappen van de kaart naar de mand, of klik er met de rechtermuisknop op en kies In de mand. Er wordt niets verwijderd totdat u hier beslist.</value></data>
+  <data name="Basket_Add" xml:space="preserve"><value>In de mand</value></data>
+  <data name="Basket_EmptyIt" xml:space="preserve"><value>Mand legen</value></data>
+  <data name="Basket_Remove" xml:space="preserve"><value>Uit de mand halen</value></data>
+  <data name="Basket_DropHint" xml:space="preserve"><value>Laat los op de mand om te verzamelen</value></data>
+  <data name="Basket_ReleaseHint" xml:space="preserve"><value>Laat los om toe te voegen</value></data>
+  <data name="Basket_Carry" xml:space="preserve"><value>{0:N0} geselecteerd · {1}</value></data>
+  <data name="Basket_Added" xml:space="preserve"><value>In de mand gelegd: {0:N0}</value></data>
+  <data name="Basket_AlreadyIn" xml:space="preserve"><value>Zit al in de mand</value></data>
+  <data name="Basket_LeftOut" xml:space="preserve"><value>Weggelaten omdat het systeem ze nodig heeft: {0}</value></data>
+  <data name="Basket_Protected" xml:space="preserve"><value>Het systeem heeft dit nodig, dus het kan niet worden verwijderd</value></data>
+  <data name="Protect_Refused" xml:space="preserve"><value>Niet verwijderd omdat het systeem het nodig heeft: {0}</value></data>
+  <data name="Switch_NotScanned" xml:space="preserve"><value>Nog niet gescand</value></data>
+  <data name="Switch_ScanNow" xml:space="preserve"><value>Nu scannen</value></data>
+  <data name="Switch_Scans" xml:space="preserve"><value>Scans</value></data>
+  <data name="Switch_ScannedAgo" xml:space="preserve"><value>Gescand {0}</value></data>
+  <data name="Switch_Showing" xml:space="preserve"><value>Nu in beeld</value></data>
+  <data name="Switch_ScansHint" xml:space="preserve"><value>Klik op een scan om die in een nieuw tabblad te openen. Er wordt niets opnieuw gescand.</value></data>
+  <data name="Switch_InTab" xml:space="preserve"><value>Open in een tabblad</value></data>
+  <data name="Tabs_New" xml:space="preserve"><value>Nieuw tabblad</value></data>
+  <data name="Tabs_Close" xml:space="preserve"><value>Tabblad sluiten</value></data>
+  <data name="Tabs_Limit" xml:space="preserve"><value>Er zijn {0} scans open, het maximum tegelijk. Sluit er een om een andere te openen.</value></data>
+  <data name="Key_NextTab" xml:space="preserve"><value>Volgend tabblad</value></data>
+  <data name="Settings_ScanAnimation" xml:space="preserve"><value>Bewegende vakken tijdens een scan van de bestandstabel</value></data>
+  <data name="Settings_ScanAnimation_Desc" xml:space="preserve"><value>Zolang de bestandstabel wordt gelezen, is er geen kaart om te tekenen, dus bewegen er eenvoudige vakken op die plek. Uit toont een stilstaande, gestippelde achtergrond.</value></data>
+  <data name="Settings_VsCode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="Settings_VsCodeExtension" xml:space="preserve"><value>SpaceSharp in VS Code</value></data>
+  <data name="Settings_VsCodeExtension_Desc" xml:space="preserve"><value>Toont opgeslagen scans als tabel in VS Code en voegt "Scan in SpaceSharp" toe aan het mapmenu in de Verkenner daarvan. De extensie wordt met SpaceSharp meegeleverd; er wordt niets gedownload.</value></data>
+  <data name="VsCode_Install" xml:space="preserve"><value>De extensie installeren</value></data>
+  <data name="VsCode_Installed" xml:space="preserve"><value>Geïnstalleerd</value></data>
+  <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code is niet gevonden op deze computer. Installeer het, of zorg dat de opdracht "code" in het PATH staat, en probeer het opnieuw.</value></data>
+  <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code kon de extensie niet installeren.</value></data>
+  <data name="VsCode_InstallAgain" xml:space="preserve"><value>Opnieuw installeren</value></data>
 </root>

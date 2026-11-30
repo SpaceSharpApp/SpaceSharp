@@ -1,0 +1,103 @@
+using System.Diagnostics;
+using SpaceSharp.Util;
+
+namespace SpaceSharp.Services;
+
+/// <summary>How an attempt to install the extension ended.</summary>
+public enum VsCodeInstall
+{
+    /// <summary>Visual Studio Code took the extension.</summary>
+    Installed,
+    /// <summary>Visual Studio Code's launcher was not found on this computer.</summary>
+    NotFound,
+    /// <summary>The launcher ran and refused, or could not be run; the detail says why.</summary>
+    Failed
+}
+
+/// <summary>Installs the SpaceSharp extension that ships inside the app into Visual Studio Code, through VS Code's own command line.</summary>
+/// <remarks>Nothing is downloaded: the package is a resource of this program, written to a temporary file for VS Code to read. The
+/// app also notes its own path beside its settings, which is how the extension finds the program on every system.</remarks>
+public static class VsCodeExtension
+{
+    private const string PackageResource = "spacesharp.vsix";
+    /// <summary>The file the extension reads to find this program, in the settings folder.</summary>
+    private const string PathNoteName = "exe-path.txt";
+    private static readonly TimeSpan Patience = TimeSpan.FromSeconds(90);
+
+    /// <summary>Installs or updates the extension.</summary>
+    /// <returns>How it ended, and for a failure what VS Code or the system said.</returns>
+    public static async Task<(VsCodeInstall Result, string Detail)> InstallAsync()
+    {
+        string? launcher = VsCodeLocator
+            .Candidates(OperatingSystem.IsWindows(), OperatingSystem.IsMacOS(), Environment.GetEnvironmentVariable)
+            .FirstOrDefault(File.Exists);
+        if (launcher is null)
+        {
+            return (VsCodeInstall.NotFound, string.Empty);
+        }
+
+        string package = Path.Combine(Path.GetTempPath(), "SpaceSharp-" + PackageResource);
+        try
+        {
+            using (Stream? source = typeof(VsCodeExtension).Assembly.GetManifestResourceStream(PackageResource))
+            {
+                if (source is null)
+                {
+                    return (VsCodeInstall.Failed, PackageResource);
+                }
+                using FileStream target = File.Create(package);
+                await source.CopyToAsync(target);
+            }
+            NoteProgramPath();
+
+            var start = new ProcessStartInfo(launcher)
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+            start.ArgumentList.Add("--install-extension");
+            start.ArgumentList.Add(package);
+            start.ArgumentList.Add("--force");
+            using var process = Process.Start(start);
+            if (process is null)
+            {
+                return (VsCodeInstall.Failed, launcher);
+            }
+            Task<string> output = process.StandardOutput.ReadToEndAsync();
+            Task<string> errors = process.StandardError.ReadToEndAsync();
+            using var limit = new CancellationTokenSource(Patience);
+            await process.WaitForExitAsync(limit.Token);
+            string said = ((await errors).Trim() + "\n" + (await output).Trim()).Trim();
+            return process.ExitCode == 0 ? (VsCodeInstall.Installed, string.Empty) : (VsCodeInstall.Failed, said);
+        }
+        catch (Exception ex) when (ex.IsLaunchFailure() || ex.IsFileSystemFailure() || ex is OperationCanceledException)
+        {
+            return (VsCodeInstall.Failed, ex.Message);
+        }
+        finally
+        {
+            try
+            {
+                File.Delete(package);
+            }
+            catch (Exception ex) when (ex.IsFileSystemFailure())
+            {
+                // A temporary file that stays is the system's to clear.
+            }
+        }
+    }
+
+    /// <summary>Writes this program's path beside the settings, where the extension looks for it.</summary>
+    private static void NoteProgramPath()
+    {
+        if (Environment.ProcessPath is not { } program)
+        {
+            return;
+        }
+        string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpaceSharp");
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, PathNoteName), program);
+    }
+}

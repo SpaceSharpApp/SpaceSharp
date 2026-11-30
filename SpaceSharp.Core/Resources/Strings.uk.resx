@@ -164,7 +164,7 @@
   <data name="Dialog_SaveScan" xml:space="preserve"><value>Зберегти сканування</value></data>
   <data name="Dialog_ScanFailed" xml:space="preserve"><value>Не вдалося сканувати</value></data>
   <data name="Dialog_OutOfMemory32" xml:space="preserve"><value>32-розрядній збірці забракло пам'яті до завершення сканування. 32-розрядний процес може адресувати лише кілька гігабайтів незалежно від обсягу ОЗП на ПК, тому для диска з такою кількістю файлів потрібна 64-розрядна збірка (SpaceSharp-win-x64).</value></data>
-  <data name="Dialog_ScanFilter" xml:space="preserve"><value>Сканування SpaceSharp (*.sscan)|*.sscan</value></data>
+  <data name="Dialog_ScanFilter" xml:space="preserve"><value>Сканування SpaceSharp (*.sharpmap)|*.sharpmap;*.sscan</value></data>
   <data name="Drive_Free" xml:space="preserve"><value>{0} вільно</value></data>
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} використано з {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Локальний диск</value></data>
@@ -226,7 +226,6 @@
   <data name="Key_Copy" xml:space="preserve"><value>Копіювати вибрані шляхи</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Перемістити вибраний елемент до Кошика</value></data>
   <data name="Key_Filter" xml:space="preserve"><value>Фільтрувати карту</value></data>
-  <data name="Key_Grouping" xml:space="preserve"><value>Перемкнути щільність на «Усе» (без групування) і назад</value></data>
   <data name="Key_Inspect" xml:space="preserve"><value>Переглянути вибране</value></data>
   <data name="Key_NextColor" xml:space="preserve"><value>Наступний режим кольорів</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Відкрити збережене сканування</value></data>
@@ -722,7 +721,7 @@
   <data name="Settings_Treemap" xml:space="preserve"><value>Деревоподібна карта</value></data>
   <data name="Settings_Treemap_Desc" xml:space="preserve"><value>Жоден із цих параметрів не є обов'язковим, але вони змінюють сприйняття карти.</value></data>
   <data name="Treemap_Density" xml:space="preserve"><value>Щільність</value></data>
-  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Скільки дрібних елементів карта малює, перш ніж згрупувати їх в один блок «312 файлів» або пропустити. «Розріджено» — спокійно, «Максимум» групує лише найдрібніші, «Усе» ніколи не групує. Сполучення клавіш: G перемикає на «Усе» і назад.</value></data>
+  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Скільки дрібних елементів карта малює, перш ніж згрупувати їх в один блок «312 файлів» або пропустити. «Розріджено» — спокійно, «Максимум» групує лише найдрібніші.</value></data>
   <data name="Density_Sparse" xml:space="preserve"><value>Розріджено</value></data>
   <data name="Density_Normal" xml:space="preserve"><value>Звичайно</value></data>
   <data name="Density_Dense" xml:space="preserve"><value>Щільно</value></data>
@@ -748,7 +747,6 @@
   <data name="Treemap_ShowDates" xml:space="preserve"><value>Показувати дати</value></data>
   <data name="Treemap_ShowCounts" xml:space="preserve"><value>Показувати кількість файлів</value></data>
   <data name="Group_FilesCount" xml:space="preserve"><value>файлів: {0:N0}</value></data>
-  <data name="Density_Everything" xml:space="preserve"><value>Усе (без групування)</value></data>
   <data name="Status_Density" xml:space="preserve"><value>Щільність: {0}</value></data>
   <data name="SettingsTab_General" xml:space="preserve"><value>Загальні</value></data>
   <data name="SettingsTab_Appearance" xml:space="preserve"><value>Вигляд</value></data>
@@ -979,7 +977,7 @@
   <data name="Palette_NoCustom" xml:space="preserve"><value>Власних палітр ще немає. «Нова палітра…» створює її в редакторі; тека палітр приймає й JSON-файли (Налаштування › Вигляд).</value></data>
   <data name="Palette_SwitchesTheme" xml:space="preserve"><value>Вибір однієї з них перемикає на {0} тему</value></data>
   <data name="Palette_CustomAbout" xml:space="preserve"><value>З вашої теки палітр · {0}</value></data>
-  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Приглушені кольори на сірому; типова</value></data>
+  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Приглушені кольори на сірому</value></data>
   <data name="PaletteAbout_Ocean" xml:space="preserve"><value>Сині та бірюзові</value></data>
   <data name="PaletteAbout_Sunset" xml:space="preserve"><value>Від червоного через золото до сливового</value></data>
   <data name="PaletteAbout_Forest" xml:space="preserve"><value>Зелень, мох і кора</value></data>
@@ -989,8 +987,8 @@
   <data name="PaletteAbout_Twilight" xml:space="preserve"><value>Індиго, фіолетовий і трохи рожевого</value></data>
   <data name="PaletteAbout_Copper" xml:space="preserve"><value>Мідь, латунь, олива та іржа</value></data>
   <data name="PaletteAbout_Prism" xml:space="preserve"><value>Спектр на повну силу</value></data>
-  <data name="PaletteAbout_Monochrome" xml:space="preserve"><value>Сірі, бурштин як акцент</value></data>
-  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>М'які відтінки всіх кольорів; типова у світлій темі</value></data>
+  <data name="PaletteAbout_Canyon" xml:space="preserve"><value>Червона скеля, шавлія, бірюза й пісок</value></data>
+  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>М'які відтінки всіх кольорів</value></data>
   <data name="PaletteAbout_Paper" xml:space="preserve"><value>Вицвілі тони на папері</value></data>
   <data name="PaletteAbout_Candy" xml:space="preserve"><value>Солодка та яскрава</value></data>
   <data name="PaletteAbout_Nordic" xml:space="preserve"><value>Кольори Nord: іній і сяйво</value></data>
@@ -1315,6 +1313,12 @@ pagefile.sys і swapfile.sys — це віртуальна пам'ять. Їхн
   <data name="Ach_NewestFirst" xml:space="preserve"><value>Спочатку нові</value></data>
   <data name="Ach_StillOut" xml:space="preserve"><value>Ще не знайдені</value></data>
   <data name="Ach_StillOutHint" xml:space="preserve"><value>Клацніть будь-яке, щоб побачити підказку. Останнє, {0}, відкриває тему {1}.</value></data>
+  <data name="AchGroup_BetweenScans" xml:space="preserve"><value>Між двома скануваннями</value></data>
+  <data name="AchGroup_Scanning" xml:space="preserve"><value>Сканування</value></data>
+  <data name="AchGroup_Finds" xml:space="preserve"><value>Що знаходить сканування</value></data>
+  <data name="AchGroup_CleaningUp" xml:space="preserve"><value>Прибирання</value></data>
+  <data name="AchGroup_AroundTheApp" xml:space="preserve"><value>По застосунку</value></data>
+  <data name="AchGroup_Last" xml:space="preserve"><value>Останнє</value></data>
   <data name="Ach_NoneYet" xml:space="preserve"><value>Поки що нічого. Вони з'являються, поки ви користуєтеся застосунком.</value></data>
   <data name="Ach_AllFound" xml:space="preserve"><value>Більше нічого шукати.</value></data>
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Закрито. Як його отримати, залишиться секретом, доки ви його не отримаєте.</value></data>
@@ -1518,7 +1522,7 @@ pagefile.sys і swapfile.sys — це віртуальна пам'ять. Їхн
   <data name="Scan_Stop" xml:space="preserve"><value>Стоп</value></data>
   <data name="Scan_StopTip" xml:space="preserve"><value>Зупинити сканування й повернутися на стартову сторінку; прочитане відкидається (Esc)</value></data>
   <data name="Settings_ScanCard" xml:space="preserve"><value>Картка сканування</value></data>
-  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Де лежить картка перебігу під час сканування. Або перетягніть саму картку в кут карти.</value></data>
+  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Де лежить картка перебігу під час сканування. Або перетягніть саму картку в кут карти чи на її середину.</value></data>
   <data name="Settings_Minimap" xml:space="preserve"><value>Мінікарта</value></data>
   <data name="Settings_Minimap_Desc" xml:space="preserve"><value>Під час збільшення: невелике просте зображення найбільших папок сканування в куті карти з рамкою там, де ви перебуваєте. Клацніть або перетягніть у ньому, щоб переміститися. Або позначки по краях: дві тонкі смужки біля країв карти, які нічого не закривають. Клацніть зображення правою кнопкою миші, щоб приховати його.</value></data>
   <data name="Settings_MinimapLevels" xml:space="preserve"><value>Рівні мінікарти</value></data>
@@ -1552,4 +1556,47 @@ pagefile.sys і swapfile.sys — це віртуальна пам'ять. Їхн
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Прихильники</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp безкоштовний і таким залишиться. Ці люди допомогли, придбавши [ключ підтримки](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp безкоштовний і таким залишиться. [Ключ підтримки](https://spacesharp.app/supporter/) є способом подякувати, і ваше ім'я з'явиться тут.</value></data>
+  <data name="Tip_LargestHere" xml:space="preserve"><value>Найбільший із файлів тут ({0:N0})</value></data>
+  <data name="Tip_GrewSince" xml:space="preserve"><value>Збільшився на {0} з останнього сканування</value></data>
+  <data name="Tip_ShrankSince" xml:space="preserve"><value>Зменшився на {0} з останнього сканування</value></data>
+  <data name="Tip_UnchangedSince" xml:space="preserve"><value>Без змін з останнього сканування</value></data>
+  <data name="Tip_HintZoom" xml:space="preserve"><value>Двічі клацніть, щоб наблизити</value></data>
+  <data name="Tip_HintZoomFolder" xml:space="preserve"><value>Двічі клацніть, щоб перейти до папки</value></data>
+  <data name="Tip_HintInspect" xml:space="preserve"><value>{0} — переглянути</value></data>
+  <data name="Tip_HintMenu" xml:space="preserve"><value>Клацніть правою кнопкою, щоб побачити більше</value></data>
+  <data name="Basket_Title" xml:space="preserve"><value>Добірка</value></data>
+  <data name="Basket_Summary" xml:space="preserve"><value>У добірці: {0}, звільниться {1}</value></data>
+  <data name="Basket_Empty" xml:space="preserve"><value>Добірка порожня. Перетягніть файли або папки з карти на добірку або клацніть правою кнопкою й виберіть «Додати до добірки». Нічого не видаляється, доки ви не вирішите тут.</value></data>
+  <data name="Basket_Add" xml:space="preserve"><value>Додати до добірки</value></data>
+  <data name="Basket_EmptyIt" xml:space="preserve"><value>Спорожнити добірку</value></data>
+  <data name="Basket_Remove" xml:space="preserve"><value>Вийняти з добірки</value></data>
+  <data name="Basket_DropHint" xml:space="preserve"><value>Відпустіть на добірці, щоб зібрати</value></data>
+  <data name="Basket_ReleaseHint" xml:space="preserve"><value>Відпустіть, щоб додати</value></data>
+  <data name="Basket_Carry" xml:space="preserve"><value>Вибрано: {0:N0} · {1}</value></data>
+  <data name="Basket_Added" xml:space="preserve"><value>Додано до добірки: {0:N0}</value></data>
+  <data name="Basket_AlreadyIn" xml:space="preserve"><value>Уже в добірці</value></data>
+  <data name="Basket_LeftOut" xml:space="preserve"><value>Пропущено, бо потрібно системі: {0}</value></data>
+  <data name="Basket_Protected" xml:space="preserve"><value>Це потрібно системі, тому видалити не можна</value></data>
+  <data name="Protect_Refused" xml:space="preserve"><value>Не видалено, бо потрібно системі: {0}</value></data>
+  <data name="Switch_NotScanned" xml:space="preserve"><value>Ще не сканувалися</value></data>
+  <data name="Switch_ScanNow" xml:space="preserve"><value>Сканувати зараз</value></data>
+  <data name="Switch_Scans" xml:space="preserve"><value>Сканування</value></data>
+  <data name="Switch_ScannedAgo" xml:space="preserve"><value>Скановано {0}</value></data>
+  <data name="Switch_Showing" xml:space="preserve"><value>На екрані</value></data>
+  <data name="Switch_ScansHint" xml:space="preserve"><value>Натисніть будь-яке, щоб відкрити в новій вкладці. Повторне сканування не виконується.</value></data>
+  <data name="Switch_InTab" xml:space="preserve"><value>Відкрито у вкладці</value></data>
+  <data name="Tabs_New" xml:space="preserve"><value>Нова вкладка</value></data>
+  <data name="Tabs_Close" xml:space="preserve"><value>Закрити вкладку</value></data>
+  <data name="Tabs_Limit" xml:space="preserve"><value>Відкрито сканувань: {0}. Це максимум. Закрийте одне, щоб відкрити інше.</value></data>
+  <data name="Key_NextTab" xml:space="preserve"><value>Наступна вкладка</value></data>
+  <data name="Settings_ScanAnimation" xml:space="preserve"><value>Рухомі блоки під час сканування таблиці файлів</value></data>
+  <data name="Settings_ScanAnimation_Desc" xml:space="preserve"><value>Поки читається таблиця файлів, малювати карту немає з чого, тому на її місці рухаються прості блоки. Якщо вимкнути, показується нерухоме тло в крапку.</value></data>
+  <data name="Settings_VsCode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="Settings_VsCodeExtension" xml:space="preserve"><value>SpaceSharp у VS Code</value></data>
+  <data name="Settings_VsCodeExtension_Desc" xml:space="preserve"><value>Показує збережені сканування як таблицю просто у VS Code і додає «Scan in SpaceSharp» до меню папки в його провіднику. Розширення постачається разом зі SpaceSharp; нічого не завантажується.</value></data>
+  <data name="VsCode_Install" xml:space="preserve"><value>Установити розширення</value></data>
+  <data name="VsCode_Installed" xml:space="preserve"><value>Установлено</value></data>
+  <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code не знайдено на цьому комп’ютері. Установіть його або переконайтеся, що команда «code» є в PATH, і спробуйте ще раз.</value></data>
+  <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code не зміг установити розширення.</value></data>
+  <data name="VsCode_InstallAgain" xml:space="preserve"><value>Установити знову</value></data>
 </root>

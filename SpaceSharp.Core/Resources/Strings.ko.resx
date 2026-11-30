@@ -164,7 +164,7 @@
   <data name="Dialog_SaveScan" xml:space="preserve"><value>검사 저장</value></data>
   <data name="Dialog_ScanFailed" xml:space="preserve"><value>검사 실패</value></data>
   <data name="Dialog_OutOfMemory32" xml:space="preserve"><value>32비트 빌드가 검사를 마치기 전에 메모리가 부족해졌습니다. PC의 RAM 용량과 관계없이 32비트 프로세스는 몇 GB까지만 주소를 지정할 수 있으므로, 파일이 이렇게 많은 드라이브에는 64비트 빌드(SpaceSharp-win-x64)가 필요합니다.</value></data>
-  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp 검사 (*.sscan)|*.sscan</value></data>
+  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp 검사 (*.sharpmap)|*.sharpmap;*.sscan</value></data>
   <data name="Drive_Free" xml:space="preserve"><value>{0} 여유</value></data>
   <data name="Drive_UsedOf" xml:space="preserve"><value>{1} 중 {0} 사용 · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>로컬 디스크</value></data>
@@ -226,7 +226,6 @@
   <data name="Key_Copy" xml:space="preserve"><value>선택한 경로 복사</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>선택한 항목을 휴지통으로 이동</value></data>
   <data name="Key_Filter" xml:space="preserve"><value>맵 필터링</value></data>
-  <data name="Key_Grouping" xml:space="preserve"><value>밀도를 전체(그룹화 없음)로 전환하거나 되돌리기</value></data>
   <data name="Key_Inspect" xml:space="preserve"><value>선택 항목 검사</value></data>
   <data name="Key_NextColor" xml:space="preserve"><value>다음 색상 모드</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>저장된 검사 열기</value></data>
@@ -722,7 +721,7 @@
   <data name="Settings_Treemap" xml:space="preserve"><value>트리맵</value></data>
   <data name="Settings_Treemap_Desc" xml:space="preserve"><value>필수 항목은 아니지만 맵이 보이는 방식을 바꿉니다.</value></data>
   <data name="Treemap_Density" xml:space="preserve"><value>밀도</value></data>
-  <data name="Treemap_Density_Desc" xml:space="preserve"><value>작은 항목을 "파일 312개" 상자 하나로 묶거나 생략하기 전에 맵에 몇 개까지 그릴지 정합니다. 희소는 차분하고, 최대는 가장 작은 항목만 묶으며, 전체는 묶지 않습니다. 바로 가기 키: G로 전체와 원래 설정을 전환합니다.</value></data>
+  <data name="Treemap_Density_Desc" xml:space="preserve"><value>작은 항목을 "파일 312개" 상자 하나로 묶거나 생략하기 전에 맵에 몇 개까지 그릴지 정합니다. 희소는 차분하고, 최대는 가장 작은 항목만 묶습니다.</value></data>
   <data name="Density_Sparse" xml:space="preserve"><value>희소</value></data>
   <data name="Density_Normal" xml:space="preserve"><value>보통</value></data>
   <data name="Density_Dense" xml:space="preserve"><value>조밀</value></data>
@@ -748,7 +747,6 @@
   <data name="Treemap_ShowDates" xml:space="preserve"><value>날짜 표시</value></data>
   <data name="Treemap_ShowCounts" xml:space="preserve"><value>파일 수 표시</value></data>
   <data name="Group_FilesCount" xml:space="preserve"><value>파일 {0:N0}개</value></data>
-  <data name="Density_Everything" xml:space="preserve"><value>전체(그룹화 없음)</value></data>
   <data name="Status_Density" xml:space="preserve"><value>밀도: {0}</value></data>
   <data name="SettingsTab_General" xml:space="preserve"><value>일반</value></data>
   <data name="SettingsTab_Appearance" xml:space="preserve"><value>모양</value></data>
@@ -979,7 +977,7 @@
   <data name="Palette_NoCustom" xml:space="preserve"><value>아직 사용자 팔레트가 없습니다. 새 팔레트…로 편집기에서 만들 수 있고, 팔레트 폴더에 JSON 파일을 넣어도 됩니다(설정 › 모양).</value></data>
   <data name="Palette_SwitchesTheme" xml:space="preserve"><value>여기서 고르면 {0} 테마로 전환됩니다</value></data>
   <data name="Palette_CustomAbout" xml:space="preserve"><value>팔레트 폴더에서 · {0}</value></data>
-  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>회색 위의 차분한 색. 기본값</value></data>
+  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>회색 위의 차분한 색</value></data>
   <data name="PaletteAbout_Ocean" xml:space="preserve"><value>파랑과 청록</value></data>
   <data name="PaletteAbout_Sunset" xml:space="preserve"><value>빨강에서 금색을 거쳐 자두색으로</value></data>
   <data name="PaletteAbout_Forest" xml:space="preserve"><value>초록, 이끼, 나무껍질</value></data>
@@ -989,8 +987,8 @@
   <data name="PaletteAbout_Twilight" xml:space="preserve"><value>인디고, 보라, 약간의 분홍</value></data>
   <data name="PaletteAbout_Copper" xml:space="preserve"><value>구리, 황동, 올리브, 녹</value></data>
   <data name="PaletteAbout_Prism" xml:space="preserve"><value>스펙트럼을 최대 강도로</value></data>
-  <data name="PaletteAbout_Monochrome" xml:space="preserve"><value>회색에 호박색 강조</value></data>
-  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>모든 색상의 연한 색조. 밝은 테마 기본값</value></data>
+  <data name="PaletteAbout_Canyon" xml:space="preserve"><value>붉은 바위, 세이지, 터키석, 모래</value></data>
+  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>모든 색상의 연한 색조</value></data>
   <data name="PaletteAbout_Paper" xml:space="preserve"><value>종이 위의 바랜 색조</value></data>
   <data name="PaletteAbout_Candy" xml:space="preserve"><value>달콤하고 밝음</value></data>
   <data name="PaletteAbout_Nordic" xml:space="preserve"><value>Nord 색상, 서리와 오로라</value></data>
@@ -1315,6 +1313,12 @@ pagefile.sys와 swapfile.sys는 가상 메모리입니다. 크기는 시스템 �
   <data name="Ach_NewestFirst" xml:space="preserve"><value>최신순</value></data>
   <data name="Ach_StillOut" xml:space="preserve"><value>아직 남은 것</value></data>
   <data name="Ach_StillOutHint" xml:space="preserve"><value>하나를 클릭하면 힌트가 표시됩니다. 마지막인 {0}을(를) 얻으면 {1} 테마가 열립니다.</value></data>
+  <data name="AchGroup_BetweenScans" xml:space="preserve"><value>두 번의 스캔 사이</value></data>
+  <data name="AchGroup_Scanning" xml:space="preserve"><value>스캔</value></data>
+  <data name="AchGroup_Finds" xml:space="preserve"><value>스캔이 찾아내는 것</value></data>
+  <data name="AchGroup_CleaningUp" xml:space="preserve"><value>정리</value></data>
+  <data name="AchGroup_AroundTheApp" xml:space="preserve"><value>앱 곳곳에서</value></data>
+  <data name="AchGroup_Last" xml:space="preserve"><value>마지막 하나</value></data>
   <data name="Ach_NoneYet" xml:space="preserve"><value>아직 없습니다. 앱을 쓰다 보면 나타납니다.</value></data>
   <data name="Ach_AllFound" xml:space="preserve"><value>더 찾을 것이 없습니다.</value></data>
   <data name="Ach_HiddenHint" xml:space="preserve"><value>잠김. 얻는 방법은 얻을 때까지 비밀입니다.</value></data>
@@ -1518,7 +1522,7 @@ pagefile.sys와 swapfile.sys는 가상 메모리입니다. 크기는 시스템 �
   <data name="Scan_Stop" xml:space="preserve"><value>중지</value></data>
   <data name="Scan_StopTip" xml:space="preserve"><value>검사를 중지하고 시작 페이지로 돌아갑니다. 지금까지 읽은 내용은 버려집니다 (Esc)</value></data>
   <data name="Settings_ScanCard" xml:space="preserve"><value>검사 카드</value></data>
-  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>검사 중 진행 카드가 놓이는 위치. 카드를 지도 모서리로 직접 끌어도 됩니다.</value></data>
+  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>검사 중 진행 카드가 놓이는 위치. 카드를 지도 모서리나 한가운데로 직접 끌어도 됩니다.</value></data>
   <data name="Settings_Minimap" xml:space="preserve"><value>미니맵</value></data>
   <data name="Settings_Minimap_Desc" xml:space="preserve"><value>확대한 동안 표시됩니다. 맵 모서리에 검사에서 가장 큰 폴더들을 단순하게 그린 작은 그림과 현재 위치를 나타내는 상자를 보여 줍니다. 그 안을 클릭하거나 끌어서 이동합니다. 가장자리 표시는 맵 가장자리에 얇은 막대 두 개만 표시하며 아무것도 가리지 않습니다. 그림을 마우스 오른쪽 단추로 클릭하면 숨길 수 있습니다.</value></data>
   <data name="Settings_MinimapLevels" xml:space="preserve"><value>미니맵 단계</value></data>
@@ -1552,4 +1556,47 @@ pagefile.sys와 swapfile.sys는 가상 메모리입니다. 크기는 시스템 �
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>서포터</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp는 무료이며 앞으로도 무료입니다. 다음 분들이 [서포터 키](https://spacesharp.app/supporter/)로 후원해 주셨습니다:</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp는 무료이며 앞으로도 무료입니다. [서포터 키](https://spacesharp.app/supporter/)는 고마움을 전하는 방법이며, 여기에 이름이 표시됩니다.</value></data>
+  <data name="Tip_LargestHere" xml:space="preserve"><value>이 폴더의 파일 {0:N0}개 중 가장 큼</value></data>
+  <data name="Tip_GrewSince" xml:space="preserve"><value>마지막 검사 이후 {0} 증가</value></data>
+  <data name="Tip_ShrankSince" xml:space="preserve"><value>마지막 검사 이후 {0} 감소</value></data>
+  <data name="Tip_UnchangedSince" xml:space="preserve"><value>마지막 검사 이후 변화 없음</value></data>
+  <data name="Tip_HintZoom" xml:space="preserve"><value>두 번 클릭하여 확대</value></data>
+  <data name="Tip_HintZoomFolder" xml:space="preserve"><value>두 번 클릭하여 해당 폴더로 확대</value></data>
+  <data name="Tip_HintInspect" xml:space="preserve"><value>{0}: 검사</value></data>
+  <data name="Tip_HintMenu" xml:space="preserve"><value>오른쪽 클릭으로 더 보기</value></data>
+  <data name="Basket_Title" xml:space="preserve"><value>바구니</value></data>
+  <data name="Basket_Summary" xml:space="preserve"><value>바구니에 {0}개, {1} 확보</value></data>
+  <data name="Basket_Empty" xml:space="preserve"><value>바구니가 비어 있습니다. 지도에서 파일이나 폴더를 바구니로 끌어다 놓거나, 오른쪽 클릭하여 바구니에 추가를 선택하세요. 여기서 결정하기 전에는 아무것도 삭제되지 않습니다.</value></data>
+  <data name="Basket_Add" xml:space="preserve"><value>바구니에 추가</value></data>
+  <data name="Basket_EmptyIt" xml:space="preserve"><value>바구니 비우기</value></data>
+  <data name="Basket_Remove" xml:space="preserve"><value>바구니에서 꺼내기</value></data>
+  <data name="Basket_DropHint" xml:space="preserve"><value>바구니에 놓아 모으기</value></data>
+  <data name="Basket_ReleaseHint" xml:space="preserve"><value>놓으면 추가</value></data>
+  <data name="Basket_Carry" xml:space="preserve"><value>{0:N0}개 선택 · {1}</value></data>
+  <data name="Basket_Added" xml:space="preserve"><value>바구니에 추가됨: {0:N0}</value></data>
+  <data name="Basket_AlreadyIn" xml:space="preserve"><value>이미 바구니에 있음</value></data>
+  <data name="Basket_LeftOut" xml:space="preserve"><value>시스템에 필요하여 제외됨: {0}</value></data>
+  <data name="Basket_Protected" xml:space="preserve"><value>시스템에 필요하므로 삭제할 수 없습니다</value></data>
+  <data name="Protect_Refused" xml:space="preserve"><value>시스템에 필요하여 삭제하지 않음: {0}</value></data>
+  <data name="Switch_NotScanned" xml:space="preserve"><value>아직 스캔하지 않음</value></data>
+  <data name="Switch_ScanNow" xml:space="preserve"><value>지금 스캔</value></data>
+  <data name="Switch_Scans" xml:space="preserve"><value>스캔</value></data>
+  <data name="Switch_ScannedAgo" xml:space="preserve"><value>{0} 스캔</value></data>
+  <data name="Switch_Showing" xml:space="preserve"><value>현재 표시 중</value></data>
+  <data name="Switch_ScansHint" xml:space="preserve"><value>클릭하면 새 탭에서 열립니다. 다시 스캔하지 않습니다.</value></data>
+  <data name="Switch_InTab" xml:space="preserve"><value>탭에서 열려 있음</value></data>
+  <data name="Tabs_New" xml:space="preserve"><value>새 탭</value></data>
+  <data name="Tabs_Close" xml:space="preserve"><value>탭 닫기</value></data>
+  <data name="Tabs_Limit" xml:space="preserve"><value>스캔 {0}개가 열려 있으며, 한 번에 열 수 있는 최대치입니다. 다른 스캔을 열려면 하나를 닫으세요.</value></data>
+  <data name="Key_NextTab" xml:space="preserve"><value>다음 탭</value></data>
+  <data name="Settings_ScanAnimation" xml:space="preserve"><value>파일 테이블 스캔 중 움직이는 상자</value></data>
+  <data name="Settings_ScanAnimation_Desc" xml:space="preserve"><value>파일 테이블을 읽는 동안에는 그릴 지도가 없어 단순한 상자가 그 자리에서 움직입니다. 끄면 움직이지 않는 점무늬 배경이 표시됩니다.</value></data>
+  <data name="Settings_VsCode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="Settings_VsCodeExtension" xml:space="preserve"><value>VS Code의 SpaceSharp</value></data>
+  <data name="Settings_VsCodeExtension_Desc" xml:space="preserve"><value>저장된 스캔을 VS Code 안에서 표로 보여 주고, 탐색기의 폴더 메뉴에 "Scan in SpaceSharp"를 추가합니다. 확장은 SpaceSharp에 포함되어 있으며 아무것도 다운로드하지 않습니다.</value></data>
+  <data name="VsCode_Install" xml:space="preserve"><value>확장 설치</value></data>
+  <data name="VsCode_Installed" xml:space="preserve"><value>설치됨</value></data>
+  <data name="VsCode_NotFound" xml:space="preserve"><value>이 컴퓨터에서 Visual Studio Code를 찾을 수 없습니다. 설치하거나 "code" 명령이 PATH에 있는지 확인한 뒤 다시 시도하세요.</value></data>
+  <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code가 확장을 설치하지 못했습니다.</value></data>
+  <data name="VsCode_InstallAgain" xml:space="preserve"><value>다시 설치</value></data>
 </root>

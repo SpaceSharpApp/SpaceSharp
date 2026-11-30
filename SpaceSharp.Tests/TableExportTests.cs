@@ -3,6 +3,7 @@ using SpaceSharp.Services;
 
 namespace SpaceSharp.Tests;
 
+/// <summary>Exporting rows as CSV or as cells: quoting, columns, the options, and the size of the file before it is written.</summary>
 public class TableExportTests
 {
     private static FsNode Sample()
@@ -17,16 +18,28 @@ public class TableExportTests
     }
 
     [Fact]
-    public void CommaQuotesOnlyWhatNeedsIt()
+    public void TheHeaderNamesTheColumnsAndEachItemIsARow()
     {
         FsNode root = Sample();
         var options = new ExportOptions(ExportDelimiter.Comma, ExportColumns.Name | ExportColumns.SizeBytes, Header: true, Folders: true, Limit: 0);
+
         string text = TableExport.Render(root.Children, SizeMeasure.FileSize, options, out int rows);
-        string[] lines = text.TrimEnd().Split(Environment.NewLine);
-        Assert.Equal(2, rows);
-        Assert.Equal("Name,Size (bytes)", lines[0]);
-        Assert.Contains("big.bin,5000000", lines);
-        Assert.Contains("Docs,1234617", lines);
+
+        Assert.Equal(2, rows);   // the header is not a row
+        Assert.Equal(new[] { "Name,Size (bytes)", "big.bin,5000000", "Docs,1234617" }, text.TrimEnd().Split(Environment.NewLine));
+    }
+
+    [Fact]
+    public void CommaQuotesOnlyWhatNeedsIt()
+    {
+        FsNode docs = Sample().Children.First(child => child.Name == "Docs");
+        TestTree.File(docs, "plain.txt", 7);
+        var options = new ExportOptions(ExportDelimiter.Comma, ExportColumns.Name | ExportColumns.SizeBytes, Header: false, Folders: true, Limit: 0);
+
+        string text = TableExport.Render(docs.Children, SizeMeasure.FileSize, options, out _);
+
+        // A name with the delimiter is quoted, a quote inside is doubled, and a plain name is left bare.
+        Assert.Equal(new[] { "\"a,b.txt\",1234567", "\"quote\"\"d.md\",50", "plain.txt,7" }, text.TrimEnd().Split(Environment.NewLine));
     }
 
     [Fact]
@@ -53,12 +66,27 @@ public class TableExportTests
     }
 
     [Fact]
-    public void ShareUsesTheScanTotal()
+    public void ShareIsOfTheScanTotalNotOfTheRowsListed()
     {
         FsNode root = Sample();
-        var options = new ExportOptions(ExportDelimiter.Comma, ExportColumns.Share, Header: false, Folders: true, Limit: 0);
-        string text = TableExport.Render(root.Children, SizeMeasure.FileSize, options, out _, scanBytes: root.Size);
-        Assert.Contains("80.2", text);
+        var options = new ExportOptions(ExportDelimiter.Comma, ExportColumns.Name | ExportColumns.Share, Header: false, Folders: true, Limit: 0);
+
+        // The rows add up to 6,234,617 bytes; the scan is said to hold ten million, and the shares are of that.
+        IReadOnlyList<IReadOnlyList<string>> cells = TableExport.Cells(root.Children, SizeMeasure.FileSize, options, scanBytes: 10_000_000);
+
+        Assert.Equal(new[] { "big.bin", "50.0" }, cells[0]);
+        Assert.Equal(new[] { "Docs", "12.3" }, cells[1]);
+    }
+
+    [Fact]
+    public void ShareIsBlankWhenTheScanTotalIsUnknown()
+    {
+        FsNode root = Sample();
+        var options = new ExportOptions(ExportDelimiter.Comma, ExportColumns.Name | ExportColumns.Share, Header: false, Folders: true, Limit: 0);
+
+        IReadOnlyList<IReadOnlyList<string>> cells = TableExport.Cells(root.Children, SizeMeasure.FileSize, options);
+
+        Assert.Equal(new[] { "big.bin", string.Empty }, cells[0]);
     }
 
     [Fact]

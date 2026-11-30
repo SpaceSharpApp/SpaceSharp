@@ -29,7 +29,7 @@ if (-not (Test-Path $Out)) { New-Item -ItemType Directory -Path $Out | Out-Null 
 $files = [ordered]@{
     none = "screenshot.png"; start = "shot-start.png"; drawer = "shot-filter.png"; insights = "shot-insights.png"; changes = "shot-changes.png"
     inspect = "shot-inspect.png"; menu = "shot-menu.png"; settings = "shot-settings.png"; about = "shot-about.png"; update = "shot-update.png"; light = "shot-light.png"
-    duplicates = "shot-duplicates.png"
+    duplicates = "shot-duplicates.png"; tabs = "shot-tabs.png"; basket = "shot-basket.png"
     "wiki-colorby-top" = "colorby-top.png"; "wiki-colorby-type" = "colorby-type.png"; "wiki-shading-sheen" = "shading-sheen.png"; "wiki-shading-edges" = "shading-edges.png"; "wiki-shading-pillow" = "shading-pillow.png"; "wiki-shading-layers" = "shading-layers.png"; "wiki-shading-sidelight" = "shading-sidelight.png"; "wiki-shading-off" = "shading-off.png"; "wiki-zoomed" = "zoomed.png"; "wiki-free-space" = "free-space.png"; "wiki-physical" = "physical.png"; "wiki-classic" = "classic.png"
     "wiki-rail" = "filter-rail.png"; "wiki-filtered" = "filtered.png"; "wiki-palette-picker" = "palette-picker.png"; "wiki-shortcuts" = "shortcuts.png"
     "wiki-changes-everything" = "changes-everything.png"; "wiki-inspect-selection" = "inspect-selection.png"
@@ -40,6 +40,7 @@ $files = [ordered]@{
     "wiki-achievements" = "achievements.png"; "wiki-achievement-toast" = "achievement-toast.png"
     "wiki-empty-folders" = "empty-folders.png"; "wiki-duplicates" = "duplicates.png"; "wiki-export" = "export.png"; statistics = "shot-statistics.png"; tree = "shot-tree.png"
     "wiki-inspect-file" = "inspect-file.png"; "wiki-settings-accessibility" = "settings-accessibility.png"; "wiki-color-vision" = "color-vision.png"; "wiki-supporter" = "supporter.png"
+    "wiki-hover" = "hover-card.png"; "wiki-tabs-folder" = "tabs-folder.png"
 }
 if ($Scenes.Count -eq 0) { $Scenes = @($files.Keys) }
 

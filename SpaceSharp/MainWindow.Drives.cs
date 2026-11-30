@@ -16,25 +16,46 @@ namespace SpaceSharp;
 /// <summary>The side panel's drive list and the pretend PC used for screenshots and the mock system.</summary>
 public partial class MainWindow
 {
-    /// <summary>Rebuilds the side panel's drive list: the pretend PC's drives in mock mode, otherwise every ready drive that reports a size.</summary>
+    /// <summary>Rebuilds the side panel's list: on the start screen every ready drive, to scan; while a scan is open the saved scans, to switch between.</summary>
     private void BuildDrives()
     {
         DriveList.Children.Clear();
+        SetDrivesHeading();
+        if (_root is { } openRoot)
+        {
+            // Beside a map the list is for switching: the saved scans, which open without a scan.
+            BuildScanList(openRoot.FullPath);
+            return;
+        }
+        foreach (ReadyDrive drive in ReadyDrives())
+        {
+            AddDriveRow(drive.Root, drive.Name, drive.Label, drive.Kind, drive.Format, drive.Total, drive.Free);
+        }
+    }
+
+    /// <summary>A drive that can be scanned now.</summary>
+    /// <param name="Root">The drive root to scan (for example <c>C:\</c>).</param>
+    /// <param name="Name">The short name shown before the label; on Windows the letter with its colon.</param>
+    /// <param name="Label">The volume label, possibly blank.</param>
+    /// <param name="Kind">The detected drive kind.</param>
+    /// <param name="Format">The file system name (NTFS, exFAT, ...).</param>
+    /// <param name="Total">The drive's size in bytes, above 0.</param>
+    /// <param name="Free">Free bytes.</param>
+    private sealed record ReadyDrive(string Root, string Name, string? Label, DriveKind Kind, string Format, long Total, long Free);
+
+    /// <summary>The drives that are ready and report a size; on the pretend PC, its drives.</summary>
+    /// <returns>One entry per drive in the system's order; drives that are not ready or refuse their sizes are left out, and so are the system's own small partitions.</returns>
+    private List<ReadyDrive> ReadyDrives()
+    {
+        var drives = new List<ReadyDrive>();
         if (_mock)
         {
             foreach (MockSystem.Drive mockDrive in MockSystem.Drives)
             {
                 DriveKind kind = Enum.TryParse<DriveKind>(mockDrive.Kind, out DriveKind parsedKind) ? parsedKind : DriveKind.Unknown;
-                AddDriveRow(
-                    mockDrive.Root,
-                    mockDrive.Root.TrimEnd('\\'),
-                    mockDrive.Label,
-                    kind,
-                    mockDrive.Format,
-                    mockDrive.Total,
-                    mockDrive.Total - mockDrive.Used);
+                drives.Add(new ReadyDrive(mockDrive.Root, mockDrive.Root.TrimEnd('\\'), mockDrive.Label, kind, mockDrive.Format, mockDrive.Total, mockDrive.Total - mockDrive.Used));
             }
-            return;
+            return drives;
         }
 
         foreach (DriveInfo drive in DriveInfo.GetDrives())
@@ -64,13 +85,19 @@ public partial class MainWindow
             {
                 continue;
             }
+            if (SystemVolumes.IsReserved(drive.VolumeLabel, total, drive.DriveType == DriveType.Fixed))
+            {
+                // System Reserved, EFI and Recovery partitions are the system's own and are not offered for scanning.
+                continue;
+            }
 
             string name = OperatingSystem.IsWindows() ? drive.Name.TrimEnd('\\') : drive.Name;
-            AddDriveRow(drive.RootDirectory.FullName, name, drive.VolumeLabel, DriveKinds.Detect(drive), drive.DriveFormat, total, free);
+            drives.Add(new ReadyDrive(drive.RootDirectory.FullName, name, drive.VolumeLabel, DriveKinds.Detect(drive), drive.DriveFormat, total, free));
         }
+        return drives;
     }
 
-    /// <summary>Adds one drive to the side panel: the logo tile, the letter and label, the capacity bar, the kind, and the used and free figures; clicking it scans the drive.</summary>
+    /// <summary>Adds one drive to the side panel: the logo tile, the letter and label, the capacity bar, the kind, and the used and free figures; clicking it scans the drive, or goes to its tab when the drive is already open in one.</summary>
     /// <param name="rootPath">The drive root to scan when clicked (for example <c>C:\</c>).</param>
     /// <param name="name">The drive's short name as shown before its label and in the tooltip; on Windows the letter with its colon.</param>
     /// <param name="volumeLabel">The volume label; null or blank shows the localized "no label" text instead.</param>
@@ -124,6 +151,15 @@ public partial class MainWindow
             // Small, so it fits beside the kind; in a panel too narrow even for that it wraps and is never cut.
             TextWrapping = TextWrapping.Wrap
         };
+        // A drive that is open in another tab says so where its figures were: a second scan of it would only be the same map twice.
+        ScanTab? openIn = TabFor(rootPath);
+        if (openIn is not null)
+        {
+            usedText.Text = Strings.Get("Switch_InTab");
+            usedText.Classes.Remove("dim");
+            usedText.FontWeight = FontWeight.SemiBold;
+            usedText.Bind(TextBlock.ForegroundProperty, this.GetResourceObservable("Link"));
+        }
         bottom.Children.Add(usedText);
         bottom.Children.Add(kindLabel);
         // The bar is the exact reading; the tile's small cube only hints at it.
@@ -136,10 +172,19 @@ public partial class MainWindow
         grid.Children.Add(tile);
         grid.Children.Add(body);
         string usedOf = Strings.Format("Drive_UsedOf", SizeFormatter.Format(total - free), SizeFormatter.Format(total), kindText);
-        ToolTip.SetTip(grid, $"{name}  {title}\n{usedOf}");
+        ToolTip.SetTip(grid, openIn is null ? $"{name}  {title}\n{usedOf}" : $"{name}  {title}\n{usedOf}\n{Strings.Get("Switch_InTab")}");
 
         var button = new Button { Classes = { "drive" }, Content = grid, Tag = rootPath };
-        button.Click += (_, _) => _ = ScanAsync((string)button.Tag!);
+        button.Click += (_, _) =>
+        {
+            // Asked again at the click: the tab may have been closed since the row was built.
+            if (TabFor((string)button.Tag!) is { } tab)
+            {
+                SwitchToTab(tab);
+                return;
+            }
+            _ = ScanAsync((string)button.Tag!);
+        };
         DriveList.Children.Add(button);
     }
 

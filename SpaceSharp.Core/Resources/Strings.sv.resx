@@ -164,7 +164,7 @@
   <data name="Dialog_SaveScan" xml:space="preserve"><value>Spara skanning</value></data>
   <data name="Dialog_ScanFailed" xml:space="preserve"><value>Skanningen misslyckades</value></data>
   <data name="Dialog_OutOfMemory32" xml:space="preserve"><value>32-bitarsversionen fick slut på minne innan skanningen var klar. En 32-bitarsprocess kan bara adressera några få gigabyte oavsett hur mycket RAM datorn har, så en enhet med så här många filer kräver 64-bitarsversionen (SpaceSharp-win-x64).</value></data>
-  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp-skanning (*.sscan)|*.sscan</value></data>
+  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp-skanning (*.sharpmap)|*.sharpmap;*.sscan</value></data>
   <data name="Drive_Free" xml:space="preserve"><value>{0} ledigt</value></data>
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} använt av {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Lokal disk</value></data>
@@ -226,7 +226,6 @@
   <data name="Key_Copy" xml:space="preserve"><value>Kopiera de markerade sökvägarna</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Flytta det markerade objektet till Papperskorgen</value></data>
   <data name="Key_Filter" xml:space="preserve"><value>Filtrera kartan</value></data>
-  <data name="Key_Grouping" xml:space="preserve"><value>Växla täthet till Allt (ingen gruppering) och tillbaka</value></data>
   <data name="Key_Inspect" xml:space="preserve"><value>Granska markeringen</value></data>
   <data name="Key_NextColor" xml:space="preserve"><value>Nästa färgläge</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Öppna en sparad skanning</value></data>
@@ -722,7 +721,7 @@
   <data name="Settings_Treemap" xml:space="preserve"><value>Trädkarta</value></data>
   <data name="Settings_Treemap_Desc" xml:space="preserve"><value>Inget av detta är nödvändigt, men det ändrar hur kartan upplevs.</value></data>
   <data name="Treemap_Density" xml:space="preserve"><value>Täthet</value></data>
-  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Hur många små objekt kartan ritar innan de grupperas i en "312 filer"-ruta eller utelämnas. Gles är lugn, Maximal grupperar bara de allra minsta, Allt grupperar aldrig. Kortkommando: G växlar till Allt och tillbaka.</value></data>
+  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Hur många små objekt kartan ritar innan de grupperas i en "312 filer"-ruta eller utelämnas. Gles är lugn, Maximal grupperar bara de allra minsta.</value></data>
   <data name="Density_Sparse" xml:space="preserve"><value>Gles</value></data>
   <data name="Density_Normal" xml:space="preserve"><value>Normal</value></data>
   <data name="Density_Dense" xml:space="preserve"><value>Tät</value></data>
@@ -748,7 +747,6 @@
   <data name="Treemap_ShowDates" xml:space="preserve"><value>Visa datum</value></data>
   <data name="Treemap_ShowCounts" xml:space="preserve"><value>Visa antal filer</value></data>
   <data name="Group_FilesCount" xml:space="preserve"><value>{0:N0} filer</value></data>
-  <data name="Density_Everything" xml:space="preserve"><value>Allt (ingen gruppering)</value></data>
   <data name="Status_Density" xml:space="preserve"><value>Täthet: {0}</value></data>
   <data name="SettingsTab_General" xml:space="preserve"><value>Allmänt</value></data>
   <data name="SettingsTab_Appearance" xml:space="preserve"><value>Utseende</value></data>
@@ -979,7 +977,7 @@
   <data name="Palette_NoCustom" xml:space="preserve"><value>Inga egna paletter ännu. Ny palett… gör en i redigeraren; palettmappen tar även JSON-filer (Inställningar › Utseende).</value></data>
   <data name="Palette_SwitchesTheme" xml:space="preserve"><value>Väljer du en av dessa byts det till {0} tema</value></data>
   <data name="Palette_CustomAbout" xml:space="preserve"><value>Från din palettmapp · {0}</value></data>
-  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Dämpade färger på grått; standarden</value></data>
+  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Dämpade färger på grått</value></data>
   <data name="PaletteAbout_Ocean" xml:space="preserve"><value>Blått och blågrönt</value></data>
   <data name="PaletteAbout_Sunset" xml:space="preserve"><value>Rött via guld till plommon</value></data>
   <data name="PaletteAbout_Forest" xml:space="preserve"><value>Grönt, mossa och bark</value></data>
@@ -989,8 +987,8 @@
   <data name="PaletteAbout_Twilight" xml:space="preserve"><value>Indigo, violett och lite rosa</value></data>
   <data name="PaletteAbout_Copper" xml:space="preserve"><value>Koppar, mässing, oliv och rost</value></data>
   <data name="PaletteAbout_Prism" xml:space="preserve"><value>Hela spektrumet i full styrka</value></data>
-  <data name="PaletteAbout_Monochrome" xml:space="preserve"><value>Gråtoner, bärnsten som accent</value></data>
-  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Mjuka toner i alla nyanser; standarden i ljust tema</value></data>
+  <data name="PaletteAbout_Canyon" xml:space="preserve"><value>Röd klippa, salvia, turkos och sand</value></data>
+  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Mjuka toner i alla nyanser</value></data>
   <data name="PaletteAbout_Paper" xml:space="preserve"><value>Blekta toner på papper</value></data>
   <data name="PaletteAbout_Candy" xml:space="preserve"><value>Sött och klart</value></data>
   <data name="PaletteAbout_Nordic" xml:space="preserve"><value>Nord-färgerna, frost och norrsken</value></data>
@@ -1315,6 +1313,12 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Ach_NewestFirst" xml:space="preserve"><value>Nyaste först</value></data>
   <data name="Ach_StillOut" xml:space="preserve"><value>Fortfarande där ute</value></data>
   <data name="Ach_StillOutHint" xml:space="preserve"><value>Klicka på en för att få en ledtråd. Den sista, {0}, kommer med temat {1}.</value></data>
+  <data name="AchGroup_BetweenScans" xml:space="preserve"><value>Mellan två skanningar</value></data>
+  <data name="AchGroup_Scanning" xml:space="preserve"><value>Skanning</value></data>
+  <data name="AchGroup_Finds" xml:space="preserve"><value>Det en skanning hittar</value></data>
+  <data name="AchGroup_CleaningUp" xml:space="preserve"><value>Städning</value></data>
+  <data name="AchGroup_AroundTheApp" xml:space="preserve"><value>Runt i appen</value></data>
+  <data name="AchGroup_Last" xml:space="preserve"><value>Den sista</value></data>
   <data name="Ach_NoneYet" xml:space="preserve"><value>Inga ännu. De dyker upp medan du använder appen.</value></data>
   <data name="Ach_AllFound" xml:space="preserve"><value>Det finns inget mer att hitta.</value></data>
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Låst. Hur du får den är hemligt tills du har den.</value></data>
@@ -1518,7 +1522,7 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Scan_Stop" xml:space="preserve"><value>Stoppa</value></data>
   <data name="Scan_StopTip" xml:space="preserve"><value>Stoppa skanningen och gå tillbaka till startsidan; det som lästs hittills kastas (Esc)</value></data>
   <data name="Settings_ScanCard" xml:space="preserve"><value>Skanningskort</value></data>
-  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Var förloppskortet ligger medan en skanning pågår. Eller dra själva kortet till ett hörn av kartan.</value></data>
+  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Var förloppskortet ligger medan en skanning pågår. Eller dra själva kortet till ett hörn av kartan eller till mitten.</value></data>
   <data name="Settings_Minimap" xml:space="preserve"><value>Minikarta</value></data>
   <data name="Settings_Minimap_Desc" xml:space="preserve"><value>Medan du har zoomat in: en liten, enkel bild av skanningens största mappar i ett hörn av kartan, med en ruta där du är. Klicka eller dra i den för att flytta. Eller kantmarkörer: två tunna staplar längs kartans kanter, som inte täcker något. Högerklicka på bilden för att dölja den.</value></data>
   <data name="Settings_MinimapLevels" xml:space="preserve"><value>Nivåer i minikartan</value></data>
@@ -1552,4 +1556,47 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Supportrar</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp är gratis och förblir gratis. De här personerna har bidragit med en [supporternyckel](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp är gratis och förblir gratis. En [supporternyckel](https://spacesharp.app/supporter/) är ett sätt att säga tack, och den lägger till ditt namn här.</value></data>
+  <data name="Tip_LargestHere" xml:space="preserve"><value>Störst av {0:N0} filer här</value></data>
+  <data name="Tip_GrewSince" xml:space="preserve"><value>Växte {0} sedan förra skanningen</value></data>
+  <data name="Tip_ShrankSince" xml:space="preserve"><value>Krympte {0} sedan förra skanningen</value></data>
+  <data name="Tip_UnchangedSince" xml:space="preserve"><value>Oförändrad sedan förra skanningen</value></data>
+  <data name="Tip_HintZoom" xml:space="preserve"><value>Dubbelklicka för att zooma in</value></data>
+  <data name="Tip_HintZoomFolder" xml:space="preserve"><value>Dubbelklicka för att zooma till mappen</value></data>
+  <data name="Tip_HintInspect" xml:space="preserve"><value>{0} för att granska</value></data>
+  <data name="Tip_HintMenu" xml:space="preserve"><value>Högerklicka för mer</value></data>
+  <data name="Basket_Title" xml:space="preserve"><value>Korg</value></data>
+  <data name="Basket_Summary" xml:space="preserve"><value>{0} i korgen, {1} frigörs</value></data>
+  <data name="Basket_Empty" xml:space="preserve"><value>Korgen är tom. Dra filer eller mappar från kartan till korgen, eller högerklicka på en och välj Lägg i korgen. Inget tas bort förrän du bestämmer det här.</value></data>
+  <data name="Basket_Add" xml:space="preserve"><value>Lägg i korgen</value></data>
+  <data name="Basket_EmptyIt" xml:space="preserve"><value>Töm korgen</value></data>
+  <data name="Basket_Remove" xml:space="preserve"><value>Ta ur korgen</value></data>
+  <data name="Basket_DropHint" xml:space="preserve"><value>Släpp på korgen för att samla</value></data>
+  <data name="Basket_ReleaseHint" xml:space="preserve"><value>Släpp för att lägga till</value></data>
+  <data name="Basket_Carry" xml:space="preserve"><value>{0:N0} valda · {1}</value></data>
+  <data name="Basket_Added" xml:space="preserve"><value>Lagt i korgen: {0:N0}</value></data>
+  <data name="Basket_AlreadyIn" xml:space="preserve"><value>Ligger redan i korgen</value></data>
+  <data name="Basket_LeftOut" xml:space="preserve"><value>Utelämnade eftersom systemet behöver dem: {0}</value></data>
+  <data name="Basket_Protected" xml:space="preserve"><value>Systemet behöver detta, så det kan inte tas bort</value></data>
+  <data name="Protect_Refused" xml:space="preserve"><value>Inte borttaget eftersom systemet behöver det: {0}</value></data>
+  <data name="Switch_NotScanned" xml:space="preserve"><value>Inte skannade än</value></data>
+  <data name="Switch_ScanNow" xml:space="preserve"><value>Skanna nu</value></data>
+  <data name="Switch_Scans" xml:space="preserve"><value>Skanningar</value></data>
+  <data name="Switch_ScannedAgo" xml:space="preserve"><value>Skannad {0}</value></data>
+  <data name="Switch_Showing" xml:space="preserve"><value>Visas nu</value></data>
+  <data name="Switch_ScansHint" xml:space="preserve"><value>Klicka på en för att öppna den i en ny flik. Inget skannas igen.</value></data>
+  <data name="Switch_InTab" xml:space="preserve"><value>Öppen i en flik</value></data>
+  <data name="Tabs_New" xml:space="preserve"><value>Ny flik</value></data>
+  <data name="Tabs_Close" xml:space="preserve"><value>Stäng fliken</value></data>
+  <data name="Tabs_Limit" xml:space="preserve"><value>{0} skanningar är öppna, och det är flest på en gång. Stäng en för att öppna en annan.</value></data>
+  <data name="Key_NextTab" xml:space="preserve"><value>Nästa flik</value></data>
+  <data name="Settings_ScanAnimation" xml:space="preserve"><value>Rutor i rörelse under en filtabellskanning</value></data>
+  <data name="Settings_ScanAnimation_Desc" xml:space="preserve"><value>Medan filtabellen läses finns ingen karta att rita, så enkla rutor rör sig på dess plats. Av visar en stilla, prickig bakgrund i stället.</value></data>
+  <data name="Settings_VsCode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="Settings_VsCodeExtension" xml:space="preserve"><value>SpaceSharp i VS Code</value></data>
+  <data name="Settings_VsCodeExtension_Desc" xml:space="preserve"><value>Visar sparade skanningar som en tabell i VS Code och lägger till ”Scan in SpaceSharp” i mappmenyn i dess Utforskare. Tillägget följer med SpaceSharp; inget laddas ned.</value></data>
+  <data name="VsCode_Install" xml:space="preserve"><value>Installera tillägget</value></data>
+  <data name="VsCode_Installed" xml:space="preserve"><value>Installerat</value></data>
+  <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code hittades inte på den här datorn. Installera det, eller se till att kommandot ”code” finns i PATH, och försök igen.</value></data>
+  <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code kunde inte installera tillägget.</value></data>
+  <data name="VsCode_InstallAgain" xml:space="preserve"><value>Installera igen</value></data>
 </root>

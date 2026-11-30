@@ -16,13 +16,17 @@ namespace SpaceSharp;
 /// <summary>The value editors: percent and pixel sliders, color choices, the light compass, and the footer's Reset and Close.</summary>
 public partial class SettingsWindow
 {
+    private const int CoarseStep = 5;    // sliders where single percents cannot be told apart stop at every fifth
+    private const int ShadingStep = CoarseStep;
+
     /// <summary>A slider for a percentage setting.</summary>
     /// <param name="value">Initial value in percent.</param>
     /// <param name="onChanged">Receives the rounded value on every change while dragging, then settings save and apply as in <see cref="Change"/>.</param>
     /// <param name="max">Upper end of the range in percent; the lower end is 0.</param>
+    /// <param name="step">The slider stops at every multiple of this; 1 leaves every percent reachable.</param>
     /// <returns>The slider with its value shown to the right.</returns>
-    private Control PercentSlider(int value, Action<int> onChanged, int max = 100) =>
-        ValueSlider(value, 0, max, onChanged, percent => percent.ToString(CultureInfo.CurrentCulture));
+    private Control PercentSlider(int value, Action<int> onChanged, int max = 100, int step = 1) =>
+        ValueSlider(value, 0, max, onChanged, percent => percent.ToString(CultureInfo.CurrentCulture), step);
 
     /// <summary>A slider for a pixel setting, labeled with the localized pixel unit.</summary>
     /// <param name="value">Initial value in pixels.</param>
@@ -39,20 +43,22 @@ public partial class SettingsWindow
     /// <param name="max">Upper end of the range.</param>
     /// <param name="onChanged">Receives the rounded value on every change while dragging, then settings save and apply as in <see cref="Change"/>.</param>
     /// <param name="format">Turns a value into the label text, such as "35" or "4 px".</param>
+    /// <param name="step">The slider stops at every multiple of this, by mouse and by keyboard. A value saved between two stops is shown as it is until the slider is moved.</param>
     /// <returns>A 220 px grid holding the slider and the label.</returns>
-    private Control ValueSlider(int value, int min, int max, Action<int> onChanged, Func<int, string> format)
+    private Control ValueSlider(int value, int min, int max, Action<int> onChanged, Func<int, string> format, int step = 1)
     {
+
         var grid = new Grid { Width = 220, ColumnDefinitions = new ColumnDefinitions("*,44") };
         var slider = new Slider
         {
             Minimum = min,
             Maximum = max,
             Value = value,
-            SmallChange = 1,
-            LargeChange = Math.Max(1, (max - min) / 10),
+            SmallChange = step,
+            LargeChange = Math.Max(step, (max - min) / 10),
             VerticalAlignment = VerticalAlignment.Center,
-            IsSnapToTickEnabled = max - min <= 20,
-            TickFrequency = 1
+            IsSnapToTickEnabled = step > 1 || max - min <= 20,
+            TickFrequency = step
         };
         var label = new TextBlock { Text = format(value), FontSize = FontSizes.Body, TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Classes = { "dim" } };
         Grid.SetColumn(label, 1);

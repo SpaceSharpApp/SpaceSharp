@@ -37,7 +37,7 @@ While a scan runs, a small card in the map's corner shows the stage, the file co
 
 ## What you see afterwards
 
-The map, with the path row above it and the side panel on the left. Big boxes are where the space is. [Reading the map](Reading-the-Map) explains what everything means; [Navigating](Navigating) covers zoom and the panels.
+The map, with the open scans as tabs above it, the path in the status bar under it and the side panel on the left. Big boxes are where the space is. [Reading the map](Reading-the-Map) explains what everything means; [Navigating](Navigating) covers zoom and the panels.
 
 The scan is saved automatically, so next time the start screen offers it with one click and the scan after that is compared with it. [Saved scans and the start screen](Saved-Scans-and-the-Start-Screen) has the details.
 

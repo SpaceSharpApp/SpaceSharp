@@ -22,10 +22,12 @@
              Color by and Palette show with the map only -->
         <StackPanel x:Name="ToolbarRight" DockPanel.Dock="Right" Orientation="Horizontal">
           <TextBlock x:Name="ColorLabel" Classes="dim" VerticalAlignment="Center" Margin="0,0,8,0" />
-          <ComboBox x:Name="ColorCombo" Width="130" SelectionChanged="ColorMode_Changed" />
+          <ComboBox x:Name="ColorCombo" Classes="flat" Width="130" SelectionChanged="ColorMode_Changed" />
           <TextBlock x:Name="PaletteLabel" Classes="dim" VerticalAlignment="Center" Margin="14,0,8,0" />
-          <Button x:Name="PaletteButton" Classes="combo" Width="250" />
+          <Button x:Name="PaletteButton" Classes="combo flat" Width="250" />
           <Border x:Name="MapColorsDivider" Classes="divider" />
+          <!-- the basket: a drop target while a selection is carried from the map, and the button that opens what was collected -->
+          <Button x:Name="BasketButton" Classes="tool" Margin="0,0,6,0" Padding="9,0" />
           <Button x:Name="SettingsButton" Classes="tool" Margin="0,0,6,0" Click="Settings_Click"><controls:Icon Glyph="{StaticResource Icon.Settings}" Width="15" Height="15" /></Button>
           <Button x:Name="ThemeButton" Classes="tool" Margin="0,0,6,0" Click="Theme_Click"><controls:Icon x:Name="ThemeIcon" Glyph="{StaticResource Icon.Moon}" Width="15" Height="15" /></Button>
           <Button x:Name="AboutButton" Classes="tool" Click="About_Click"><controls:Icon Glyph="{StaticResource Icon.Info}" Width="15" Height="15" /></Button>
@@ -53,8 +55,9 @@
       </DockPanel>
     </Border>
 
-    <!-- ============================================================ path row -->
-    <Border DockPanel.Dock="Top" Background="{DynamicResource Window}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,0,1" Padding="6,4" MinHeight="36">
+    <!-- ============================================================ scan row: the open scans as tabs, and what belongs to the one on screen.
+         One row, not two: the tabs take the start side, the size, Snapshot and Filter the end. The path is in the status bar. -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,0,1" Padding="10,5,6,5" MinHeight="40">
       <DockPanel>
         <!-- The filter text lives here, hidden: shortcuts, presets and both filter faces all write to it. -->
         <TextBox x:Name="FilterBox" IsVisible="False" Width="0" TextChanged="FilterBox_TextChanged" />
@@ -62,7 +65,12 @@
         <!-- beside the map it takes a picture of, with a label: a lone icon at the end of the toolbar said nothing -->
         <Button x:Name="PictureButton" DockPanel.Dock="Right" Classes="tool" Height="28" Padding="8,0,10,0" Margin="12,0,0,0" Click="SavePicture_Click" />
         <TextBlock x:Name="BreadcrumbInfo" DockPanel.Dock="Right" Classes="dim" VerticalAlignment="Center" Margin="12,0,4,0" />
-        <StackPanel x:Name="Crumbs" Orientation="Horizontal" ClipToBounds="True" VerticalAlignment="Center" />
+        <!-- the tabs: shown as soon as a scan is open; they scroll sideways when there are more than fit -->
+        <Border x:Name="TabStrip" IsVisible="False" VerticalAlignment="Center">
+          <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="TabList" Orientation="Horizontal" />
+          </ScrollViewer>
+        </Border>
       </DockPanel>
     </Border>
 
@@ -72,10 +80,14 @@
     </Border>
 
     <!-- ============================================================ status bar -->
-    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="12,6">
+    <!-- From the start: the path of the folder the map shows, each step a button; then what the pointer is over or the last thing that
+         happened; the meters at the end. The bar keeps one height whether or not there is a path. -->
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="6,2,12,2" MinHeight="32">
       <DockPanel>
         <StackPanel x:Name="StatusMeters" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" />
-        <TextBlock x:Name="StatusText" TextTrimming="CharacterEllipsis" />
+        <StackPanel x:Name="Crumbs" DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" />
+        <Border x:Name="StatusDivider" DockPanel.Dock="Left" IsVisible="False" Width="1" Height="16" Margin="10,0,10,0" VerticalAlignment="Center" Background="{DynamicResource Stroke}" />
+        <TextBlock x:Name="StatusText" VerticalAlignment="Center" Margin="6,0,0,0" TextTrimming="CharacterEllipsis" />
       </DockPanel>
     </Border>
 
@@ -113,6 +125,8 @@
     <!-- ============================================================ map -->
     <Grid x:Name="MapHost" Background="{DynamicResource Window}">
       <controls:TreemapControl x:Name="Treemap" MapBackground="{DynamicResource MapBackground}" />
+      <!-- plain boxes that drift, split and fade while a file-table scan has no map to draw yet -->
+      <controls:ScanDrift x:Name="ScanDrift" IsVisible="False" />
 
       <!-- the Tree view, in the map's place: a control of its own, in Views/Tree/ -->
       <views:TreePage x:Name="FolderTreeView" IsVisible="False" Background="{DynamicResource Window}" />
@@ -165,19 +179,36 @@
            card near the right edge cannot change the map's size or its own width and flicker between two places. -->
       <Canvas x:Name="TipLayer" IsHitTestVisible="False" ClipToBounds="True">
         <Border x:Name="HoverTip" IsVisible="False" IsHitTestVisible="False"
-                Background="{DynamicResource MenuBg}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="12,8"
-                MinWidth="200" MaxWidth="360" BoxShadow="0 3 14 0 #73000000">
+                Background="{DynamicResource MenuBg}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="8"
+                MinWidth="250" MaxWidth="360" BoxShadow="0 3 14 0 #73000000">
           <StackPanel>
-            <DockPanel>
-              <TextBlock x:Name="TipSize" DockPanel.Dock="Right" FontSize="14" FontWeight="SemiBold" Margin="12,0,0,0" VerticalAlignment="Center" />
-              <TextBlock x:Name="TipName" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-            </DockPanel>
-            <StackPanel x:Name="TipLines" Margin="0,2,0,0" />
+            <StackPanel Margin="13,10,13,11">
+              <!-- what it is and how big: the name wraps to a second line before it is shortened, the size never moves -->
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                <controls:Icon x:Name="TipIcon" Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,0,0" />
+                <TextBlock x:Name="TipName" Grid.Column="1" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="TipSize" Grid.Column="2" FontSize="14" FontWeight="Bold" Margin="6,0,0,0" VerticalAlignment="Top" />
+              </Grid>
+              <!-- the share of the folder in view, drawn and written; the two star columns are sized by ShowShare -->
+              <Grid x:Name="TipShare" ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,9,0,0">
+                <Border Height="4" MinWidth="90" CornerRadius="2" Background="{DynamicResource Stroke}" ClipToBounds="True" VerticalAlignment="Center">
+                  <Grid x:Name="TipShareTrack" ColumnDefinitions="*,*">
+                    <Border Background="{DynamicResource Accent}" CornerRadius="2" />
+                  </Grid>
+                </Border>
+                <TextBlock x:Name="TipShareText" Grid.Column="1" FontSize="12" MaxWidth="210" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+              </Grid>
+              <StackPanel x:Name="TipLines" Margin="0,10,0,0" Spacing="6" />
+            </StackPanel>
+            <!-- what the mouse and keyboard do with the item under the pointer -->
+            <Border x:Name="TipFoot" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="13,7,13,8">
+              <TextBlock x:Name="TipHints" Classes="dim" FontSize="11" TextWrapping="Wrap" />
+            </Border>
           </StackPanel>
         </Border>
       </Canvas>
 
-      <!-- the achievement toast: bottom right of the map for seven seconds or until clicked; filled by ShowNextToast -->
+      <!-- the achievement toast: bottom right of the map for seven seconds; a click opens the Achievements window; filled by ShowNextToast -->
       <Border x:Name="AchievementToast" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,18" Width="340"
               Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="10" ClipToBounds="True"
               BoxShadow="0 6 24 0 #80000000" Cursor="Hand">
@@ -199,7 +230,7 @@
       </Border>
 
       <!-- the filter drawer (the default filter layout): a sheet over the right of the map -->
-      <Border x:Name="FilterDrawer" HorizontalAlignment="Right" Width="380" IsVisible="False" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1,0,0,0" BoxShadow="0 0 24 0 #80000000">
+      <Border x:Name="FilterDrawer" HorizontalAlignment="Right" Width="408" IsVisible="False" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1,0,0,0" BoxShadow="0 0 24 0 #80000000">
         <DockPanel>
           <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,0,1" Padding="16,0" Height="44">
             <DockPanel>
@@ -313,6 +344,19 @@
       </Grid>
     </Grid>
   </DockPanel>
+  <!-- what follows the pointer while a selection is carried to the basket; over the whole window, since the basket is in the toolbar -->
+  <Canvas x:Name="CarryLayer" IsHitTestVisible="False">
+    <Border x:Name="CarryGhost" IsVisible="False" Background="{DynamicResource MenuBg}" BorderBrush="{DynamicResource Accent}" BorderThickness="1" CornerRadius="7"
+            Padding="11,8" MaxWidth="340" BoxShadow="0 8 22 0 #80000000">
+      <StackPanel Spacing="3">
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <controls:Icon x:Name="CarryIcon" Width="14" Height="14" VerticalAlignment="Center" />
+          <TextBlock x:Name="CarryTitle" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="CarryHint" Classes="dim" FontSize="11.5" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+  </Canvas>
   <!-- the dim behind Settings, Inspect, About and the update prompt; its opacity is Settings › Appearance › Dim behind windows -->
   <Border x:Name="DimOverlay" Background="Black" Opacity="0" IsVisible="False" IsHitTestVisible="False" />
   </Grid>

@@ -4,8 +4,8 @@ SpaceSharp has achievements, twenty-six of them, since 2.6 (five came with 2.7).
 
 ## Where they show up
 
-- **A toast** in the corner of the map announces a new one for seven seconds, with its name and what earned it.
-- **About › Achievements**, or the **T** key, opens them as a journal: the ones you have down a dated line, newest first, each with what earned it, and beside it a **Still out there** panel with the names of the ones you do not have. Click a locked one to peek at its hint under the panel; click again to hide it.
+- **A toast** in the corner of the map announces a new one for seven seconds, with its name and what earned it. Click the toast to open the Achievements window.
+- **About › Achievements**, or the **T** key, opens them as a journal: the ones you have down a dated line, newest first, each with what earned it, and beside it a **Still out there** panel that draws the ones you do not have as a small map, the way the app draws a drive: a frame for each kind (between two scans, scanning, what a scan finds, cleaning up, around the app, and the last one) and a box with the name of each locked achievement, larger the more it asks for. Click a box to turn it amber and peek at its hint under the map; click again to hide it.
 - **Collector**, the last one, opens a small window instead of a toast, and unlocks the **Gold** theme in Settings › Appearance ([Palettes and looks](Palettes-and-Looks#looks)).
 
 <p align="center"><img src="images/achievement-toast.png" width="900" alt="A toast announcing an achievement"></p>

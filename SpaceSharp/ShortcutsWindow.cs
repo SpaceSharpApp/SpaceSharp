@@ -214,7 +214,7 @@ public sealed class ShortcutsWindow : Window
         {
             (Strings.Get("Keys_Navigate"), new[]
             {
-                (Mac ? "⌫" : "Backspace", Strings.Get("Key_Up")), (Mac ? "fn+←" : "Home", Strings.Get("Key_WholeMap")), ("F5", Strings.Get("Key_Rescan")), (WithCtrl("W"), Strings.Get("Key_CloseScan")), (Mac ? "esc" : "Esc", Strings.Get("Key_CancelScan"))
+                (Mac ? "⌫" : "Backspace", Strings.Get("Key_Up")), (Mac ? "fn+←" : "Home", Strings.Get("Key_WholeMap")), ("F5", Strings.Get("Key_Rescan")), (WithCtrl("W"), Strings.Get("Key_CloseScan")), (Mac ? "⌃Tab" : "Ctrl+Tab", Strings.Get("Key_NextTab")), (Mac ? "esc" : "Esc", Strings.Get("Key_CancelScan"))
             }),
             (Strings.Get("Keys_Select"), new[]
             {

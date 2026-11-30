@@ -37,8 +37,9 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Second instance: forward the arguments and exit; fall through if the first cannot be reached.
-            if (!Instance.TryClaim() && SingleInstance.SendArguments(StartupArgs))
+            // Second instance: forward the arguments and exit; fall through if the first cannot be reached. An audit run stands
+            // alone: the script starts several at once, one per language, and none of them is the app someone is using.
+            if (Args.Audit is null && !Instance.TryClaim() && SingleInstance.SendArguments(StartupArgs))
             {
                 desktop.Shutdown();
                 return;

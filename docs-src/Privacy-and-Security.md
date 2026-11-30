@@ -19,7 +19,7 @@ Only under your own profile:
 | Where | What |
 |---|---|
 | `%AppData%\SpaceSharp\settings.json` | Settings |
-| `%LocalAppData%\SpaceSharp\scans` | The last scan of each drive or folder and the one before it, as gzip-compressed `.sscan` files: full paths, sizes, dates and attributes, never contents |
+| `%LocalAppData%\SpaceSharp\scans` | The last scan of each drive or folder and the one before it, as gzip-compressed `.sharpmap` files: full paths, sizes, dates and attributes, never contents |
 | `%LocalAppData%\SpaceSharp\palettes` | Custom palettes |
 | `%LocalAppData%\SpaceSharp\achievements.json` | Which achievements you have and when, and the counters a few of them need |
 | `%LocalAppData%\SpaceSharp\logs` | Crash logs (the last twenty), written only on an unexpected error: the exception, stack traces, the version, the Windows version and the install kind |

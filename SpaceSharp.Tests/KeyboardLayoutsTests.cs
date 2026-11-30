@@ -2,6 +2,7 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Tests;
 
+/// <summary>The keyboards the shortcut sheet can draw, and which one a Windows layout id picks.</summary>
 public class KeyboardLayoutsTests
 {
     /// <summary>The keys the shortcuts light up; every layout must print each exactly once.</summary>
@@ -36,6 +37,13 @@ public class KeyboardLayoutsTests
     [InlineData("garbage", "QWERTY")]
     [InlineData(null, "QWERTY")]
     public void WindowsLayoutIdsMapToTheRightKeyboard(string? klid, string expected) => Assert.Equal(expected, KeyboardLayouts.FromWindowsKlid(klid));
+
+    /// <summary>The tests below walk <see cref="KeyboardLayouts.All"/>; this one makes sure there is something to walk, and that the default comes first.</summary>
+    [Fact]
+    public void TheLayoutsAreTheEightTheSheetOffersWithQwertyFirst()
+    {
+        Assert.Equal(new[] { "QWERTY", "Nordic", "QWERTZ", "AZERTY", "Spanish", "Italian", "Dvorak", "Colemak" }, KeyboardLayouts.All.Select(layout => layout.Name));
+    }
 
     [Fact]
     public void EveryLayoutPrintsEachShortcutKeyOnce()
@@ -74,12 +82,19 @@ public class KeyboardLayoutsTests
     }
 
     [Fact]
-    public void IsoLayoutsHaveTheExtraKeysAndAnsiLayoutsDoNot()
+    public void IsoLayoutsHaveTheTwoExtraKeysAndAnsiLayoutsDoNot()
     {
+        // The four rows hold 13, 12, 11 and 10 keys. An ISO keyboard adds one key by Enter and one left of the bottom row.
+        const int keysOnAnAnsiBoard = 13 + 12 + 11 + 10;
         foreach (KeyboardLayout layout in KeyboardLayouts.All)
         {
             bool iso = layout.Name is "Nordic" or "QWERTZ" or "AZERTY" or "Spanish" or "Italian";
+            List<string> keys = layout.AllKeys().ToList();
+
             Assert.Equal(iso, layout.Iso);
+            Assert.Equal(keysOnAnAnsiBoard + (iso ? 2 : 0), keys.Count);
+            Assert.Equal(iso, layout.Extra is not null && keys.Contains(layout.Extra));
+            Assert.Equal(iso, keys.Contains(layout.IsoLeft));
         }
     }
 

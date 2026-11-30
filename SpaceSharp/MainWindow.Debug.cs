@@ -77,12 +77,16 @@ public partial class MainWindow
     {
         "start", "none", "wiki-colorby-type", "wiki-zoomed", "insights", "changes", "wiki-changes-everything", "drawer", "wiki-rail", "wiki-filtered",
         "inspect", "wiki-inspect-selection", "settings", "wiki-settings-general", "wiki-settings-behavior", "wiki-settings-appearance",
-        "wiki-settings-text", "wiki-settings-map", "wiki-settings-scanning", "wiki-shortcuts", "wiki-achievements", "wiki-empty-folders", "wiki-duplicates", "about", "update", "wiki-palette-editor", "light"
+        "wiki-settings-text", "wiki-settings-map", "wiki-settings-scanning", "wiki-shortcuts", "wiki-achievements", "wiki-empty-folders", "wiki-duplicates", "about", "update", "wiki-palette-editor", "light", "tabs", "wiki-tabs-folder"
     };
 
     private static readonly (int Width, int Height)[] AuditSizes = { (1600, 900), (1040, 620) };
 
-    /// <summary>Poses every scene in both directions and both sizes, audits each, writes one report and exits; the exit code is the number of distinct findings, capped at 250.</summary>
+    /// <summary>True while the automated audit runs, which shortens the waits between posing and measuring.</summary>
+    private static bool _auditing;
+
+    /// <summary>Poses every scene at both sizes, audits each, writes one report and exits; the exit code is the number of distinct
+    /// findings, capped at 250. A normal run poses the direction the language is read in; a thorough one (--thorough) both.</summary>
     /// <param name="reportFile">Where the report is written, relative to the working directory or absolute; empty means layout-audit.txt in the crash log folder.</param>
     private async Task RunAuditAsync(string reportFile)
     {
@@ -98,7 +102,8 @@ public partial class MainWindow
         string language = System.Globalization.CultureInfo.CurrentUICulture.Name;
         report.AppendLine($"SpaceSharp {AppInfo.Version} layout audit · {DateTime.Now:yyyy-MM-dd HH:mm} · language {language}");
 
-        foreach (bool rightToLeft in new[] { false, true })
+        _auditing = true;
+        foreach (bool rightToLeft in AuditPlan.Directions(AppLanguages.IsRightToLeft, App.Args.AuditThorough))
         {
             AppLanguages.IsRightToLeft = rightToLeft;
             FlowDirection = rightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;

@@ -11,15 +11,36 @@ What you see when no scan is open. On the left, your drives; in the middle, befo
 
 **Ctrl+W**, the × next to Rescan, or right-click › Close the scan brings you back here from an open scan.
 
+## Switching between scans
+
+You do not need the start screen to get to another scan. While a scan is open, the side panel's list is **Scans**, where the start screen has **Drives**:
+
+- The scan on screen comes first, with the accent along its edge, a check and "On screen". Clicking it goes to the top of that scan.
+- The other saved scans follow, newest first, drives and folders alike. Each row has the drive's tile and label, the usage bar and free space as they are now, and when it was scanned. Click a row and that scan opens at once from its saved file, in a new tab (see Tabs below). Nothing is scanned.
+- The small button with the two arrows on a row is **Scan again and compare**: it scans that place the way its scan was made and opens [Changes](Changes).
+- **Not scanned yet** lists the drives that have no saved scan. These rows say **Scan now**, and clicking one starts a scan.
+
+Close the scan (**Ctrl+W**) and the panel is the drive list again, where a click on a drive scans it.
+
+## Tabs
+
+Several scans can be open at once, each in a tab of its own. With a scan on screen, a click on another saved scan in the Scans list opens it in a new tab beside it; the scan you were looking at stays open. **Scan now** and **Scan again and compare** work the same way: the scan runs in a tab of its own.
+
+As soon as a scan is open, a strip of tabs appears under the toolbar, with one tab to begin with, so the plus for a second one is always at hand. Each tab has the drive's cube, filled to how full the drive is now, the name and label, and a button to close it; the tab on screen is in the accent color. The plus at the end opens a new tab on the start screen, where you pick a drive, a folder or a saved scan. **Ctrl+Tab** and **Ctrl+Shift+Tab** go to the next and the previous tab, **Ctrl+W** or the middle button on a tab closes it, and when the last scan is closed you are back on the start screen.
+
+A tab keeps what you were doing in it: the folder you had zoomed to, the filter, a comparison with an earlier scan, the Changes or Statistics view, and the basket, which holds items of that tab's scan. In the Scans list a scan that is open in another tab says **Open in a tab**, and a click on it goes to that tab.
+
+Every open scan keeps its whole tree in memory, so at most eight tabs are open at a time, and tabs wait while a scan, a saved scan being read or a delete is running. Tabs are not remembered between runs; the saved scans are, so they are a click away.
+
 ## Automatic saves
 
 Every finished scan is saved to `%LocalAppData%\SpaceSharp\scans`:
 
 | File | What it is |
 |---|---|
-| `C.sscan` | The last scan of drive C: |
-| `C.prev.sscan` | The one before it, kept for comparison |
-| `folder-3F2A9C1B4E.sscan` | The last scan of a folder (the name is a hash of the path) |
+| `C.sharpmap` | The last scan of drive C: |
+| `C.prev.sharpmap` | The one before it, kept for comparison |
+| `folder-3F2A9C1B4E.sharpmap` | The last scan of a folder (the name is a hash of the path) |
 
 The next scan of the same place is compared with the saved one ([Changes](Changes)), then replaces it, and the old file becomes `.prev`. Opening a saved scan from the start screen is instant because the whole tree is in the file.
 
@@ -29,10 +50,12 @@ To delete one saved scan, use the bin button beside it on the start screen, or r
 
 ## Saving and opening by hand
 
-- Right-click › Scan file › **Save scan as…** (Ctrl+S) writes the open scan to an `.sscan` file wherever you like, with the drive name and date suggested as the file name.
-- **Open saved scan…** (Ctrl+O), the start screen's button, double-clicking an `.sscan` file, or `SpaceSharp.exe scan.sscan` opens one. A scan of an unplugged drive opens fine; Insights just cannot show its free space.
+- Right-click › Scan file › **Save scan as…** (Ctrl+S) writes the open scan to a `.sharpmap` file wherever you like, with the drive name and date suggested as the file name.
+- **Open saved scan…** (Ctrl+O), the start screen's button, double-clicking a `.sharpmap` file, or `SpaceSharp.exe scan.sharpmap` opens one. A scan of an unplugged drive opens fine; Insights just cannot show its free space.
 - **Compare with a saved scan…** sets any file as the comparison for the open scan.
 
 ## The file
 
-An `.sscan` is gzip-compressed and holds the full paths, sizes, dates and attributes of everything scanned, plus when it was made, how (file table or folder walk, with the hidden-file and hard-link settings), the drive's free space at the time and, since 2.7, the names and sizes of the largest top-level items for the start screen's strip. 2.7 still opens files saved by earlier versions. Never file contents. It is the same information the map shows, so treat it as you would a directory listing: fine to keep, worth thinking about before sending to someone.
+Saved scans were called `.sscan` before version 3.0. Those files hold the same format and still open, from the dialog, by double-click and on the command line; the automatic saves in the scans folder are renamed to `.sharpmap` the first time 3.0 starts. New files are always written as `.sharpmap`.
+
+A `.sharpmap` is gzip-compressed and holds the full paths, sizes, dates and attributes of everything scanned, plus when it was made, how (file table or folder walk, with the hidden-file and hard-link settings), the drive's free space at the time and, since 2.7, the names and sizes of the largest top-level items for the start screen's strip. 2.7 still opens files saved by earlier versions. Never file contents. It is the same information the map shows, so treat it as you would a directory listing: fine to keep, worth thinking about before sending to someone.

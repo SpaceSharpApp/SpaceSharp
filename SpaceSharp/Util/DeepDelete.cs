@@ -1,3 +1,5 @@
+using SpaceSharp.Services;
+
 namespace SpaceSharp.Util;
 
 /// <summary>Deletes files and folders for good, including trees whose paths are longer than Explorer and the Recycle Bin can handle.</summary>
@@ -15,6 +17,11 @@ internal static class DeepDelete
     /// <returns>True when the path is gone afterwards.</returns>
     public static bool TryDelete(string path, out string? error)
     {
+        if (SystemProtection.Current.IsProtected(path))
+        {
+            error = Strings.Format("Protect_Refused", path);
+            return false;
+        }
         error = null;
         string target = Extended(path);
         try
@@ -46,6 +53,11 @@ internal static class DeepDelete
     /// <returns>True when the folder is gone afterwards.</returns>
     public static bool TryDeleteEmpty(string path, out string? error)
     {
+        if (SystemProtection.Current.IsProtected(path))
+        {
+            error = Strings.Format("Protect_Refused", path);
+            return false;
+        }
         error = null;
         string target = Extended(path);
         try

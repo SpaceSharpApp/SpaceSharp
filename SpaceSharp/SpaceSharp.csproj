@@ -24,8 +24,8 @@
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>   <!-- validates the XML docs; CS1591 for an undocumented public member -->
     <Product>SpaceSharp</Product>
-    <Version>2.11.1</Version>
-    <PreviousVersion>2.11.0</PreviousVersion>   <!-- the release before this one -->
+    <Version>3.0.0</Version>
+    <PreviousVersion>2.11.1</PreviousVersion>   <!-- the release before this one -->
     <Authors>ClearanceClarence</Authors>
     <Company>ClearanceClarence</Company>
     <Copyright>© 2026 ClearanceClarence</Copyright>
@@ -48,6 +48,10 @@
     <AvaloniaResource Include="Assets\**" />
     <!-- The changelog travels inside the app, so What's new for the running version needs no network. -->
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+    <!-- The saved-scan icon: written to disk on Windows when .sharpmap is registered, since Explorer reads icons from files. -->
+    <EmbeddedResource Include="..\.github\branding\ScanFile.ico" LogicalName="ScanFile.ico" />
+    <!-- The Visual Studio Code extension, installed from Settings through VS Code's own command line; tools/vsix.py builds it from vscode/. -->
+    <EmbeddedResource Include="..\vscode\spacesharp.vsix" LogicalName="spacesharp.vsix" />
   </ItemGroup>
 
   <ItemGroup>

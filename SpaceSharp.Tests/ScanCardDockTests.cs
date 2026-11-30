@@ -2,7 +2,7 @@ using SpaceSharp.Services;
 
 namespace SpaceSharp.Tests;
 
-/// <summary>A dragged scanning card goes to the corner of the quarter it is dropped in, and nowhere when dropped outside the map.</summary>
+/// <summary>A dragged scanning card goes to the middle when dropped there, otherwise to the corner of the quarter it is dropped in, and nowhere when dropped outside the map.</summary>
 public class ScanCardDockTests
 {
     private const double AreaWidth = 1400;
@@ -24,6 +24,7 @@ public class ScanCardDockTests
     }
 
     [Theory]
+    [InlineData(0, 0, "TopLeft")]              // the map's own corner is inside it
     [InlineData(10, 10, "TopLeft")]
     [InlineData(699, 449, "TopLeft")]
     [InlineData(700, 10, "TopRight")]
@@ -48,8 +49,53 @@ public class ScanCardDockTests
     }
 
     [Fact]
+    public void TheMiddleZoneIsTheMiddleThirdEachWay()
+    {
+        // A map area of 1400 by 900: a third of each is 466.67 by 300, starting a third in.
+        (double x, double y, double width, double height) = ScanCardDock.CenterZone(AreaWidth, AreaHeight);
+
+        Assert.Equal(1400d / 3, x);
+        Assert.Equal(300, y);
+        Assert.Equal(1400d / 3, width);
+        Assert.Equal(300, height);
+    }
+
+    [Theory]
+    [InlineData(700, 450, "Center")]          // dead center
+    [InlineData(467, 300, "Center")]          // just inside the zone's top-left corner
+    [InlineData(933, 600, "Center")]          // just inside its bottom-right corner
+    [InlineData(466, 449, "TopLeft")]         // one step outside its left edge: the quarter decides again
+    [InlineData(934, 451, "BottomRight")]
+    [InlineData(700, 299, "TopRight")]
+    [InlineData(699, 601, "BottomLeft")]
+    [InlineData(10, 10, "TopLeft")]
+    [InlineData(1390, 890, "BottomRight")]
+    public void ADropInTheMiddleZoneGoesToTheCenterAndElsewhereToItsCorner(double x, double y, string place)
+    {
+        Assert.Equal(place, ScanCardDock.PlaceAt(x, y, AreaWidth, AreaHeight));
+    }
+
+    [Theory]
+    [InlineData(-1, 450)]
+    [InlineData(700, 901)]
+    public void ADropOutsideTheMapGoesNowhere(double x, double y)
+    {
+        Assert.Null(ScanCardDock.PlaceAt(x, y, AreaWidth, AreaHeight));
+    }
+
+    [Fact]
+    public void TheCardInTheCenterSitsInsideTheMiddleZone()
+    {
+        // The card's own middle, when it is placed in the center, is a point that drops back into the center.
+        (double x, double y) = ScanCardDock.Spot(ScanCardDock.Center, AreaWidth, AreaHeight, CardWidth, CardHeight, Margin);
+
+        Assert.Equal("Center", ScanCardDock.PlaceAt(x + (CardWidth / 2), y + (CardHeight / 2), AreaWidth, AreaHeight));
+    }
+
+    [Fact]
     public void TheQuartersTileTheMapAndEachHoldsItsOwnSpot()
     {
+        Assert.Equal(new[] { "TopLeft", "TopRight", "BottomLeft", "BottomRight" }, ScanCardDock.Corners);
         foreach (string corner in ScanCardDock.Corners)
         {
             (double quarterX, double quarterY) = ScanCardDock.QuarterOrigin(corner, AreaWidth, AreaHeight);

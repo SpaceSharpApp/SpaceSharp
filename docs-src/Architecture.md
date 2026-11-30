@@ -10,7 +10,7 @@ scan ─────▶ FsNode tree ─────▶ Squarify + Grouping ─�
   │              ├──▶ DuplicateFinder, EmptyFolders, PathLoops (the tools behind three rows)
   │              ├──▶ ScanCompare (baselines + gone items)
   │              ├──▶ Achievements (the store and the judging)
-  │              └──▶ ScanFile (.sscan save and load)
+  │              └──▶ ScanFile (.sharpmap save and load)
   └── FolderWalker (every platform) / MftScanner + ElevatedScan (Windows, NTFS)
 ```
 

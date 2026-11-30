@@ -7,7 +7,7 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp;
 
-/// <summary>Dragging the scanning card to another corner of the map.</summary>
+/// <summary>Dragging the scanning card to another corner of the map, or to its middle.</summary>
 public partial class MainWindow
 {
     /// <summary>The gap between the card and the map's edges; the same as the card's margin in the markup.</summary>
@@ -17,6 +17,7 @@ public partial class MainWindow
     private const double ScanDragThreshold = 4;
 
     private readonly Dictionary<string, Border> _scanDockQuarters = [];
+    private Border? _scanDockCenter;       // the quiet mark of the middle; the lit outline takes its place when the card would land there
     private Border? _scanDockGhost;        // the outline of the card where it would land
     private TextBlock? _scanDockGhostName; // the corner's name inside it
     private bool _scanCardPressed;
@@ -83,13 +84,14 @@ public partial class MainWindow
         ScanPanel.PointerCaptureLost += (_, _) => EndScanCardDrag();
     }
 
-    /// <summary>The corner the dragged card would go to.</summary>
+    /// <summary>The place the dragged card would go to.</summary>
     /// <param name="pointer">The pointer, in the map area's coordinates.</param>
-    /// <returns>The corner's name as kept in settings, or null when the pointer is outside the map.</returns>
+    /// <returns>A corner's name or "Center" as kept in settings, or null when the pointer is outside the map.</returns>
     private string? ScanCornerUnder(Point pointer) =>
-        ScanCardDock.QuarterAt(pointer.X, pointer.Y, ScanCard.Bounds.Width, ScanCard.Bounds.Height);
+        ScanCardDock.PlaceAt(pointer.X, pointer.Y, ScanCard.Bounds.Width, ScanCard.Bounds.Height);
 
-    /// <summary>Divides the map into its four quarters, each the target for its corner, and adds the outline that shows where the card would land.</summary>
+    /// <summary>Divides the map into its four quarters, each the target for its corner, marks the middle with a quiet outline of the
+    /// card, and adds the lit outline that shows where the card would land.</summary>
     private void ShowScanDockMarks()
     {
         ScanDockMarks.Children.Clear();
@@ -110,6 +112,30 @@ public partial class MainWindow
             ScanDockMarks.Children.Add(quarter);
             _scanDockQuarters[corner] = quarter;
         }
+
+        // The middle has no quarter of its own, so it is marked by a quiet outline of the card where it would sit, with its name. The
+        // zone that counts as the middle is larger than this mark and is not drawn: a second lit box over the quarters fought with them.
+        (double centerX, double centerY) = ScanCardDock.Spot(ScanCardDock.Center, ScanCard.Bounds.Width, ScanCard.Bounds.Height, _scanCardHome.Width, _scanCardHome.Height, ScanCardMargin);
+        _scanDockCenter = new Border
+        {
+            Width = _scanCardHome.Width,
+            Height = _scanCardHome.Height,
+            CornerRadius = new CornerRadius(12),
+            BorderThickness = new Thickness(1),
+            BorderBrush = Faded("TextDim", 0.55, Colors.Gray),
+            Background = Faded("Window", 0.35, Colors.Black),
+            Child = new TextBlock
+            {
+                Text = Strings.Get("ScanCard_" + ScanCardDock.Center),
+                FontSize = FontSizes.Emphasis,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                Foreground = this.ThemeBrush("TextDim", Brushes.Gray)
+            }
+        };
+        Canvas.SetLeft(_scanDockCenter, centerX);
+        Canvas.SetTop(_scanDockCenter, centerY);
+        ScanDockMarks.Children.Add(_scanDockCenter);
 
         _scanDockGhostName = new TextBlock
         {
@@ -135,8 +161,8 @@ public partial class MainWindow
         ScanDockMarks.IsVisible = true;
     }
 
-    /// <summary>Colors the quarters: the one the card would go to tinted in the accent color, the rest dimmed; and moves the outline to that corner.</summary>
-    /// <param name="corner">The corner of the quarter the pointer is in, or null for none.</param>
+    /// <summary>Colors the targets: the one the card would go to tinted in the accent color, the rest dimmed; and moves the outline to that place.</summary>
+    /// <param name="corner">The place the pointer is over, a corner or "Center", or null for none.</param>
     private void LightScanDockMark(string? corner)
     {
         IBrush dimWash = Faded("Window", 0.45, Colors.Black);
@@ -150,6 +176,10 @@ public partial class MainWindow
             quarter.BorderBrush = isLit ? litLine : dimLine;
         }
 
+        if (_scanDockCenter is not null)
+        {
+            _scanDockCenter.IsVisible = corner != ScanCardDock.Center;
+        }
         if (_scanDockGhost is null || _scanDockGhostName is null)
         {
             return;

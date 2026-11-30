@@ -1,6 +1,6 @@
 namespace SpaceSharp.Services;
 
-/// <summary>Where the scanning card sits in the map area, and which corner a dragged card goes to.</summary>
+/// <summary>Where the scanning card sits in the map area, and which place a dragged card goes to.</summary>
 public static class ScanCardDock
 {
     /// <summary>The corners a dragged card can be dropped on, as the names kept in settings.</summary>
@@ -31,7 +31,37 @@ public static class ScanCardDock
         return (x, y);
     }
 
-    /// <summary>The corner a dragged card would go to: the one whose quarter of the map area the pointer is in.</summary>
+    /// <summary>The name of the place in the middle of the map, as kept in settings.</summary>
+    public const string Center = "Center";
+
+    /// <summary>The part of the map area that is the target for the middle: its middle third each way, lying over where the four
+    /// quarters meet.</summary>
+    /// <param name="areaWidth">The map area's width.</param>
+    /// <param name="areaHeight">The map area's height.</param>
+    /// <returns>The zone's left, top, width and height in the area's coordinates.</returns>
+    public static (double X, double Y, double Width, double Height) CenterZone(double areaWidth, double areaHeight) =>
+        (areaWidth / 3, areaHeight / 3, areaWidth / 3, areaHeight / 3);
+
+    /// <summary>The place a dragged card would go to: the middle while the pointer is in the <see cref="CenterZone"/>, otherwise the
+    /// corner whose quarter the pointer is in.</summary>
+    /// <param name="x">The pointer, across, in the area's coordinates.</param>
+    /// <param name="y">The pointer, down.</param>
+    /// <param name="areaWidth">The map area's width.</param>
+    /// <param name="areaHeight">The map area's height.</param>
+    /// <returns><see cref="Center"/> or a corner's name as kept in settings; null when the pointer is outside the area.</returns>
+    public static string? PlaceAt(double x, double y, double areaWidth, double areaHeight)
+    {
+        string? corner = QuarterAt(x, y, areaWidth, areaHeight);
+        if (corner is null)
+        {
+            return null;
+        }
+        (double left, double top, double width, double height) = CenterZone(areaWidth, areaHeight);
+        bool isInTheMiddle = x >= left && x <= left + width && y >= top && y <= top + height;
+        return isInTheMiddle ? Center : corner;
+    }
+
+    /// <summary>The corner whose quarter of the map area the pointer is in.</summary>
     /// <param name="x">The pointer, across, in the area's coordinates.</param>
     /// <param name="y">The pointer, down.</param>
     /// <param name="areaWidth">The map area's width.</param>

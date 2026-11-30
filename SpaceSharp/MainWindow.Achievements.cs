@@ -22,7 +22,7 @@ public partial class MainWindow
     /// <summary>The store the window judges into; the mock PC never judges, so it never unlocks anything.</summary>
     private static Achievements Store => Achievements.Current;
 
-    /// <summary>Subscribes to unlocks and wires the toast's timer and click; called once from the constructor.</summary>
+    /// <summary>Subscribes to unlocks and wires the toast's timer and its click, which opens the Achievements window; called once from the constructor.</summary>
     private void HookAchievements()
     {
         Store.Unlocked += achievement => Dispatcher.UIThread.Post(() =>
@@ -37,7 +37,7 @@ public partial class MainWindow
             }
         });
         _toastTimer.Tick += (_, _) => DismissToast();
-        AchievementToast.PointerPressed += (_, _) => DismissToast();
+        AchievementToast.PointerPressed += (_, _) => OpenAchievementsFromToast();
         ToastIcon.Glyph = Icons.Get("Trophy");
     }
 
@@ -189,7 +189,16 @@ public partial class MainWindow
         _toastTimer.Start();
     }
 
-    /// <summary>Hides the toast, on its timer or a click, and shows the next one if any is waiting.</summary>
+    /// <summary>A click on the toast opens the Achievements window, where the new one heads the journal. Unlocks still waiting for
+    /// their toast are dropped: they are in the same list, and a toast behind the window would not be seen.</summary>
+    private void OpenAchievementsFromToast()
+    {
+        _toastQueue.Clear();
+        DismissToast();
+        new AchievementsWindow().ShowDialog(this).Detach();
+    }
+
+    /// <summary>Hides the toast when its time is up, and shows the next one if any is waiting.</summary>
     private void DismissToast()
     {
         _toastTimer.Stop();

@@ -44,6 +44,11 @@
     <StreamGeometry x:Key="Icon.Share">M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z M21.21 15.89A10 10 0 1 1 8 2.83</StreamGeometry>
     <StreamGeometry x:Key="Icon.Composition">M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12 M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17</StreamGeometry>
     <StreamGeometry x:Key="Icon.Age">M2,12 A10,10 0 1 0 22,12 A10,10 0 1 0 2,12 Z M12,6 L12,12 L16.5,12</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Basket">M15 11 l-1 9 M19 11 l-4-7 M2 11h20 M3.5 11 l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4 M4.5 15.5h15 M5 11 l4-7 M9 11 l1 9</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Files">M15 2a2 2 0 0 1 1.414.586l4 4A2 2 0 0 1 21 8v7a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M15 2v4a2 2 0 0 0 2 2h4 M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1</StreamGeometry>
+    <StreamGeometry x:Key="Icon.TrendUp">M22 7 l-8.5 8.5-5-5L2 17 M16 7h6v6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.TrendDown">M22 17 l-8.5-8.5-5 5L2 7 M16 17h6v-6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Steady">M4 12h16</StreamGeometry>
     <StreamGeometry x:Key="Icon.Sync">M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8 M3 3v5h5 M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16 M16 16h5v5</StreamGeometry>
     <StreamGeometry x:Key="Icon.Notes">M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M10 9H8 M16 13H8 M16 17H8</StreamGeometry>
     <StreamGeometry x:Key="Icon.Keyboard">M10 8h.01 M12 12h.01 M14 8h.01 M16 12h.01 M18 8h.01 M6 8h.01 M7 16h10 M8 12h.01 M4,4 h16 a2,2 0 0 1 2,2 v12 a2,2 0 0 1 -2,2 h-16 a2,2 0 0 1 -2,-2 v-12 a2,2 0 0 1 2,-2 Z</StreamGeometry>

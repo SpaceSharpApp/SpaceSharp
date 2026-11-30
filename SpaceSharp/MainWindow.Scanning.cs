@@ -47,6 +47,7 @@ public partial class MainWindow
         _liveFreeBytes = -1;
         bool stopped = false;
         UpdateNavigation();
+        ShowSidePanelUnlessScanning();
 
         // The Changes table would be of the scan being replaced.
         if (_changesShowing)
@@ -191,6 +192,13 @@ public partial class MainWindow
         }
         // A file-table scan has nothing to draw live; a note on the card says so.
         SampleBanner.IsVisible = readFileTable && _settings.LiveMap;
+        // With no map on screen and none to draw live, the map's place gets plain boxes that keep moving until the tree is in,
+        // or a still, dotted background when they are turned off.
+        ScanDrift.Fill = this.ThemeBrush("Panel");
+        ScanDrift.Outline = this.ThemeBrush("Stroke");
+        ScanDrift.Motion = !_settings.ReduceMotion;
+        ScanDrift.Dots = !_settings.ScanAnimation;
+        ScanDrift.IsVisible = readFileTable && _root is null;
         SampleTitle.Text = Strings.Get("Scan_NoLiveTitle");
         SampleText.Text = Strings.Get("Scan_NoLiveText");
     }
@@ -225,9 +233,11 @@ public partial class MainWindow
         _liveGuide = null;
         EndScanCardDrag();   // a card still held when the scan ends is let go, its place unchanged
         ScanCard.IsVisible = false;
+        ScanDrift.IsVisible = false;
         _scanCts?.Dispose();
         _scanCts = null;
         UpdateNavigation();
+        ShowSidePanelUnlessScanning();
         ApplyView();
     }
 
@@ -598,6 +608,8 @@ public partial class MainWindow
             _duplicateResult = null;
         }
         _root = root;
+        PruneBasket();
+        BuildDrives();
         root.SetFreeSpaceVisible(_settings.ShowFreeSpace, _settings.SizeOnDisk ? SizeMeasure.SizeOnDisk : SizeMeasure.FileSize);
         // a scan that was drawn live is followed by its finished tree the way one snapshot follows another
         if (_liveShown)
@@ -622,5 +634,6 @@ public partial class MainWindow
         ApplyView();
         RefreshInsights();
         ChangesView.Refresh();
+        BuildTabs();
     }
 }

@@ -6,9 +6,11 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Tests;
 
-/// <summary>Checks that every string key used in code or XAML exists.</summary>
+/// <summary>Every string key the code asks for exists, whether it is written out or put together at run time, and text and numbers follow the chosen language.</summary>
 public class LocalizationTests
 {
+    /// <summary>The repository folder, found by walking up from the test binaries to the solution file.</summary>
+    /// <returns>The folder's full path.</returns>
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -20,99 +22,127 @@ public class LocalizationTests
         return dir!.FullName;
     }
 
+    /// <summary>The keys of the English strings file.</summary>
+    /// <returns>Every key in Strings.resx.</returns>
     private static HashSet<string> NeutralKeys()
     {
         var doc = XDocument.Load(Path.Combine(RepoRoot(), "SpaceSharp.Core", "Resources", "Strings.resx"));
         return doc.Root!.Elements("data").Select(e => (string)e.Attribute("name")!).ToHashSet(StringComparer.Ordinal);
     }
 
-    [Fact]
-    public void EveryKeyUsedInCodeOrXamlExists()
+    /// <summary>The C# source of the app and of Core, where strings are asked for. The UI is built in code, so there is no markup to read.</summary>
+    /// <returns>Each file's name and text, build output left out.</returns>
+    private static List<(string File, string Text)> Sources()
     {
-        HashSet<string> keys = NeutralKeys();
-        string app = Path.Combine(RepoRoot(), "SpaceSharp");
-        var used = new Dictionary<string, string>();
-        Regex[] patterns = new[]
+        var sources = new List<(string File, string Text)>();
+        foreach (string project in new[] { "SpaceSharp", "SpaceSharp.Core" })
         {
-            new Regex(@"Strings\.(?:Get|Format)\(""([A-Za-z0-9_]+)""", RegexOptions.Compiled),
-            new Regex(@"\{u:T ([A-Za-z0-9_]+)\}", RegexOptions.Compiled)
-        };
-        foreach (string file in Directory.EnumerateFiles(app, "*.*", SearchOption.AllDirectories))
-        {
-            if (!file.EndsWith(".cs") && !file.EndsWith(".xaml"))
+            foreach (string file in Directory.EnumerateFiles(Path.Combine(RepoRoot(), project), "*.cs", SearchOption.AllDirectories))
             {
-                continue;
-            }
-            if (file.EndsWith("Strings.cs"))
-            {
-                continue;
-            }
-            if (file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar) || file.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar))
-            {
-                continue;
-            }
-            string text = File.ReadAllText(file);
-            foreach (Regex? p in patterns)
-            {
-                foreach (Match m in p.Matches(text))
+                string separator = Path.DirectorySeparatorChar.ToString();
+                if (file.Contains(separator + "obj" + separator) || file.Contains(separator + "bin" + separator))
                 {
-                    string key = m.Groups[1].Value;
-                    if (key.EndsWith('_'))
-                    {
-                        continue; // runtime prefix; see DynamicKeysExistForEveryEnumValue
-                    }
-                    used.TryAdd(key, Path.GetFileName(file));
+                    continue;
                 }
+                sources.Add((Path.GetFileName(file), File.ReadAllText(file)));
             }
         }
-        Assert.True(used.Count > 300, $"expected hundreds of keys in use, found {used.Count}");
-        var missing = used.Where(kv => !keys.Contains(kv.Key)).Select(kv => $"{kv.Key} ({kv.Value})").OrderBy(x => x).ToList();
+        // Without this, a wrong folder would mean no files, and the checks below would pass by looking at nothing.
+        Assert.True(sources.Count > 100, $"only {sources.Count} source files found");
+        return sources;
+    }
+
+    /// <summary>A key written out in full: <c>Strings.Get("Scan_Title")</c>, or a bare <c>Get("...")</c> inside the Strings class itself.</summary>
+    private static readonly Regex WholeKey = new(@"(?:Strings\.|(?<![\w.]))(?:Get|Format)\(""([A-Za-z0-9_]*[A-Za-z0-9])""", RegexOptions.Compiled);
+
+    /// <summary>The start of a key that is finished at run time: <c>Strings.Get("Density_" + density)</c> or <c>Strings.Get($"ShadingLook_{look}_Desc")</c>.</summary>
+    private static readonly Regex KeyPrefix = new(@"(?:Strings\.|(?<![\w.]))(?:Get|Format)\(\$?""([A-Za-z0-9_]*_)(?:""\s*\+|\{)", RegexOptions.Compiled);
+
+    /// <summary>A list of names written in a source file, such as the Settings tabs, read from the file so the test cannot drift from it.</summary>
+    /// <param name="file">The source file's name.</param>
+    /// <param name="list">The array's name in that file.</param>
+    /// <returns>The quoted names in the array's initializer.</returns>
+    private static string[] NamesIn(string file, string list)
+    {
+        string text = Assert.Single(Sources(), source => source.File == file).Text;
+        Match initializer = Regex.Match(text, @"\b" + Regex.Escape(list) + @"\s*=\s*\{([^}]*)\}");
+        Assert.True(initializer.Success, $"{file} has no list named {list}");
+        string[] names = Regex.Matches(initializer.Groups[1].Value, @"""([^""]+)""").Select(match => match.Groups[1].Value).ToArray();
+        Assert.NotEmpty(names);
+        return names;
+    }
+
+    /// <summary>Every key the code finishes at run time: the prefix as written in the source, and the full keys it can become.</summary>
+    /// <returns>The prefixes with their keys.</returns>
+    private static Dictionary<string, string[]> RuntimeKeys()
+    {
+        static string[] Each(string prefix, IEnumerable<string> names, params string[] endings) =>
+            names.SelectMany(name => endings.Length == 0 ? new[] { prefix + name } : endings.Select(ending => prefix + name + ending)).ToArray();
+
+        IEnumerable<string> exportColumns = Enum.GetValues<ExportColumns>().Where(column => System.Numerics.BitOperations.PopCount((uint)column) == 1).Select(column => column.ToString());
+        return new Dictionary<string, string[]>(StringComparer.Ordinal)
+        {
+            ["Category_"] = Each("Category_", Enum.GetNames<FileCategory>()),
+            ["Ach_"] = Each("Ach_", Enum.GetNames<Achievement>(), "_Name", "_Hint"),
+            ["AchGroup_"] = Each("AchGroup_", Enum.GetNames<AchievementGroup>()),
+            ["ShadingLook_"] = Each("ShadingLook_", Enum.GetNames<SpaceSharp.Controls.ShadingLook>(), "", "_Desc"),
+            ["Density_"] = Each("Density_", Enum.GetNames<SpaceSharp.Controls.MapDensity>()),
+            ["Cleanup_"] = Each("Cleanup_", DriveInsights.SuggestionKeys, "", "_Note"),
+            ["Col_"] = Each("Col_", exportColumns),
+            ["Inspect_Age_"] = Each("Inspect_Age_", Enum.GetNames<InspectSummary.AgeBucket>()),
+            ["Stats_Age_"] = Each("Stats_Age_", Enum.GetNames<StatAge>()),
+            ["Period_"] = Each("Period_", new[] { "Day", "Week", "Month", "Year" }, "", "s"),
+            ["ScanCard_"] = Each("ScanCard_", NamesIn("SettingsWindow.axaml.cs", "placeKeys").Union(ScanCardDock.Corners)),
+            ["SettingsTab_"] = Each("SettingsTab_", NamesIn("SettingsWindow.axaml.cs", "Tabs")),
+            ["LabelSize_"] = Each("LabelSize_", NamesIn("SettingsWindow.axaml.cs", "LabelSizes")),
+        };
+    }
+
+    [Fact]
+    public void EveryKeyWrittenOutInTheCodeExists()
+    {
+        HashSet<string> keys = NeutralKeys();
+        var used = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach ((string file, string text) in Sources())
+        {
+            foreach (Match match in WholeKey.Matches(text))
+            {
+                used.TryAdd(match.Groups[1].Value, file);
+            }
+        }
+
+        Assert.True(used.Count > 500, $"expected many hundreds of keys in use, found {used.Count}");
+        var missing = used.Where(pair => !keys.Contains(pair.Key)).Select(pair => $"{pair.Key} ({pair.Value})").OrderBy(name => name).ToList();
         Assert.True(missing.Count == 0, "Keys used but not in Strings.resx: " + string.Join(", ", missing));
     }
 
     [Fact]
-    public void DynamicKeysExistForEveryEnumValue()
+    public void EveryKeyPutTogetherAtRunTimeIsInTheTable()
+    {
+        Dictionary<string, string[]> table = RuntimeKeys();
+        var found = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach ((string file, string text) in Sources())
+        {
+            foreach (Match match in KeyPrefix.Matches(text))
+            {
+                found.TryAdd(match.Groups[1].Value, file);
+            }
+        }
+
+        var unlisted = found.Where(pair => !table.ContainsKey(pair.Key)).Select(pair => $"{pair.Key} ({pair.Value})").OrderBy(name => name).ToList();
+        Assert.True(unlisted.Count == 0, "Keys finished at run time with no row in RuntimeKeys, so nothing checks they exist: " + string.Join(", ", unlisted));
+        var unused = table.Keys.Where(prefix => !found.ContainsKey(prefix)).OrderBy(name => name).ToList();
+        Assert.True(unused.Count == 0, "Rows in RuntimeKeys that no code uses any more: " + string.Join(", ", unused));
+    }
+
+    [Fact]
+    public void EveryKeyPutTogetherAtRunTimeExists()
     {
         HashSet<string> keys = NeutralKeys();
-        foreach (string c in Enum.GetNames<FileCategory>())
-        {
-            Assert.Contains("Category_" + c, keys);
-        }
-        foreach (string a in Enum.GetNames<SpaceSharp.Services.Achievement>())
-        {
-            Assert.Contains("Ach_" + a + "_Name", keys);
-            Assert.Contains("Ach_" + a + "_Hint", keys);
-        }
-        foreach (string look in Enum.GetNames<SpaceSharp.Controls.ShadingLook>())
-        {
-            Assert.Contains("ShadingLook_" + look, keys);
-            Assert.Contains("ShadingLook_" + look + "_Desc", keys);
-        }
-        foreach (string k in SpaceSharp.Services.DriveInsights.SuggestionKeys)
-        {
-            Assert.Contains("Cleanup_" + k, keys);
-            Assert.Contains("Cleanup_" + k + "_Note", keys);
-        }
-        foreach (string? a in new[] { "ThisMonth", "ThisYear", "OneToThree", "Older" })
-        {
-            Assert.Contains("Age_" + a, keys);
-        }
-        foreach (string d in Enum.GetNames<SpaceSharp.Controls.MapDensity>())
-        {
-            Assert.Contains("Density_" + d, keys);
-        }
-        foreach (string? t in new[] { "General", "Behavior", "Appearance", "Accessibility", "Treemap", "Map", "Scanning" })
-        {
-            Assert.Contains("SettingsTab_" + t, keys);
-        }
-        foreach (string? l in new[] { "Smallest", "Smaller", "Normal", "Large", "Larger" })
-        {
-            Assert.Contains("LabelSize_" + l, keys);
-        }
-        foreach (string? p in new[] { "Day", "Days", "Week", "Weeks", "Month", "Months", "Year", "Years" })
-        {
-            Assert.Contains("Period_" + p, keys);
-        }
+
+        var missing = RuntimeKeys().Values.SelectMany(group => group).Where(key => !keys.Contains(key)).OrderBy(name => name).ToList();
+
+        Assert.True(missing.Count == 0, "Keys the code can ask for but Strings.resx lacks: " + string.Join(", ", missing));
     }
 
     [Fact]
@@ -196,7 +226,7 @@ public class LocalizationTests
     [InlineData("ja-JP")]
     public void FormattingFollowsTheCurrentCulture(string cultureName)
     {
-        CultureInfo culture = CultureInfo.GetCultureInfo(cultureName);
+        var culture = CultureInfo.GetCultureInfo(cultureName);
         (CultureInfo CurrentCulture, CultureInfo CurrentUICulture) before = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         try
         {

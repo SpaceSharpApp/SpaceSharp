@@ -77,6 +77,27 @@ public class PaletteDraftTests
         Assert.Equal(0.42, draft.FileTint, 2);
         Assert.Equal(12, draft.Folders.Count);
         Assert.Equal(graphite.Theme, draft.Theme);
+        // A category is written down only where the palette's color is not the one the folders would give.
+        for (int index = 0; index < draft.Categories.Length; index++)
+        {
+            bool isDerived = graphite.CategoryColors[index] == draft.DerivedCategory(index);
+            Assert.Equal(isDerived ? null : graphite.CategoryColors[index], draft.Categories[index]);
+        }
+    }
+
+    [Fact]
+    public void ADraftOfABuiltInPaletteTurnsBackIntoTheSameColors()
+    {
+        List<ColorScheme> builtIn = Palette.Schemes.Where(scheme => !scheme.IsCustom && !scheme.IsSecret).ToList();
+        Assert.NotEmpty(builtIn);
+
+        Assert.All(builtIn, scheme =>
+        {
+            ColorScheme back = PaletteDraft.FromScheme(scheme).ToScheme();
+            Assert.True(scheme.FolderColors.Take(PaletteDraft.FolderCount).SequenceEqual(back.FolderColors), $"{scheme.Name}: folders");
+            Assert.True(scheme.FileColors.Take(PaletteDraft.FolderCount).SequenceEqual(back.FileColors), $"{scheme.Name}: files");
+            Assert.True(scheme.CategoryColors.SequenceEqual(back.CategoryColors), $"{scheme.Name}: file types");
+        });
     }
 
     [Fact]

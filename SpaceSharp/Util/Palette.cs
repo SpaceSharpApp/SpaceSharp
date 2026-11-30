@@ -248,20 +248,37 @@ public static class Palette
         return _schemes;
     }
 
-    /// <summary>The first built-in palette made for the theme.</summary>
+    /// <summary>The palette a new install draws the dark theme's map with.</summary>
+    public const string DefaultDarkName = "Canyon";
+    /// <summary>The palette a new install draws the light theme's map with.</summary>
+    public const string DefaultLightName = "Earth";
+
+    /// <summary>The theme's default palette: Canyon for dark, Earth for light.</summary>
     /// <param name="dark">True for the dark window theme.</param>
-    /// <returns>The first built-in scheme that <see cref="ColorScheme.Suits"/> the theme; the lists always hold one.</returns>
-    public static ColorScheme DefaultFor(bool dark) => Schemes.First(scheme => !scheme.IsCustom && scheme.Suits(dark));
+    /// <returns>The named default, or the first built-in scheme that <see cref="ColorScheme.Suits"/> the theme should the name ever be missing.</returns>
+    public static ColorScheme DefaultFor(bool dark)
+    {
+        string name = dark ? DefaultDarkName : DefaultLightName;
+        return Schemes.FirstOrDefault(scheme => !scheme.IsCustom && scheme.Name == name)
+            ?? Schemes.First(scheme => !scheme.IsCustom && scheme.Suits(dark));
+    }
 
     /// <summary>The dark theme's default palette, used where no theme is known yet.</summary>
     public static ColorScheme Default => DefaultFor(true);
 
-    /// <summary>Palettes in picker order for the theme: matching, untagged, other theme, custom.</summary>
+    /// <summary>Palettes in picker order for the theme: matching, untagged, other theme, custom, each group by name.</summary>
     /// <param name="dark">True for the dark window theme.</param>
-    /// <returns>Every scheme, stably sorted into those four groups.</returns>
+    /// <returns>Every scheme, sorted into those four groups and alphabetically inside each.</returns>
     public static IReadOnlyList<ColorScheme> OrderedFor(bool dark) => Schemes
         .OrderBy(scheme => scheme.IsCustom ? 3 : scheme.Theme == PaletteTheme.Any ? 1 : scheme.Suits(dark) ? 0 : 2)
+        .ThenBy(scheme => scheme.Name, StringComparer.CurrentCultureIgnoreCase)
         .ToList();
+
+    /// <summary>Palettes in alphabetical order, the way every list of them is shown.</summary>
+    /// <param name="schemes">Any palettes; <see cref="Schemes"/> itself keeps the order the defaults are picked from.</param>
+    /// <returns>A new list sorted by name in the current language's order, ignoring case.</returns>
+    public static List<ColorScheme> ByName(IEnumerable<ColorScheme> schemes) =>
+        schemes.OrderBy(scheme => scheme.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
     /// <summary>Default neutral folder colors for file type mode.</summary>
     /// <param name="depth">The depth, 0 to 5; each level is a twentieth lighter.</param>
@@ -331,12 +348,10 @@ public static class Palette
             FromList("Prism",
                 new[] { "#D94848", "#E07A2E", "#D4A41E", "#78B22E", "#2FA862", "#2AA8A8", "#3B8FE0", "#5B62E0", "#9C4FD9", "#D44FB0", "#E0567A", "#8FA81E" }, 0.42),
 
-            // One even ramp from dark to light across the twelve depths, so the strip reads as a ramp and no two depths collide.
-            new("Monochrome",
-                depth => FromHsl(230, 0.06, Math.Min(0.70, 0.30 + depth * 0.036)),
-                depth => FromHsl(230, 0.05, 0.72 + (depth % 4) * 0.05),
-                Hex("#D8D8DE", "#9A9AA6", "#B4B4BE", "#F5B82E", "#7E7E8A", "#E8E8EC", "#C4C4CC", "#A6A6B0"),
-                depth => FromHsl(230, 0.06, 0.34 + depth * 0.05)),
+            // desert country: red rock and clay against sage, turquoise and sky, with sand between
+            FromList("Canyon",
+                new[] { "#B8553A", "#3F8F8A", "#D2A65A", "#7A8F5A", "#8A5A7E", "#5E86A8", "#C97B4A", "#4F7F6A", "#B56A7E", "#6B6FA8", "#A8924F", "#9A5F45" }, 0.42,
+                Hex("#3F8F8A", "#B8553A", "#8A5A7E", "#D2A65A", "#5E86A8", "#C8B8A6", "#7A8F5A", "#A89E90")),
 
             // a working marina: sea blues, rust, rope and weathered paint
             FromList("Marina",

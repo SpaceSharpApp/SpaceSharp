@@ -49,7 +49,9 @@ Links between pages use the file name without `.md`: `[The filter](The-Filter)`.
 | `shot-statistics.png` | `statistics` | the Statistics view of the pretend drive |
 | `shot-tree.png` | `tree` | the Tree view of the pretend drive, two folders open |
 | `changes-everything.png` | `wiki-changes-everything` | Changes with Everything shown, sorted by size now, two folders open |
-| `inspect-selection.png` | `wiki-inspect-selection` | Inspect for several selected files |
+| `inspect-selection.png`, `inspect-file.png` | `wiki-inspect-selection`, `wiki-inspect-file` | Inspect for several selected files; Inspect for one file |
+| `color-vision.png` | `wiki-color-vision` | the map colored by type with Color vision set to green-weak |
+| `supporter.png` | `wiki-supporter` | the Supporter edition window before a key is entered |
 | `achievements.png`, `achievement-toast.png` | `wiki-achievements`, `wiki-achievement-toast` | the Achievements window; a toast over the map |
 | `empty-folders.png`, `duplicates.png` | `wiki-empty-folders`, `wiki-duplicates` | the two windows behind the Small and empty and Duplicates rows |
 | `export.png` | `wiki-export` | the Export window on Program Files |

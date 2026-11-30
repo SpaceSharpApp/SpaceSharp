@@ -1,6 +1,8 @@
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Automation;
+using Avalonia.Controls.Documents;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -11,11 +13,20 @@ using SpaceSharp.Util;
 namespace SpaceSharp;
 
 /// <summary>The Achievements window as a journal: what was unlocked down a dated line, newest first, beside a panel of the ones still
-/// out there. A click on a locked one shows its hint under the panel; a second click hides it again.</summary>
+/// out there, drawn as a small map: a frame for each kind of achievement and a box for each locked one, the larger the more it
+/// asks for. A click on a box turns it amber and shows its hint under the map; a second click puts it back.</summary>
 public sealed class AchievementsWindow : Window
 {
-    private readonly TextBlock _peekName = new() { FontSize = FontSizes.Emphasis, FontWeight = FontWeight.SemiBold, IsVisible = false };
+    /// <summary>The map's width; with the window's width this leaves the journal room for its lines.</summary>
+    private const double MapWidth = 548;
+
+    /// <summary>The text on a box, which is fixed with the box colors of the theme: light on the dark themes' boxes, dark on the light theme's.</summary>
+    private readonly IBrush _boxInk = new SolidColorBrush(App.IsDark ? Color.Parse("#E6EDF3") : Color.Parse("#1F2328"));
+
+    private readonly Border _peekMark = new() { Width = 12, Height = 12, CornerRadius = new CornerRadius(3), Margin = new Thickness(0, 4, 10, 0), VerticalAlignment = VerticalAlignment.Top, IsVisible = false };
+    private readonly TextBlock _peekName = new() { FontSize = FontSizes.Emphasis, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, IsVisible = false };
     private readonly TextBlock _peekText = new() { FontSize = FontSizes.Body, LineHeight = 17, TextWrapping = TextWrapping.Wrap, Classes = { "dim" } };
+    private readonly Dictionary<Achievement, Border> _boxes = new();
     private readonly string _restingHint;
     private Achievement? _peeked;
 
@@ -24,7 +35,7 @@ public sealed class AchievementsWindow : Window
     {
         Title = Strings.Get("Ach_Title");
         TitleBarTheme.Attach(this);
-        Width = 900;
+        Width = 1040;
         SizeToContent = SizeToContent.Height;
         CanResize = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -44,7 +55,7 @@ public sealed class AchievementsWindow : Window
             : Strings.Get("Ach_AllFound");
         _peekText.Text = _restingHint;
 
-        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 24 };   // the panel is as wide as its names need
+        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 24 };   // the panel is as wide as its map
         columns.Children.Add(Journal(unlocked, all.Length));
         Border stillOut = StillOut(locked);
         Grid.SetColumn(stillOut, 1);
@@ -140,8 +151,8 @@ public sealed class AchievementsWindow : Window
         return grid;
     }
 
-    /// <summary>The right panel: the locked achievements by name, two to a row and each on one line, over the line that shows a hint.</summary>
-    /// <param name="locked">The locked achievements in the order to show them.</param>
+    /// <summary>The right panel: the locked achievements as a map, over the line that shows a hint.</summary>
+    /// <param name="locked">The locked achievements.</param>
     /// <returns>The panel.</returns>
     private Border StillOut(List<Achievement> locked)
     {
@@ -151,79 +162,240 @@ public sealed class AchievementsWindow : Window
         header.Children.Add(count);
         header.Children.Add(new TextBlock { Text = Strings.Get("Ach_StillOut"), FontSize = FontSizes.Subheading, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
 
-        // Two columns of one width, the widest name's, so every name is on one line in any language.
-        var names = new Grid { ColumnSpacing = 6, RowSpacing = 6 };
-        Grid.SetIsSharedSizeScope(names, true);
-        names.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "Name" });
-        names.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "Name" });
-        for (int i = 0; i < locked.Count; i++)
-        {
-            if (i % 2 == 0)
-            {
-                names.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            }
-            Button button = LockedButton(locked[i]);
-            Grid.SetRow(button, i / 2);
-            Grid.SetColumn(button, i % 2);
-            names.Children.Add(button);
-        }
-
-        var panel = new StackPanel { Spacing = 12, Children = { header } };
+        var panel = new StackPanel { Spacing = 12, Width = MapWidth, Children = { header } };
         if (locked.Count > 0)
         {
-            panel.Children.Add(names);
+            panel.Children.Add(Map(locked));
         }
-        // The hint wraps to the width of the names; it must not widen the panel, which sizes itself to its content.
-        var peek = new StackPanel { Spacing = 2, Width = locked.Count > 0 ? 0 : 340, HorizontalAlignment = HorizontalAlignment.Left, Children = { _peekName, _peekText } };
-        names.SizeChanged += (_, e) => peek.Width = e.NewSize.Width;
+        _peekMark.Bind(Border.BackgroundProperty, this.GetResourceObservable("Accent"));
+        var peek = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*") };
+        peek.Children.Add(_peekMark);
+        var words = new StackPanel { Spacing = 2, Children = { _peekName, _peekText } };
+        Grid.SetColumn(words, 1);
+        peek.Children.Add(words);
         panel.Children.Add(peek);
         return new Border { Child = panel, Padding = new Thickness(16, 14), VerticalAlignment = VerticalAlignment.Top, Classes = { "start-panel" } };
     }
 
-    /// <summary>The button of one locked achievement: a lock and its name. A click shows its hint, a second click hides it.</summary>
-    /// <param name="achievement">The locked achievement.</param>
-    /// <returns>The button.</returns>
-    private Button LockedButton(Achievement achievement)
+    /// <summary>The map: rows of frames in a dark well, as <see cref="AchievementMap.Rows"/> arranges them.</summary>
+    /// <param name="locked">The locked achievements; at least one.</param>
+    /// <returns>The map.</returns>
+    private Border Map(List<Achievement> locked)
     {
-        var content = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 8 };
-        Icon icon = Icons.Make("Lock", 13, "TextDim");
+        var rows = new StackPanel { Spacing = 4 };
+        foreach (IReadOnlyList<AchievementMap.Frame> frames in AchievementMap.Rows(locked))
+        {
+            // Frames that share a row are equally wide, so how many boxes fit side by side depends only on how many frames there are.
+            var row = new Grid { ColumnSpacing = 4 };
+            for (int column = 0; column < frames.Count; column++)
+            {
+                row.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
+                Border frame = GroupFrame(frames[column]);
+                Grid.SetColumn(frame, column);
+                row.Children.Add(frame);
+            }
+            rows.Children.Add(row);
+        }
+
+        var well = new Border { Child = rows, Padding = new Thickness(4), CornerRadius = new CornerRadius(8) };
+        well.Bind(Border.BackgroundProperty, this.GetResourceObservable("Window"));
+        return well;
+    }
+
+    /// <summary>One group's frame, like a folder on the map: a title bar with the group's name over its boxes.</summary>
+    /// <param name="frame">The group and its boxes row by row.</param>
+    /// <returns>The frame, as tall as the tallest frame in its row.</returns>
+    private Border GroupFrame(AchievementMap.Frame frame)
+    {
+        (Color bar, Color box) = GroupColors(frame.Group);
+        var title = new TextBlock
+        {
+            Text = GroupName(frame.Group),
+            FontSize = FontSizes.Small,
+            FontWeight = FontWeight.SemiBold,
+            Foreground = _boxInk,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(5, 5, 5, 6)
+        };
+
+        // The last row of boxes takes whatever height the tallest frame in the row leaves, so every frame is filled to its foot.
+        var boxes = new Grid { RowSpacing = 3 };
+        for (int index = 0; index < frame.Rows.Count; index++)
+        {
+            boxes.RowDefinitions.Add(new RowDefinition(index == frame.Rows.Count - 1 ? GridLength.Star : GridLength.Auto));
+            Grid boxRow = BoxRow(frame.Rows[index], box);
+            Grid.SetRow(boxRow, index);
+            boxes.Children.Add(boxRow);
+        }
+
+        var content = new DockPanel();
+        DockPanel.SetDock(title, Dock.Top);
+        content.Children.Add(title);
+        content.Children.Add(boxes);
+        return new Border { Child = content, Background = new SolidColorBrush(bar), CornerRadius = new CornerRadius(6), Padding = new Thickness(3, 0, 3, 3) };
+    }
+
+    /// <summary>A row of boxes inside a frame, each as wide as its achievement weighs.</summary>
+    /// <param name="achievements">The row's achievements, heaviest first.</param>
+    /// <param name="fill">The group's box color.</param>
+    /// <returns>The row.</returns>
+    private Grid BoxRow(IReadOnlyList<Achievement> achievements, Color fill)
+    {
+        var row = new Grid { ColumnSpacing = 3 };
+        for (int column = 0; column < achievements.Count; column++)
+        {
+            row.ColumnDefinitions.Add(new ColumnDefinition(AchievementMap.Weight(achievements[column]), GridUnitType.Star));
+            Button box = Box(achievements[column], fill);
+            Grid.SetColumn(box, column);
+            row.Children.Add(box);
+        }
+        return row;
+    }
+
+    /// <summary>The box of one locked achievement: a lock and its name on the group's color, with the map's sheen. It brightens under
+    /// the pointer; a click shows its hint and turns it amber, a second click puts it back.</summary>
+    /// <param name="achievement">The locked achievement.</param>
+    /// <param name="fill">The group's box color.</param>
+    /// <returns>The box as a button, so the keyboard reaches it.</returns>
+    private Button Box(Achievement achievement, Color fill)
+    {
+        var content = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 7 };
+        Icon icon = Icons.Make("Lock", 12);
         icon.VerticalAlignment = VerticalAlignment.Center;
+        icon.Opacity = 0.75;
         content.Children.Add(icon);
-        var name = new TextBlock { Text = MainWindow.AchievementName(achievement), FontSize = FontSizes.Body, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.NoWrap, Classes = { "dim" } };
+        var name = new TextBlock { Text = MainWindow.AchievementName(achievement), FontSize = FontSizes.Body, FontWeight = FontWeight.Medium, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
         Grid.SetColumn(name, 1);
         content.Children.Add(name);
 
-        var button = new Button
+        var face = new Border
         {
-            Content = content,
-            Classes = { "row" },
-            Height = double.NaN,
-            MinHeight = 40,
-            MinWidth = 160,
-            Padding = new Thickness(10, 8, 12, 8),
-            CornerRadius = new CornerRadius(6),
-            BorderThickness = new Thickness(1),
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            HorizontalContentAlignment = HorizontalAlignment.Left
+            Child = content,
+            Tag = fill,
+            Background = Sheen(fill, lift: 0),
+            CornerRadius = new CornerRadius(4),
+            Padding = new Thickness(9, 6, 9, 6),
+            // A heavier achievement gets a taller box as well as a wider one.
+            MinHeight = 40 + 4 * AchievementMap.Weight(achievement)
         };
-        button.Bind(Button.BorderBrushProperty, this.GetResourceObservable("Stroke"));
+        TextElement.SetForeground(face, _boxInk);
+        _boxes[achievement] = face;
+
+        var button = new Button { Content = face, Classes = { "achbox" } };
+        AutomationProperties.SetName(button, MainWindow.AchievementName(achievement) + ", " + Strings.Get("Ach_Locked"));
+        button.PointerEntered += (_, _) => Paint(achievement, hovered: true);
+        button.PointerExited += (_, _) => Paint(achievement, hovered: false);
         button.Click += (_, _) => Peek(achievement);
         return button;
     }
 
-    /// <summary>Shows a locked achievement's hint under the panel, or puts the resting line back when it is the one already shown.</summary>
+    /// <summary>Colors a box for its state: amber with a glow when it is the one whose hint shows, otherwise its group's color,
+    /// brighter under the pointer.</summary>
+    /// <param name="achievement">The box's achievement.</param>
+    /// <param name="hovered">True while the pointer is over the box.</param>
+    private void Paint(Achievement achievement, bool hovered)
+    {
+        if (!_boxes.TryGetValue(achievement, out Border? face) || face.Tag is not Color fill)
+        {
+            return;
+        }
+        if (_peeked == achievement)
+        {
+            face.Background = this.ThemeBrush("Accent", Brushes.Goldenrod);
+            TextElement.SetForeground(face, this.ThemeBrush("AccentText", Brushes.Black));
+            face.BoxShadow = BoxShadows.Parse("0 0 14 0 #73F5B82E");
+            return;
+        }
+        face.Background = Sheen(fill, hovered ? 0.10 : 0);
+        TextElement.SetForeground(face, _boxInk);
+        face.BoxShadow = default;
+    }
+
+    /// <summary>A box's fill: the color with light falling on it from the top left, as the map's Sheen look draws a file.</summary>
+    /// <param name="color">The box color.</param>
+    /// <param name="lift">How much brighter the whole box is, from 0 to 1; the box under the pointer is lifted a little.</param>
+    /// <returns>A gradient from a lighter corner at the top left to a slightly darker one at the bottom right.</returns>
+    private static LinearGradientBrush Sheen(Color color, double lift)
+    {
+        return new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(1, 1, RelativeUnit.Relative),
+            GradientStops =
+            {
+                new GradientStop(Toward(color, Colors.White, lift + 0.16), 0),
+                new GradientStop(Toward(color, Colors.White, lift), 0.55),
+                new GradientStop(Toward(color, Colors.Black, Math.Max(0, 0.10 - lift)), 1)
+            }
+        };
+    }
+
+    /// <summary>Mixes a color toward another.</summary>
+    /// <param name="color">The color to start from.</param>
+    /// <param name="target">The color to move toward.</param>
+    /// <param name="amount">0 leaves the color as it is, 1 gives the target.</param>
+    /// <returns>The mixed color, opaque.</returns>
+    private static Color Toward(Color color, Color target, double amount)
+    {
+        double share = Math.Clamp(amount, 0, 1);
+        byte Mix(byte from, byte to) => (byte)Math.Round(from + (to - from) * share);
+        return Color.FromRgb(Mix(color.R, target.R), Mix(color.G, target.G), Mix(color.B, target.B));
+    }
+
+    /// <summary>A group's colors: its frame's title bar and its boxes. Muted, since everything on this map is still locked; the last
+    /// group is gold, for the theme it leads to.</summary>
+    /// <param name="group">The group.</param>
+    /// <returns>The frame color and the box color, for the dark themes or the light one.</returns>
+    private static (Color Bar, Color Box) GroupColors(AchievementGroup group)
+    {
+        (string bar, string box) = (group, App.IsDark) switch
+        {
+            (AchievementGroup.BetweenScans, true) => ("#2F4257", "#3A526B"),
+            (AchievementGroup.Scanning, true) => ("#4F3F2E", "#63503B"),
+            (AchievementGroup.Finds, true) => ("#33483A", "#40594A"),
+            (AchievementGroup.CleaningUp, true) => ("#4A3550", "#5C4364"),
+            (AchievementGroup.AroundTheApp, true) => ("#2D4A4C", "#3A5D60"),
+            (_, true) => ("#5C4A14", "#7A6118"),
+            (AchievementGroup.BetweenScans, false) => ("#B9CCE0", "#D3E0EE"),
+            (AchievementGroup.Scanning, false) => ("#E0C9AE", "#EEDDC8"),
+            (AchievementGroup.Finds, false) => ("#BBD6C2", "#D3E6D8"),
+            (AchievementGroup.CleaningUp, false) => ("#D6BEDD", "#E6D6EB"),
+            (AchievementGroup.AroundTheApp, false) => ("#B5D6D8", "#CFE6E8"),
+            (_, false) => ("#E6CF7A", "#F1E2A8")
+        };
+        return (Color.Parse(bar), Color.Parse(box));
+    }
+
+    /// <summary>The localized name of a group, shown in its frame's title bar.</summary>
+    /// <param name="group">The group.</param>
+    /// <returns>The string under the key "AchGroup_" and the group's name.</returns>
+    private static string GroupName(AchievementGroup group) => Strings.Get("AchGroup_" + group);
+
+    /// <summary>Shows a locked achievement's hint under the map and turns its box amber, or puts the resting line back when it is the one already shown.</summary>
     /// <param name="achievement">The locked achievement that was clicked.</param>
     private void Peek(Achievement achievement)
     {
-        if (_peeked == achievement)
+        Achievement? before = _peeked;
+        _peeked = before == achievement ? null : achievement;
+        if (before is { } earlier)
         {
-            _peeked = null;
+            Paint(earlier, hovered: earlier == achievement);
+        }
+        if (_peeked is null)
+        {
+            _peekMark.IsVisible = false;
             _peekName.IsVisible = false;
             _peekText.Text = _restingHint;
             return;
         }
-        _peeked = achievement;
-        _peekName.Text = MainWindow.AchievementName(achievement);
+
+        Paint(achievement, hovered: true);
+        _peekMark.IsVisible = true;
+        _peekName.Inlines!.Clear();
+        _peekName.Inlines.Add(new Run(MainWindow.AchievementName(achievement)));
+        var groupRun = new Run("  ·  " + GroupName(AchievementMap.GroupOf(achievement))) { FontWeight = FontWeight.Normal };
+        groupRun.Bind(TextElement.ForegroundProperty, this.GetResourceObservable("TextDim"));
+        _peekName.Inlines.Add(groupRun);
         _peekName.IsVisible = true;
         _peekText.Text = MainWindow.AchievementHint(achievement);
     }

@@ -1,9 +1,10 @@
 using System.IO;
+using SpaceSharp.Services;
 
 namespace SpaceSharp.Util;
 
 /// <summary>Parsed command-line arguments; unknown arguments are ignored.</summary>
-/// <remarks>See <see cref="HelpText"/>; hidden flags are --mock, --rtl, --lang, --audit, --scene, --shot and --size.</remarks>
+/// <remarks>See <see cref="HelpText"/>; hidden flags are --mock, --rtl, --lang, --audit, --thorough, --scene, --shot and --size.</remarks>
 public sealed class CommandLine
 {
     /// <summary>The folder or drive root to scan at startup (--scan or a bare existing folder), as a full path; null to start on the start screen.</summary>
@@ -12,7 +13,7 @@ public sealed class CommandLine
         get; private set;
     }
 
-    /// <summary>The saved scan to open at startup (--open or a bare existing .sscan file), as a full path; null for none.</summary>
+    /// <summary>The saved scan to open at startup (--open or a bare existing .sharpmap or .sscan file), as a full path; null for none.</summary>
     public string? OpenFile
     {
         get; private set;
@@ -39,8 +40,13 @@ public sealed class CommandLine
     {
         get; private set;
     }
-    /// <summary>Run the layout audit over every scene, both directions and two window sizes, write the report here, and exit.</summary>
+    /// <summary>Run the layout audit over every scene at two window sizes, write the report here, and exit.</summary>
     public string? Audit
+    {
+        get; private set;
+    }
+    /// <summary>With <see cref="Audit"/>: pose every scene in both reading directions and wait as long as a screenshot would.</summary>
+    public bool AuditThorough
     {
         get; private set;
     }
@@ -91,6 +97,9 @@ public sealed class CommandLine
                     parsed.Audit = hasReportPath ? Full(args[++i]) : string.Empty;
                     parsed.Mock = true;
                     break;
+                case "--thorough":
+                    parsed.AuditThorough = true;
+                    break;
                 case "--lang" when i + 1 < args.Length:
                     parsed.Language = args[++i];
                     break;
@@ -128,7 +137,7 @@ public sealed class CommandLine
 
                     // A bare argument is a saved scan or a folder, whichever exists; the first of each wins.
                     string fullPath = Full(argument);
-                    if (fullPath.EndsWith(ScanFileExtension, StringComparison.OrdinalIgnoreCase) && File.Exists(fullPath))
+                    if (ScanFile.IsScanFile(fullPath) && File.Exists(fullPath))
                     {
                         parsed.OpenFile ??= fullPath;
                     }
@@ -142,8 +151,6 @@ public sealed class CommandLine
 
         return parsed;
     }
-
-    private const string ScanFileExtension = ".sscan";
 
     /// <summary>Resolves a path argument against the working directory, dropping surrounding quotes.</summary>
     /// <param name="path">A path as typed on the command line, possibly relative or quoted.</param>
@@ -166,9 +173,9 @@ public sealed class CommandLine
         "SpaceSharp: see where your disk space went.\n\n" +
         "  SpaceSharp.exe                        start normally\n" +
         "  SpaceSharp.exe D:\\                    scan a drive or folder right away\n" +
-        "  SpaceSharp.exe scan.sscan             open a saved scan\n" +
-        "  SpaceSharp.exe --open scan.sscan      same, explicit\n" +
-        "  SpaceSharp.exe --compare old.sscan D:\\   scan D:\\ and compare with a saved scan\n" +
+        "  SpaceSharp.exe scan.sharpmap          open a saved scan\n" +
+        "  SpaceSharp.exe --open scan.sharpmap   same, explicit\n" +
+        "  SpaceSharp.exe --compare old.sharpmap D:\\   scan D:\\ and compare with a saved scan\n" +
         "  SpaceSharp.exe --scan D:\\             same as the bare path\n" +
         "  SpaceSharp.exe --help                 this text\n";
 }

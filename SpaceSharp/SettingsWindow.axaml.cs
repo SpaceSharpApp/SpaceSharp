@@ -1,6 +1,7 @@
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SpaceSharp.Controls;
@@ -129,6 +130,9 @@ public partial class SettingsWindow : Window
                 Switch(_settings.ExplorerMenu, ToggleExplorerMenu));
         }
 
+        Section(Strings.Get("Settings_VsCode"));
+        Row(Strings.Get("Settings_VsCodeExtension"), Strings.Get("Settings_VsCodeExtension_Desc"), VsCodeControl());
+
         Section(Strings.Get("Settings_CommandLine"), Strings.Get("Settings_CommandLine_Desc"));
         _card!.Children.Add(new TextBox
         {
@@ -141,6 +145,61 @@ public partial class SettingsWindow : Window
             Margin = new Thickness(16, 8, 16, 12),
             TextWrapping = TextWrapping.NoWrap
         });
+    }
+
+    /// <summary>What the Visual Studio Code row offers: a button to install the extension shipped inside the app, or, once this
+    /// version's extension is in, the word "Installed" with a quiet way to install it again.</summary>
+    /// <returns>A panel whose content follows the state; while VS Code works the button is disabled.</returns>
+    private StackPanel VsCodeControl()
+    {
+        var panel = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12, VerticalAlignment = VerticalAlignment.Center };
+        ShowVsCodeState(panel);
+        return panel;
+    }
+
+    /// <summary>Fills the Visual Studio Code row's panel for the current state.</summary>
+    /// <param name="panel">The panel from <see cref="VsCodeControl"/>.</param>
+    private void ShowVsCodeState(StackPanel panel)
+    {
+        panel.Children.Clear();
+        bool installed = _settings.VsCodeExtensionVersion == AppInfo.Version;
+        if (installed)
+        {
+            // A statement, not a button: there is nothing left to do.
+            StackPanel done = Icons.WithText("Check", Strings.Get("VsCode_Installed"), 14);
+            done.VerticalAlignment = VerticalAlignment.Center;
+            panel.Children.Add(done);
+        }
+        var button = new Button
+        {
+            Classes = { installed ? "link" : "action" },
+            Content = Strings.Get(installed ? "VsCode_InstallAgain" : "VsCode_Install"),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        if (!installed)
+        {
+            button.Height = 32;
+        }
+        button.Click += async (_, _) =>
+        {
+            button.IsEnabled = false;
+            (VsCodeInstall result, string detail) = await VsCodeExtension.InstallAsync();
+            button.IsEnabled = true;
+            switch (result)
+            {
+                case VsCodeInstall.Installed:
+                    Change(() => _settings.VsCodeExtensionVersion = AppInfo.Version);
+                    ShowVsCodeState(panel);
+                    break;
+                case VsCodeInstall.NotFound:
+                    await Dialog.Error(this, Strings.Get("Settings_VsCodeExtension"), Strings.Get("VsCode_NotFound"));
+                    break;
+                default:
+                    await Dialog.Error(this, Strings.Get("Settings_VsCodeExtension"), Strings.Get("VsCode_Failed"), detail);
+                    break;
+            }
+        };
+        panel.Children.Add(button);
     }
 
     /// <summary>Saves the Explorer menu setting and installs or removes the registry entry to match.</summary>
@@ -178,6 +237,8 @@ public partial class SettingsWindow : Window
         Section(Strings.Get("Settings_WhileScanning"));
         Row(Strings.Get("Settings_LiveMap"), Strings.Get("Settings_LiveMap_Desc"),
             Switch(_settings.LiveMap, enabled => _settings.LiveMap = enabled));
+        Row(Strings.Get("Settings_ScanAnimation"), Strings.Get("Settings_ScanAnimation_Desc"),
+            Switch(_settings.ScanAnimation, enabled => _settings.ScanAnimation = enabled));
         string[] placeKeys = { "BottomRight", "BottomLeft", "TopRight", "TopLeft", "Center" };
         string[] placeNames = placeKeys.Select(key => Strings.Get("ScanCard_" + key)).ToArray();
         Row(Strings.Get("Settings_ScanCard"), Strings.Get("Settings_ScanCard_Desc"),
@@ -248,7 +309,7 @@ public partial class SettingsWindow : Window
         Row(Strings.Get("Settings_LookDark"), Strings.Get("Settings_LookDark_Desc"), LookCombo(dark: true));
         Row(Strings.Get("Settings_LookLight"), Strings.Get("Settings_LookLight_Desc"), LookCombo(dark: false));
         Row(Strings.Get("Settings_DialogDim"), Strings.Get("Settings_DialogDim_Desc"),
-            PercentSlider(_settings.DialogDim, percent => _settings.DialogDim = percent, 90));
+            PercentSlider(_settings.DialogDim, percent => _settings.DialogDim = percent, 90, step: CoarseStep));
         Row(Strings.Get("Settings_LookMoved"), Strings.Get("Settings_LookMoved_Desc"), null);
     }
 
@@ -382,16 +443,16 @@ public partial class SettingsWindow : Window
 
             case "Pillow":
                 Row(Strings.Get("Shading_Depth"), Strings.Get("Shading_Depth_Desc"),
-                    PercentSlider(_settings.PillowDepth, percent => _settings.PillowDepth = percent));
+                    PercentSlider(_settings.PillowDepth, percent => _settings.PillowDepth = percent, step: ShadingStep));
                 Row(Strings.Get("Shading_Softness"), Strings.Get("Shading_Softness_Desc"),
-                    PercentSlider(_settings.PillowSoftness, percent => _settings.PillowSoftness = percent));
+                    PercentSlider(_settings.PillowSoftness, percent => _settings.PillowSoftness = percent, step: ShadingStep));
                 FadeRow();
                 break;
 
             case "Sheen":
                 StrengthRow(_settings.SheenStrength, percent => _settings.SheenStrength = percent);
                 Row(Strings.Get("Shading_Spread"), Strings.Get("Shading_Spread_Desc"),
-                    PercentSlider(_settings.SheenSpread, percent => _settings.SheenSpread = percent));
+                    PercentSlider(_settings.SheenSpread, percent => _settings.SheenSpread = percent, step: ShadingStep));
                 FadeRow();
                 break;
 
@@ -412,7 +473,7 @@ public partial class SettingsWindow : Window
         if (look != "Off")
         {
             Row(Strings.Get("Shading_Tone"), Strings.Get("Shading_Tone_Desc"),
-                PercentSlider(_settings.Brightness, percent => _settings.Brightness = percent));
+                PercentSlider(_settings.Brightness, percent => _settings.Brightness = percent, step: ShadingStep));
         }
         Row(Strings.Get("Shading_Reset"), Strings.Get("Shading_Reset_Desc"), ResetShadingButton());
     }
@@ -421,12 +482,12 @@ public partial class SettingsWindow : Window
     /// <param name="value">The look's strength now, 0 to 100.</param>
     /// <param name="onChanged">Stores a new strength in the look's setting.</param>
     private void StrengthRow(int value, Action<int> onChanged) =>
-        Row(Strings.Get("Shading_Strength"), Strings.Get("Shading_Strength_Desc"), PercentSlider(value, onChanged));
+        Row(Strings.Get("Shading_Strength"), Strings.Get("Shading_Strength_Desc"), PercentSlider(value, onChanged, step: ShadingStep));
 
     /// <summary>The Fade inside folders row, shared by the looks that weaken with depth.</summary>
     private void FadeRow() =>
         Row(Strings.Get("Shading_Fade"), Strings.Get("Shading_Fade_Desc"),
-            PercentSlider(_settings.ShadingScale, percent => _settings.ShadingScale = percent));
+            PercentSlider(_settings.ShadingScale, percent => _settings.ShadingScale = percent, step: ShadingStep));
 
     /// <summary>Label size, font, folder and file text colors, halo, title padding and tint, and what file and folder labels show.</summary>
     private void BuildTextSection()

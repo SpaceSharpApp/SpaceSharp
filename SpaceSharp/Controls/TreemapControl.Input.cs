@@ -67,6 +67,16 @@ public sealed partial class TreemapControl
             return;
         }
 
+        if (_carryArmed && !_carrying && Distance(position, _carryStart) >= DragThreshold)
+        {
+            StartCarrying();
+        }
+        if (_carrying)
+        {
+            CarryMoved?.Invoke(this, e);
+            return;
+        }
+
         FsNode? node = NodeAt(position);
         if (ReferenceEquals(node, _hoveredNode))
         {
@@ -138,6 +148,10 @@ public sealed partial class TreemapControl
             return;
         }
 
+        // A plain press on a selected item may be the start of carrying the selection, so the selection is left alone until the release.
+        bool plain = e.ClickCount == 1 && (e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Shift)) == KeyModifiers.None;
+        bool wasSelected = node is not null && _selection.Contains(node);
+        _collapseOnRelease = null;
         if (node is not null)
         {
             KeyModifiers modifiers = e.KeyModifiers;
@@ -149,6 +163,10 @@ public sealed partial class TreemapControl
             {
                 SelectRangeTo(node);
             }
+            else if (plain && wasSelected && _selection.Count > 1)
+            {
+                _collapseOnRelease = node;
+            }
             else
             {
                 SelectedNode = node;
@@ -158,10 +176,15 @@ public sealed partial class TreemapControl
         if (e.ClickCount == 2)
         {
             EndPan();
+            EndCarry();
             if (node is not null)
             {
                 NodeActivated?.Invoke(this, node);
             }
+        }
+        else if (CanCarry && plain && node is { IsReal: true } && (wasSelected || _zoom <= 1))
+        {
+            ArmCarry(position, e.Pointer);
         }
         else if (_zoom > 1)
         {
@@ -171,7 +194,7 @@ public sealed partial class TreemapControl
         e.Handled = true;
     }
 
-    /// <summary>Ends a pan when the left or middle button comes up.</summary>
+    /// <summary>Ends a pan when the left or middle button comes up, and a carry when the left one does; a press that held a multiple selection for a carry that never started selects the pressed item now.</summary>
     /// <param name="e">The pointer event.</param>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
@@ -180,9 +203,71 @@ public sealed partial class TreemapControl
         {
             EndPan();
         }
+        if (e.InitialPressMouseButton != MouseButton.Left)
+        {
+            return;
+        }
+
+        // Read before the carry ends: letting go of the pointer capture clears both.
+        bool carried = _carrying;
+        FsNode? clicked = _collapseOnRelease;
+        EndCarry();
+        _collapseOnRelease = null;
+        if (carried)
+        {
+            CarryEnded?.Invoke(this, e);
+        }
+        else if (clicked is not null)
+        {
+            // It was a click after all: the clicked item becomes the selection, as it would have on the press.
+            SelectedNode = clicked;
+        }
     }
 
-    /// <summary>Forgets the pan when the pointer is taken away mid-drag.</summary>
+    /// <summary>Remembers a press that may turn into carrying the selection, and captures the pointer so the drag keeps coming here.</summary>
+    /// <param name="position">The press position in control pixels; the drag is measured from here.</param>
+    /// <param name="pointer">The pressing pointer, captured until <see cref="EndCarry"/>.</param>
+    private void ArmCarry(Point position, IPointer pointer)
+    {
+        _carryArmed = true;
+        _carryStart = position;
+        _carryPointer = pointer;
+        pointer.Capture(this);
+    }
+
+    /// <summary>Turns an armed press into a carry once the pointer has moved 4 px: the hover is cleared and <see cref="CarryStarted"/> is raised with the real items of the selection.</summary>
+    private void StartCarrying()
+    {
+        _carrying = true;
+        _collapseOnRelease = null;
+        Cursor = new Cursor(StandardCursorType.DragMove);
+        if (_hoveredNode is not null)
+        {
+            _hoveredNode = null;
+            DrawOverlay();
+            HoveredNodeChanged?.Invoke(this, null);
+        }
+        CarryStarted?.Invoke(this, _selection.Where(selected => selected.IsReal).ToList());
+    }
+
+    /// <summary>Ends an armed or live carry, restoring the cursor and releasing the pointer; harmless when none is armed.</summary>
+    private void EndCarry()
+    {
+        if (!_carryArmed)
+        {
+            return;
+        }
+        _carryArmed = false;
+        _carrying = false;
+        Cursor = Cursor.Default;
+        if (_carryPointer?.Captured == this)
+        {
+            _carryPointer.Capture(null);
+        }
+        _carryPointer = null;
+    }
+
+    /// <summary>Forgets the pan or the carry when the pointer is taken away mid-drag; a live carry ends without a drop.</summary>
     /// <param name="e">The capture event.</param>
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
@@ -190,6 +275,15 @@ public sealed partial class TreemapControl
         _panArmed = false;
         _panning = false;
         _panPointer = null;
+        bool carried = _carrying;
+        _carryArmed = false;
+        _carrying = false;
+        _carryPointer = null;
+        _collapseOnRelease = null;
         Cursor = Cursor.Default;
+        if (carried)
+        {
+            CarryEnded?.Invoke(this, null);
+        }
     }
 }

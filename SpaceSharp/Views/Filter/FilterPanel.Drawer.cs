@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -21,7 +22,7 @@ internal sealed partial class FilterPanel
 
         body.Children.Add(PanelHeading(Strings.Get("Filter_Name")));
         _drawerName = NameBox(Strings.Get("Filter_NamePlaceholder"), 30);
-        _drawerName.Margin = new Thickness(0, 6, 0, 12);
+        _drawerName.Margin = new Thickness(0, 6, 0, 10);
         body.Children.Add(_drawerName);
 
         BuildDrawerTypeSection(body);
@@ -86,12 +87,58 @@ internal sealed partial class FilterPanel
         _drawerStackLine.Children.Add(_drawerPicked);
         body.Children.Add(_drawerStackLine);
 
-        var tiles = new UniformGrid { Columns = 2, Margin = new Thickness(0, 8, -6, 6) };
-        foreach (FileCategory category in Enum.GetValues<FileCategory>())
+        body.Children.Add(BuildDrawerTypeTiles());
+    }
+
+    /// <summary>The drawer's width in MainWindow.axaml, less its side margins: the room the tiles share.</summary>
+    private const double DrawerInnerWidth = 376;
+    private const double TileGap = 4;
+    /// <summary>The widest size a tile shows, to reserve room for: three digits, two decimals and the unit.</summary>
+    private const string WidestSizeText = "999.99 GB";
+
+    /// <summary>The type tiles, every one on a single line and all the same size: two to a row when every name fits half the width
+    /// beside its size, as in English, and one to a row in a language where any name does not. Nothing wraps and nothing is cut.</summary>
+    /// <returns>The grid of tiles.</returns>
+    private Grid BuildDrawerTypeTiles()
+    {
+        FileCategory[] categories = Enum.GetValues<FileCategory>();
+        // What a tile holds beside its name and size: border, padding, the swatch with its margin, and the size's margin.
+        const double tileChrome = 2 + 18 + 9 + 7 + 8;
+        double halfWidth = (DrawerInnerWidth - TileGap) / 2;
+        double sizeWidth = TextWidth(WidestSizeText, FontSizes.Detail);
+        bool twoColumns = categories.All(category => TextWidth(Strings.Category(category), TileFontSize) + sizeWidth + tileChrome <= halfWidth);
+        int columns = twoColumns ? 2 : 1;
+
+        var tiles = new Grid { ColumnSpacing = TileGap, RowSpacing = TileGap, Margin = new Thickness(0, 8, 0, 10) };
+        for (int column = 0; column < columns; column++)
         {
-            tiles.Children.Add(BuildDrawerTypeTile(category));
+            tiles.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         }
-        body.Children.Add(tiles);
+        for (int row = 0; row < (categories.Length + columns - 1) / columns; row++)
+        {
+            tiles.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        }
+        for (int i = 0; i < categories.Length; i++)
+        {
+            ToggleButton tile = BuildDrawerTypeTile(categories[i]);
+            Grid.SetRow(tile, i / columns);
+            Grid.SetColumn(tile, i % columns);
+            tiles.Children.Add(tile);
+        }
+        return tiles;
+    }
+
+    /// <summary>The tile style's font size, in Styles.axaml.</summary>
+    private const double TileFontSize = 12.5;
+
+    /// <summary>How wide a text is in the drawer's font, on one line.</summary>
+    /// <param name="text">The text.</param>
+    /// <param name="fontSize">The size it is shown at.</param>
+    private double TextWidth(string text, double fontSize)
+    {
+        var probe = new TextBlock { Text = text, FontSize = fontSize, FontFamily = TextElement.GetFontFamily(_drawerContent) };
+        probe.Measure(Size.Infinity);
+        return probe.DesiredSize.Width;
     }
 
     /// <summary>One file-type tile: swatch, name and size; registered in <see cref="_drawerTypes"/> so sync can update it.</summary>
@@ -119,9 +166,9 @@ internal sealed partial class FilterPanel
             VerticalAlignment = VerticalAlignment.Center
         };
         content.Children.Add(swatch);
-        content.Children.Add(new TextBlock { Text = Strings.Category(category), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
+        content.Children.Add(new TextBlock { Text = Strings.Category(category), VerticalAlignment = VerticalAlignment.Center });
 
-        var tile = new ToggleButton { Content = content, Classes = { "tile" }, Margin = new Thickness(0, 0, 6, 6) };
+        var tile = new ToggleButton { Content = content, Classes = { "tile" }, Padding = new Thickness(9, 5) };
         FileCategory capturedCategory = category;
         tile.IsCheckedChanged += (_, _) =>
         {
@@ -155,7 +202,9 @@ internal sealed partial class FilterPanel
         {
             ColumnDefinitions = new ColumnDefinitions("*,*"),
             RowDefinitions = new RowDefinitions("Auto,Auto"),
-            Margin = new Thickness(0, 6, -6, 6)
+            ColumnSpacing = TileGap,
+            RowSpacing = TileGap,
+            Margin = new Thickness(0, 6, 0, 10)
         };
         (string Label, string Icon, ItemKind Kind)[] kindChoices =
         {
@@ -167,7 +216,7 @@ internal sealed partial class FilterPanel
         int kindIndex = 0;
         foreach ((string? label, string? icon, ItemKind kind) in kindChoices)
         {
-            var tile = new ToggleButton { Content = TileText(icon, label, center: true), Classes = { "tile" }, Margin = new Thickness(0, 0, 6, 6) };
+            var tile = new ToggleButton { Content = TileText(icon, label, center: true), Classes = { "tile" } };
             ItemKind capturedKind = kind;
             // Sync restores the toggle state after a click on the already picked tile.
             tile.Click += (_, _) => { WriteSpec(edited => edited.Kind = capturedKind); Sync(); };
@@ -193,14 +242,13 @@ internal sealed partial class FilterPanel
     /// <returns>A wrap panel with one tile per entry of <see cref="Presets"/>, the filter syntax as its tooltip.</returns>
     private WrapPanel BuildDrawerPresetTiles()
     {
-        var presets = new WrapPanel { Margin = new Thickness(0, 6, -6, 0) };
+        var presets = new WrapPanel { ItemSpacing = TileGap, LineSpacing = TileGap, Margin = new Thickness(0, 6, 0, 0) };
         foreach ((string? label, string? filterText) in Presets)
         {
             var tile = new ToggleButton
             {
                 Content = TileText("Filter", label),
                 Classes = { "tile" },
-                Margin = new Thickness(0, 0, 6, 6),
                 HorizontalAlignment = HorizontalAlignment.Left
             };
             ToolTip.SetTip(tile, filterText);
@@ -256,7 +304,7 @@ internal sealed partial class FilterPanel
         var valueText = new TextBlock { FontSize = FontSizes.Small, VerticalAlignment = VerticalAlignment.Bottom, Classes = { "dim" } };
         body.Children.Add(HeadingRow(heading, valueText));
 
-        var scale = new TickScale { Labels = labels.ToList(), SpanToEnd = spanToEnd, Margin = new Thickness(0, 4, 0, 10) };
+        var scale = new TickScale { Labels = labels.ToList(), SpanToEnd = spanToEnd, Margin = new Thickness(0, 2, 0, 8) };
         scale.Picked += onPick;
         body.Children.Add(scale);
 

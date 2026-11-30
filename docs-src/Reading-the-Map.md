@@ -6,7 +6,7 @@ The map is a treemap: a rectangle for the whole scan, divided into rectangles fo
 
 - **Folders are frames** with a title bar: the name at the left and, if Settings › Treemap › Folders says so, the size and file count at the right. A bar too narrow for both keeps the name. Everything inside the frame is inside the folder.
 - **Files are boxes** inside their folder's frame, with the name and size when there is room.
-- **Small things are grouped.** Below a certain size the map draws one box labeled "312 files" instead of 312 slivers. Settings › Treemap › Layout › Density sets how early that happens; Everything turns grouping off.
+- **Small things are grouped.** Below a certain size the map draws one box labeled "312 files" instead of 312 slivers. Settings › Treemap › Layout › Density sets how early that happens.
 - **Single-folder chains** such as `Users › you › AppData › Local` are drawn as one frame with a combined title unless Settings › Map › Merge single-folder chains is off.
 
 ## Two styles
@@ -75,7 +75,7 @@ Sheen has Strength and Spread (how far down the light reaches). Every look but E
 
 ## Hover and select
 
-Hovering a box shows a card with its size, size on disk, file count, last-modified date and, when a scan is compared, how it changed. The status bar shows the hovered item's share of the scan. Click to select; Ctrl+click adds, Shift+click selects a range; right-click for the menu ([Navigating](Navigating)).
+Hovering a box shows a card. The name and the size are at the top, and under them a bar with the item's share of the folder in view (of the whole scan when you have not zoomed in). Then one line per fact: for a folder its file count and the file type that takes the most room, for a file its type with that type's color and whether it is the largest file in its folder; when it last changed; and, when a scan is compared, whether it grew, shrank, is new or is unchanged since the last scan. The foot of the card says what you can do: double-click to zoom in, and Ctrl+I to inspect once the item is selected, or right-click for the menu when it is not. The status bar shows the hovered item's share of the scan. Click to select; Ctrl+click adds, Shift+click selects a range; right-click for the menu ([Navigating](Navigating)). Drag a selection onto the basket in the toolbar to collect it for deletion ([Basket](Basket)).
 
 ## The map while a scan runs
 

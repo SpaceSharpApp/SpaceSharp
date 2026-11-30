@@ -23,7 +23,8 @@ public static class MockSystem
         get;
     } = new[]
     {
-        new Drive(@"C:\", "Local Disk", (long)(271.37 * GB), 1 * TB, "Nvme", "NTFS"),
+        // C: is in use by what its tree comes to; the other drives' trees are sized to the figure given here.
+        new Drive(@"C:\", "Local Disk", (long)(290.03 * GB), 1 * TB, "Nvme", "NTFS"),
         new Drive(@"D:\", "Data", (long)(1.52 * TB), (long)(1.82 * TB), "Hdd", "NTFS"),
         new Drive(@"E:\", "Games", (long)(3.31 * TB), (long)(3.64 * TB), "Ssd", "NTFS"),
         new Drive(@"F:\", "Backup", (long)(2.16 * TB), (long)(3.64 * TB), "Usb", "exFAT"),
@@ -65,16 +66,44 @@ public static class MockSystem
         return store;
     }
 
+    /// <summary>The folder the pretend PC has a saved folder scan of.</summary>
+    public const string ProjectsFolder = @"C:\Users\User\Projects";
+
+    /// <summary>The size the scan of <see cref="ProjectsFolder"/> comes to.</summary>
+    private const long ProjectsBytes = (long)(38.2 * GB);
+
+    /// <summary>How many files each place's tree holds, counted once: the trees are the same on every run, so the saved scans can say
+    /// the number the map will show when one is opened.</summary>
+    private static readonly Dictionary<string, int> FileCounts = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The number of files in a place's tree.</summary>
+    /// <param name="rootPath">A drive root from <see cref="Drives"/> or <see cref="ProjectsFolder"/>.</param>
+    /// <returns>The count, built once and remembered.</returns>
+    private static int FilesIn(string rootPath)
+    {
+        lock (FileCounts)
+        {
+            if (!FileCounts.TryGetValue(rootPath, out int files))
+            {
+                files = new Builder(DateTime.UtcNow).Tree(rootPath).FileCount;
+                FileCounts[rootPath] = files;
+            }
+            return files;
+        }
+    }
+
     /// <summary>The mock saved scans, newest first.</summary>
-    /// <returns>Three drive scans and one folder scan with scan times relative to now, so the ages read naturally whenever the app runs.</returns>
+    /// <returns>Three drive scans and one folder scan with scan times relative to now, so the ages read naturally whenever the app runs.
+    /// Two drives (D: and G:) have no saved scan, so the scan switcher has drives to offer under "Not scanned yet".</returns>
     public static IReadOnlyList<RecentScan> RecentScans()
     {
         DateTime now = DateTime.UtcNow;
 
         // filledSince is how much the drive filled after the scan, so the start screen's nudge has something to say; withTop gives the
         // newest scan the mock tree's largest top-level items, so the card's small map has something to draw.
-        RecentScan DriveScan(Drive drive, TimeSpan ago, int files, long filledSince = 0, bool withTop = false)
+        RecentScan DriveScan(Drive drive, TimeSpan ago, long filledSince = 0, bool withTop = false)
         {
+            int files = FilesIn(drive.Root);
             List<ScanTopItem>? top = null;
             if (withTop)
             {
@@ -95,20 +124,23 @@ public static class MockSystem
         }
 
         var folderScanInfo = new ScanFileInfo(
-            @"C:\Users\User\Projects", now - TimeSpan.FromDays(14), "mock", 0, 184_302, (long)(38.2 * GB), string.Empty);
+            ProjectsFolder, now - TimeSpan.FromDays(14), "mock", 0, FilesIn(ProjectsFolder), ProjectsBytes, string.Empty);
 
         return new[]
         {
-            DriveScan(Drives[0], TimeSpan.FromHours(13), 2_133, (long)(14.2 * GB), withTop: true),
-            DriveScan(Drives[3], TimeSpan.FromDays(3), 48_211),
-            DriveScan(Drives[2], TimeSpan.FromDays(7), 612_904, (long)(61.5 * GB)),
+            DriveScan(Drives[0], TimeSpan.FromHours(13), (long)(14.2 * GB), withTop: true),
+            DriveScan(Drives[3], TimeSpan.FromDays(3)),
+            DriveScan(Drives[2], TimeSpan.FromDays(7), (long)(61.5 * GB)),
             new RecentScan(folderScanInfo, false, null, 0, 0)
         };
     }
 
-    /// <summary>Builds the mock tree with free space, a baseline from yesterday and the items gone since.</summary>
-    /// <param name="rootPath">The root the tree is named by; matched against <see cref="Drives"/> for the free space, with C: as the fallback.</param>
-    /// <returns>The sorted tree with a free-space node, a header dated 13 hours ago, the same header dated a day ago as the baseline, and the gone items by folder.</returns>
+    /// <summary>Builds a place's mock tree with free space, a baseline from yesterday and the items gone since.</summary>
+    /// <param name="rootPath">A drive root from <see cref="Drives"/>, each of which has a tree of its own, or <see cref="ProjectsFolder"/>;
+    /// any other path gets the system drive's tree under that name.</param>
+    /// <returns>The sorted tree, a header dated 13 hours ago, the same header dated a day ago as the baseline, and the gone items by
+    /// folder. A drive's tree has a free-space node and the scan method its file system allows; a folder's has neither free space nor
+    /// the file table.</returns>
     public static (FsNode Root, ScanFileInfo Info, ScanFileInfo Baseline, ScanComparison Comparison) Build(string rootPath = @"C:\")
     {
         DateTime now = DateTime.UtcNow;
@@ -120,13 +152,20 @@ public static class MockSystem
         MarkBaseline(root, comparison);
         comparison.Sort();
 
+        bool isFolder = string.Equals(rootPath, ProjectsFolder, StringComparison.OrdinalIgnoreCase);
         Drive drive = Drives.FirstOrDefault(candidate => string.Equals(candidate.Root, rootPath, StringComparison.OrdinalIgnoreCase))
                       ?? Drives[0];
-        long free = Math.Max(0, drive.Total - root.Size);
-        root.AddFreeSpace(free);
+        long free = 0;
+        if (!isFolder)
+        {
+            free = Math.Max(0, drive.Total - root.Size);
+            root.AddFreeSpace(free);
+        }
 
+        // Only NTFS has a file table to read; the exFAT and FAT32 drives, and a folder, were walked.
+        string method = !isFolder && drive.Format == "NTFS" ? "MFT, links once" : "folder walk, links once";
         var info = new ScanFileInfo(
-            rootPath, now.AddHours(-13), "MFT, links once", free, root.FileCount, root.Size - free, string.Empty);
+            rootPath, now.AddHours(-13), method, free, root.FileCount, root.Size - free, string.Empty);
         ScanFileInfo baseline = info with
         {
             ScannedUtc = now.AddDays(-1)
@@ -210,10 +249,245 @@ public static class MockSystem
             }
         }
 
-        /// <summary>Builds the whole sample PC: a user profile, a games library, Program Files, Windows, Windows.old and the page files.</summary>
+        /// <summary>Builds the tree of one place on the pretend PC.</summary>
+        /// <param name="rootPath">A drive root from <see cref="Drives"/> or <see cref="ProjectsFolder"/>; anything else gets the system drive's tree.</param>
+        /// <returns>The finished root with every folder summed; not yet sorted. Every place but the system drive is sized to what
+        /// <see cref="Drives"/> says is in use, so the side panel and the map agree.</returns>
+        public FsNode Tree(string rootPath)
+        {
+            if (string.Equals(rootPath, ProjectsFolder, StringComparison.OrdinalIgnoreCase))
+            {
+                return Sized(ProjectsTree(rootPath), ProjectsBytes);
+            }
+            Drive? drive = Drives.FirstOrDefault(candidate => string.Equals(candidate.Root, rootPath, StringComparison.OrdinalIgnoreCase));
+            return drive?.Label switch
+            {
+                "Data" => Sized(DataTree(rootPath), drive.Used),
+                "Games" => Sized(GamesTree(rootPath), drive.Used),
+                "Backup" => Sized(BackupTree(rootPath), drive.Used),
+                "USB Drive" => Sized(UsbTree(rootPath), drive.Used),
+                _ => SystemTree(rootPath)
+            };
+        }
+
+        /// <summary>Scales every file so the tree comes to a wanted size, then sums the folders.</summary>
+        /// <param name="root">An unfinished tree whose file sizes are right in proportion.</param>
+        /// <param name="bytes">The size the whole tree is to have.</param>
+        /// <returns>The same root, finished; its size is within a few bytes per file of <paramref name="bytes"/>.</returns>
+        private static FsNode Sized(FsNode root, long bytes)
+        {
+            var files = new List<FsNode>();
+            Collect(root, files);
+            long drawn = files.Sum(file => file.Size);
+            double factor = drawn > 0 ? (double)bytes / drawn : 1;
+            foreach (FsNode file in files)
+            {
+                file.Size = Math.Max(1, (long)Math.Round(file.Size * factor));
+                file.Allocated = (file.Size + 4095) / 4096 * 4096;
+            }
+            Finish(root);
+            return root;
+        }
+
+        /// <summary>Lists the files of an unfinished tree.</summary>
+        /// <param name="folder">The subtree root.</param>
+        /// <param name="files">Receives every file under it.</param>
+        private static void Collect(FsNode folder, List<FsNode> files)
+        {
+            foreach (FsNode child in folder.Children)
+            {
+                if (child.IsDirectory)
+                {
+                    Collect(child, files);
+                }
+                else
+                {
+                    files.Add(child);
+                }
+            }
+        }
+
+        /// <summary>D: a hard disk of films, series, music, photos and old disk images.</summary>
+        /// <param name="rootPath">The drive root.</param>
+        /// <returns>The unfinished tree, in proportion; <see cref="Sized"/> gives it its size.</returns>
+        private FsNode DataTree(string rootPath)
+        {
+            FsNode root = AddFolder(null, rootPath);
+
+            FsNode media = AddFolder(root, "Media");
+            Many(AddFolder(media, "Films"), "film_#.mkv", 46, 6_000, 52_000);
+            FsNode series = AddFolder(media, "Series");
+            foreach (string show in new[] { "Show One", "Show Two", "Show Three", "Show Four" })
+            {
+                FsNode showFolder = AddFolder(series, show);
+                for (int season = 1; season <= 3; season++)
+                {
+                    Many(AddFolder(showFolder, $"Season {season}"), $"s{season:00}e#.mkv", 10, 900, 4_200);
+                }
+            }
+            FsNode music = AddFolder(media, "Music");
+            for (int album = 1; album <= 14; album++)
+            {
+                Many(AddFolder(music, $"Album {album:00}"), "track_#.flac", 11, 18, 60);
+            }
+
+            FsNode photos = AddFolder(root, "Photos");
+            for (int year = 2019; year <= 2025; year++)
+            {
+                FsNode yearFolder = AddFolder(photos, year.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                Many(yearFolder, "raw_#.cr3", 110, 22, 34);
+                Many(yearFolder, "photo_#.jpg", 110, 3, 11);
+            }
+
+            FsNode machines = AddFolder(root, "Virtual Machines");
+            AddFile(AddFolder(machines, "Test PC"), "Test PC.vhdx", 96 * GB);
+            AddFile(AddFolder(machines, "Linux"), "Linux.vhdx", 58 * GB);
+            AddFile(AddFolder(machines, "Old Windows"), "Old Windows.vmdk", 71 * GB);
+
+            FsNode archive = AddFolder(root, "Archive");
+            Many(AddFolder(archive, "Disk Images"), "disc_#.iso", 16, 700, 8_200);
+            Many(AddFolder(archive, "Old PC"), "backup_#.7z", 12, 2_000, 24_000);
+            Many(AddFolder(archive, "Scanned Papers"), "scan_#.pdf", 60, 1, 40);
+
+            Many(AddFolder(root, "Installers"), "setup_#.exe", 34, 20, 2_400);
+            FsNode documents = AddFolder(root, "Documents");
+            Many(documents, "document_#.docx", 40, 0.05, 3);
+            Many(documents, "sheet_#.xlsx", 24, 0.1, 9);
+            AddFolder(root, "New folder");
+            return root;
+        }
+
+        /// <summary>E: a solid-state drive of installed games.</summary>
+        /// <param name="rootPath">The drive root.</param>
+        /// <returns>The unfinished tree, in proportion.</returns>
+        private FsNode GamesTree(string rootPath)
+        {
+            FsNode root = AddFolder(null, rootPath);
+            FsNode library = AddFolder(root, "Library");
+            FsNode common = AddFolder(library, "common");
+            string[] titles =
+            {
+                "Racing Game", "Space Game", "Farming Game", "City Builder", "Flight Sim", "Strategy Game", "Fantasy RPG",
+                "Survival Game", "Football Game", "Truck Sim", "Puzzle Game", "Shooter", "Platformer", "Card Game"
+            };
+            for (int index = 0; index < titles.Length; index++)
+            {
+                // The first titles are the giants, the last ones small, as a real library is.
+                double weight = Math.Pow(0.80, index);
+                FsNode game = AddFolder(common, titles[index]);
+                FsNode data = AddFolder(game, "Data");
+                Many(data, "pack_#.pak", 6 + (int)Math.Round(16 * weight), 900 * weight + 60, 16_000 * weight + 400);
+                Many(AddFolder(data, "Audio"), "voice_#.pck", 8, 80 * weight + 10, 2_200 * weight + 60);
+                Many(AddFolder(game, "Movies"), "cutscene_#.mp4", 6, 60 * weight + 10, 1_800 * weight + 80);
+                Many(AddFolder(game, "bin"), "module_#.dll", 18, 0.2, 40);
+                AddFile(game, titles[index].Replace(" ", string.Empty) + ".exe", (30 + 90 * weight) * MB);
+            }
+            Many(AddFolder(library, "shadercache"), "shaders_#.bin", 44, 40, 1_900);
+            Many(AddFolder(library, "downloading"), "chunk_#.tmp", 30, 200, 2_400);
+            FsNode workshop = AddFolder(AddFolder(library, "workshop"), "content");
+            for (int mod = 1; mod <= 9; mod++)
+            {
+                Many(AddFolder(workshop, $"Mod {mod:00}"), "mod_#.pak", 7, 30, 2_600);
+            }
+
+            FsNode mods = AddFolder(root, "Mods");
+            Many(AddFolder(mods, "Texture Packs"), "textures_#.zip", 18, 300, 9_000);
+            Many(AddFolder(mods, "Saves Backup"), "saves_#.zip", 22, 5, 400);
+            Many(AddFolder(root, "Captures"), "capture_#.mp4", 26, 200, 9_500);
+            return root;
+        }
+
+        /// <summary>F: an external disk of backups.</summary>
+        /// <param name="rootPath">The drive root.</param>
+        /// <returns>The unfinished tree, in proportion.</returns>
+        private FsNode BackupTree(string rootPath)
+        {
+            FsNode root = AddFolder(null, rootPath);
+
+            FsNode images = AddFolder(root, "System Images");
+            for (int image = 1; image <= 5; image++)
+            {
+                FsNode imageFolder = AddFolder(images, $"Image {image:00}");
+                AddFile(imageFolder, "Disk C.vhdx", (150 + NextRandom() * 90) * GB);
+                AddFile(imageFolder, "System Reserved.vhdx", 0.4 * GB);
+                AddFile(imageFolder, "catalog.xml", 0.02 * MB);
+            }
+
+            FsNode history = AddFolder(AddFolder(AddFolder(root, "File History"), "User"), "Data");
+            Many(AddFolder(history, "Documents"), "document_#.docx", 70, 0.05, 6);
+            Many(AddFolder(history, "Pictures"), "photo_#.jpg", 150, 2, 12);
+            Many(AddFolder(history, "Videos"), "video_#.mp4", 34, 300, 14_000);
+            Many(AddFolder(history, "Music"), "song_#.mp3", 120, 3, 14);
+
+            FsNode phone = AddFolder(AddFolder(root, "Phone Backup"), "DCIM");
+            Many(phone, "IMG_#.jpg", 180, 2, 8);
+            Many(phone, "VID_#.mp4", 44, 80, 5_200);
+
+            FsNode laptop = AddFolder(AddFolder(AddFolder(root, "Old Laptop"), "Users"), "User");
+            Many(AddFolder(laptop, "Desktop"), "file_#.pdf", 40, 0.2, 30);
+            Many(AddFolder(laptop, "Downloads"), "download_#.zip", 46, 10, 3_800);
+            Many(AddFolder(laptop, "Videos"), "holiday_#.mov", 20, 500, 16_000);
+
+            Many(AddFolder(root, "Archives"), "archive_#.7z", 24, 2_000, 46_000);
+            return root;
+        }
+
+        /// <summary>G: a FAT32 memory stick, where no file can reach 4 GB.</summary>
+        /// <param name="rootPath">The drive root.</param>
+        /// <returns>The unfinished tree, in proportion; the largest file stays well under the file system's limit after sizing.</returns>
+        private FsNode UsbTree(string rootPath)
+        {
+            FsNode root = AddFolder(null, rootPath);
+
+            FsNode sources = AddFolder(AddFolder(root, "Install Media"), "sources");
+            AddFile(sources, "install.swm", 3.2 * GB);
+            AddFile(sources, "install2.swm", 2.1 * GB);
+            AddFile(sources, "boot.wim", 0.5 * GB);
+            Many(sources, "package_#.cab", 30, 1, 60);
+
+            FsNode apps = AddFolder(root, "Portable Apps");
+            foreach (string app in new[] { "Editor", "Viewer", "Player", "Tools" })
+            {
+                Many(AddFolder(apps, app), "module_#.dll", 16, 0.2, 30);
+            }
+            Many(AddFolder(root, "Photos to Print"), "print_#.jpg", 70, 3, 14);
+            Many(AddFolder(root, "Presentations"), "slides_#.pptx", 18, 4, 160);
+            Many(AddFolder(root, "Music"), "song_#.mp3", 160, 3, 12);
+            Many(AddFolder(root, "Videos"), "clip_#.mp4", 9, 60, 520);
+            Many(root, "notes_#.txt", 6, 0.001, 0.02);
+            return root;
+        }
+
+        /// <summary>The Projects folder scanned on its own: source trees with their packages, build output and data.</summary>
+        /// <param name="rootPath">The folder's full path, which names the root.</param>
+        /// <returns>The unfinished tree, in proportion.</returns>
+        private FsNode ProjectsTree(string rootPath)
+        {
+            FsNode root = AddFolder(null, rootPath);
+            foreach (string name in new[] { "Project A", "Project B", "Project C", "Project D", "Project E", "Project F" })
+            {
+                FsNode project = AddFolder(root, name);
+                Many(AddFolder(project, "src"), "source_#.cs", 60, 0.004, 0.09);
+                FsNode modules = AddFolder(project, "node_modules");
+                foreach (string package in new[] { "package-one", "package-two", "package-three", "package-four", "package-five" })
+                {
+                    Many(AddFolder(modules, package), "index_#.js", 26, 0.01, 6);
+                }
+                Many(AddFolder(AddFolder(project, "bin"), "Debug"), "library_#.dll", 30, 0.1, 40);
+                Many(AddFolder(AddFolder(AddFolder(project, ".git"), "objects"), "pack"), "pack_#.pack", 4, 20, 900);
+                Many(AddFolder(project, "assets"), "image_#.png", 36, 0.2, 18);
+            }
+            FsNode data = AddFolder(root, "Datasets");
+            Many(data, "table_#.parquet", 12, 200, 2_400);
+            Many(data, "export_#.csv", 20, 5, 700);
+            Many(AddFolder(root, "Containers"), "image_#.tar", 8, 300, 2_800);
+            return root;
+        }
+
+        /// <summary>Builds the system drive: a user profile, a games library, Program Files, Windows, Windows.old and the page files.</summary>
         /// <param name="rootPath">The root node's name, normally a drive root.</param>
         /// <returns>The finished root with every folder summed; not yet sorted.</returns>
-        public FsNode Tree(string rootPath)
+        private FsNode SystemTree(string rootPath)
         {
             FsNode root = AddFolder(null, rootPath);
 
@@ -415,7 +689,7 @@ public static class MockSystem
 
     /// <summary>The items that were in a folder yesterday and are gone today.</summary>
     /// <param name="folder">Any folder of the mock tree; matched by name, and by parent name where the name repeats.</param>
-    /// <returns>The gone entries for the six folders that have any; empty for every other folder.</returns>
+    /// <returns>The gone entries for the folders that have any, a few on every drive; empty for every other folder.</returns>
     private static IEnumerable<GoneEntry> GoneFrom(FsNode folder)
     {
         static GoneEntry GoneFile(string name, double bytes) =>
@@ -446,6 +720,29 @@ public static class MockSystem
                 break;
             case "Shader Cache":
                 yield return GoneDir("old_driver", 1.2 * GB, 48);
+                break;
+            // ---- the other drives
+            case "Films":
+                yield return GoneFile("film_00.mkv", 21.4 * GB);
+                break;
+            case "Installers":
+                yield return GoneFile("setup_old.exe", 1.6 * GB);
+                yield return GoneFile("driver_pack.zip", 740 * MB);
+                break;
+            case "downloading":
+                yield return GoneDir("finished_update", 18.2 * GB, 96);
+                break;
+            case "shadercache":
+                yield return GoneDir("old_shaders", 6.3 * GB, 310);
+                break;
+            case "System Images":
+                yield return GoneDir("Image 00", 164 * GB, 3);
+                break;
+            case "Photos to Print":
+                yield return GoneFile("print_00.jpg", 9 * MB);
+                break;
+            case "Containers":
+                yield return GoneFile("image_old.tar", 1.9 * GB);
                 break;
         }
     }

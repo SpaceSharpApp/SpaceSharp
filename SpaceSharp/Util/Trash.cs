@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
+using SpaceSharp.Services;
+
 namespace SpaceSharp.Util;
 
 /// <summary>Moves items to the system trash, and opens or reveals them in the file manager.</summary>
@@ -19,6 +21,17 @@ internal static class Trash
         {
             error = null;
             return true;
+        }
+
+        // What the system needs is never sent, whoever asked: the rest goes, and the refusal is reported.
+        var refused = paths.Where(path => SystemProtection.Current.IsProtected(path)).ToList();
+        if (refused.Count > 0)
+        {
+            var allowed = paths.Except(refused).ToList();
+            TrySend(allowed, out string? sendError, progress, token);
+            string refusal = Strings.Format("Protect_Refused", string.Join(", ", refused.Take(5)));
+            error = sendError is null ? refusal : refusal + "\n" + sendError;
+            return false;
         }
 
         if (OperatingSystem.IsWindows())

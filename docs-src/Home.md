@@ -8,7 +8,7 @@
 
 - [Getting started](Getting-Started): install, the first scan, the administrator prompt
 - [Reading the map](Reading-the-Map): what the frames, boxes, colors and shading mean
-- [Navigating](Navigating): zoom, pan, the path row, the side panel
+- [Navigating](Navigating): zoom, pan, the path, the side panel
 - [The filter](The-Filter): plain words, the drawer, quick filters, Select matches
 - [Tree](Tree): the scan as a table of folders that open in place, each with its share of the folder it is in
 - [Insights](Insights): the numbers behind the map, row by row, and Safe to clear
@@ -23,8 +23,11 @@
 - [Custom palettes](Custom-Palettes): the palette editor and the JSON format
 - [Keyboard shortcuts](Keyboard-Shortcuts)
 - [Command line](Command-Line)
+- [Visual Studio Code](VS-Code)
+- [Accessibility](Accessibility): larger text, a reading font, contrast, motion and color vision
 - [Languages](Languages)
 - [Achievements](Achievements)
+- [Supporter edition](Supporter-Edition)
 
 ## Questions and problems
 
@@ -41,10 +44,10 @@
 
 ## New in the latest release
 
-- **A scanning card you can move**: drag it to any corner of the map and it stays there ([Getting started](Getting-Started)).
-- **Saved scans you can delete one at a time**, from the start screen ([Saved scans and the start screen](Saved-Scans-and-the-Start-Screen)).
-- **Export, Duplicates and Empty folders laid out again**: a table preview in Export, sets on the left and copies on the right in Duplicates, and empty folders grouped under the folder they sit in ([Exporting](Exporting), [Duplicates and empty folders](Duplicates-and-Empty-Folders)).
-- **A deeper minimap**: up to three levels of folders, with or without names ([Navigating](Navigating#the-minimap)).
-- **Drive tiles in the shape of the SpaceSharp cube**, in the color of the drive's kind, in the side panel and on the start screen.
+- **A Tree view**: the scan as a table of folders that open in place, each with its size and its share of the folder it is in ([Tree](Tree)).
+- **An Accessibility page in Settings**: larger text, a reading font for low vision, less motion, more contrast, and a Color vision adjustment that works on every palette ([Accessibility](Accessibility)).
+- **Inspect, rebuilt**: tiles for the figures, one bar for where the space is, and a window that moves from item to item without closing ([Inspect](Inspect)).
+- **The Supporter edition**: a way to say thanks that unlocks nothing, because nothing is held back ([Supporter edition](Supporter-Edition)).
+- **Two new palettes**, Marina and Orchard, in place of the two Color-blind safe ones ([Palettes and looks](Palettes-and-Looks)).
 
 Every release is in the [changelog](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CHANGELOG.md).

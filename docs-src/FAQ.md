@@ -60,7 +60,7 @@ Not yet as a download. Since 2.3 the app is built on a cross-platform framework 
 
 ## Can I compare two drives, or a scan from last month?
 
-Yes. Right-click › Scan file › Compare with a saved scan… takes any `.sscan` file; names are matched folder by folder, so a scan of another drive or of the same drive from any date works. [Changes](Changes).
+Yes. Right-click › Scan file › Compare with a saved scan… takes any `.sharpmap` file; names are matched folder by folder, so a scan of another drive or of the same drive from any date works. [Changes](Changes).
 
 ## Why did SmartScreen warn me?
 

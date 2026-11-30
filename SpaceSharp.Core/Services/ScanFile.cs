@@ -13,7 +13,7 @@ namespace SpaceSharp.Services;
 /// <param name="FreeBytes">Free space on the drive at scan time; 0 for a folder scan.</param>
 /// <param name="FileCount">Files in the tree, hard-link duplicates included.</param>
 /// <param name="Bytes">Logical bytes in the tree, excluding the free-space node.</param>
-/// <param name="Path">The .sscan file this header was read from.</param>
+/// <param name="Path">The saved scan file this header was read from.</param>
 /// <param name="Top">The largest items directly under the root, largest first, for the start screen's small map; empty for a save from before they were stored.</param>
 public sealed record ScanFileInfo(string RootPath, DateTime ScannedUtc, string Method, long FreeBytes, int FileCount, long Bytes, string Path, IReadOnlyList<ScanTopItem>? Top = null)
 {
@@ -34,12 +34,56 @@ public sealed record ScanTopItem(string Name, bool IsDirectory, long Size, long 
 /// <param name="Bytes">What the saves take on disk together.</param>
 public sealed record SavedScanGroup(string RootPath, List<DateTime> ScannedUtc, long Bytes);
 
-/// <summary>Saves and loads a scanned tree as a .sscan file.</summary>
+/// <summary>Saves and loads a scanned tree as a .sharpmap file; the .sscan files of versions before 3.0 hold the same format and still open.</summary>
 /// <remarks>Format: gzip stream of a header followed by the tree in preorder, one record per item.</remarks>
 public static class ScanFile
 {
     /// <summary>The file extension of a saved scan, with its dot.</summary>
-    public const string Extension = ".sscan";
+    public const string Extension = ".sharpmap";
+    /// <summary>The extension saved scans had before 3.0. Never written; read wherever <see cref="Extension"/> is.</summary>
+    public const string LegacyExtension = ".sscan";
+
+    /// <summary>Whether a path is named as a saved scan, by today's extension or the old one.</summary>
+    /// <param name="path">Any path; the file need not exist.</param>
+    /// <returns>True when it ends in <see cref="Extension"/> or <see cref="LegacyExtension"/>, whatever the case.</returns>
+    public static bool IsScanFile(string path) =>
+        path.EndsWith(Extension, StringComparison.OrdinalIgnoreCase) || path.EndsWith(LegacyExtension, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Gives the old extension's files in a folder today's extension, so the automatic saves of an earlier version are still
+    /// found: "C.sscan" becomes "C.sharpmap" and "C.prev.sscan" becomes "C.prev.sharpmap".</summary>
+    /// <param name="folder">The folder of automatic saves; only its own files are renamed, never a subfolder's.</param>
+    /// <returns>How many files were renamed. A file whose new name is taken, or that is in use, is left as it is.</returns>
+    public static int AdoptLegacyFiles(string folder)
+    {
+        int renamed = 0;
+        try
+        {
+            foreach (string file in Directory.EnumerateFiles(folder, "*" + LegacyExtension).ToList())
+            {
+                string adopted = Path.ChangeExtension(file, Extension);
+                if (File.Exists(adopted))
+                {
+                    continue;
+                }
+                try
+                {
+                    File.Move(file, adopted);
+                    renamed++;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    // In use or not ours to rename: it stays, and is picked up on a later start.
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // An unreadable folder has nothing to adopt.
+        }
+        return renamed;
+    }
+
+    private static bool _legacyAdopted;
     private const uint Magic = 0x4E435353; // "SSCN"
     private const byte Version = 2;
     private const byte OldestReadable = 1;
@@ -56,13 +100,19 @@ public static class ScanFile
             string scansFolder = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SpaceSharp", "scans");
             Directory.CreateDirectory(scansFolder);
+            if (!_legacyAdopted)
+            {
+                // Once per run: the saves of a version before 3.0 take the new extension.
+                _legacyAdopted = true;
+                AdoptLegacyFiles(scansFolder);
+            }
             return scansFolder;
         }
     }
 
     /// <summary>The automatic save path for a scan root: drive letter for a drive, a hash for a folder.</summary>
     /// <param name="rootPath">The scanned drive root ("D:\") or folder; case and a trailing backslash do not change the result.</param>
-    /// <returns>A path inside <see cref="Folder"/>, "D.sscan" for a drive or "folder-&lt;10 hex digits&gt;.sscan" for a folder.</returns>
+    /// <returns>A path inside <see cref="Folder"/>, "D.sharpmap" for a drive or "folder-&lt;10 hex digits&gt;.sharpmap" for a folder.</returns>
     public static string AutoPathFor(string rootPath)
     {
         string trimmed = rootPath.TrimEnd('\\');
@@ -232,7 +282,8 @@ public static class ScanFile
     /// <summary>The ".prev" copy that belongs to a save: the scan before it, kept as the comparison baseline.</summary>
     /// <param name="savePath">The save's own path.</param>
     /// <returns>The copy's path next to the save; the file may not exist.</returns>
-    public static string PreviousOf(string savePath) => Path.ChangeExtension(savePath, ".prev" + Extension);
+    public static string PreviousOf(string savePath) =>
+        Path.ChangeExtension(savePath, ".prev" + (savePath.EndsWith(LegacyExtension, StringComparison.OrdinalIgnoreCase) ? LegacyExtension : Extension));
 
     /// <summary>Deletes one save and the ".prev" copy that belongs to it.</summary>
     /// <param name="savePath">The save's path; anything that is not a scan file is refused.</param>
@@ -242,7 +293,7 @@ public static class ScanFile
         int removed = 0;
         long bytes = 0;
         int left = 0;
-        if (!savePath.EndsWith(Extension, StringComparison.OrdinalIgnoreCase))
+        if (!IsScanFile(savePath))
         {
             return (removed, bytes, left);
         }
@@ -285,7 +336,7 @@ public static class ScanFile
 
     /// <summary>Writes the tree to a file through a temporary file, so a crash mid-write leaves the old file intact.</summary>
     /// <param name="root">The finished tree; free-space and group nodes are not written.</param>
-    /// <param name="path">The destination .sscan path, replaced if it exists.</param>
+    /// <param name="path">The destination .sharpmap path, replaced if it exists.</param>
     /// <param name="scannedUtc">When the scan finished, stored in the header; pass UTC.</param>
     /// <param name="method">"MFT" or "folder walk", stored in the header for the start screen.</param>
     public static void Save(FsNode root, string path, DateTime scannedUtc, string method)
@@ -379,7 +430,7 @@ public static class ScanFile
     // ------------------------------------------------------------------ read
 
     /// <summary>Reads only the header of a saved scan.</summary>
-    /// <param name="path">A file expected to be a .sscan.</param>
+    /// <param name="path">A file expected to be a saved scan.</param>
     /// <returns>The header, or null when the file cannot be opened, is not a scan file or has another format version.</returns>
     public static ScanFileInfo? Peek(string path)
     {
@@ -407,7 +458,7 @@ public static class ScanFile
     }
 
     /// <summary>Loads a saved scan from disk.</summary>
-    /// <param name="path">The .sscan file; I/O errors propagate.</param>
+    /// <param name="path">The saved scan; I/O errors propagate.</param>
     /// <param name="addFreeSpace">True appends a free-space node sized from the header when the saved scan was of a drive; false leaves the tree as scanned, which comparison needs.</param>
     /// <returns>The rebuilt tree with every folder finished, and the header; throws InvalidDataException for a file that is not a scan or is from a newer version.</returns>
     public static (FsNode Root, ScanFileInfo Info) Load(string path, bool addFreeSpace = true)

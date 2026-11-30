@@ -118,9 +118,9 @@ public partial class MainWindow
     private Control BuildPalettePicker()
     {
         IReadOnlyList<ColorScheme> allSchemes = Palette.Schemes;
-        var darkSchemes = allSchemes.Where(scheme => !scheme.IsCustom && scheme.Theme != PaletteTheme.Light).ToList();
-        var lightSchemes = allSchemes.Where(scheme => !scheme.IsCustom && scheme.Theme == PaletteTheme.Light).ToList();
-        var customSchemes = allSchemes.Where(scheme => scheme.IsCustom).ToList();
+        List<ColorScheme> darkSchemes = Palette.ByName(allSchemes.Where(scheme => !scheme.IsCustom && scheme.Theme != PaletteTheme.Light));
+        List<ColorScheme> lightSchemes = Palette.ByName(allSchemes.Where(scheme => !scheme.IsCustom && scheme.Theme == PaletteTheme.Light));
+        List<ColorScheme> customSchemes = Palette.ByName(allSchemes.Where(scheme => scheme.IsCustom));
         ColorScheme currentScheme = Treemap.Scheme;
 
         var panel = new StackPanel();
@@ -231,15 +231,18 @@ public partial class MainWindow
         var grid = new Grid
         {
             ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"),
-            Height = 44,
+            // At least the height of a one-line row; a long name or description wraps and the row grows, so nothing is cut off.
+            MinHeight = 44,
             ColumnSpacing = 12,
             Margin = new Thickness(10, 0, 10, 0)
         };
-        grid.Children.Add(Strip(scheme, 168, 16));
+        Border strip = Strip(scheme, 168, 16);
+        strip.VerticalAlignment = VerticalAlignment.Center;
+        grid.Children.Add(strip);
 
-        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 1 };
-        text.Children.Add(new TextBlock { Text = scheme.Name, FontSize = FontSizes.Lead, TextTrimming = TextTrimming.CharacterEllipsis });
-        text.Children.Add(new TextBlock { Text = scheme.About, FontSize = FontSizes.Detail, TextTrimming = TextTrimming.CharacterEllipsis, Classes = { "dim" } });
+        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 1, Margin = new Thickness(0, 4, 0, 4) };
+        text.Children.Add(new TextBlock { Text = scheme.Name, FontSize = FontSizes.Lead, TextWrapping = TextWrapping.Wrap });
+        text.Children.Add(new TextBlock { Text = scheme.About, FontSize = FontSizes.Detail, TextWrapping = TextWrapping.Wrap, Classes = { "dim" } });
         Grid.SetColumn(text, 1);
         grid.Children.Add(text);
 
@@ -251,12 +254,12 @@ public partial class MainWindow
             grid.Children.Add(check);
         }
 
-        var row = new Button { Classes = { "row" }, Content = grid, CornerRadius = new CornerRadius(6) };
+        // The row class gives a fixed height; this row is as tall as its text.
+        var row = new Button { Classes = { "row" }, Content = grid, CornerRadius = new CornerRadius(6), Height = double.NaN, MinHeight = 50 };
         if (isInUse)
         {
             row.Bind(BackgroundProperty, this.GetResourceObservable("Control"));
         }
-        ToolTip.SetTip(row, scheme.About);
         row.Click += (_, _) => PickPalette(scheme);
 
         return row;

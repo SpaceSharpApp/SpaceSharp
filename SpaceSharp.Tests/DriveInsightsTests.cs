@@ -4,6 +4,7 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Tests;
 
+/// <summary>The Insights figures: bytes by type and by month, what is safe to clear, what clearing would free, and whether the drive has changed since the scan.</summary>
 public class DriveInsightsTests
 {
     private static readonly DateTime Now = new(2026, 10, 8, 12, 0, 0, DateTimeKind.Utc);
@@ -54,6 +55,22 @@ public class DriveInsightsTests
     }
 
     [Fact]
+    public void ByTypeLeavesOutFilesOfNoBytes()
+    {
+        FsNode root = TestTree.Dir(@"C:\");
+        TestTree.File(root, "photo.jpg", 500);
+        TestTree.File(root, "empty.jpg", 0);
+        TestTree.File(root, "empty.mp3", 0);
+        TestTree.Finish(root);
+
+        TypeShare images = Assert.Single(DriveInsights.ByType(root, SizeMeasure.FileSize));   // nothing for Audio: its one file is empty
+
+        Assert.Equal(FileCategory.Images, images.Category);
+        Assert.Equal(1, images.Files);
+        Assert.Equal(500, images.Bytes);
+    }
+
+    [Fact]
     public void FilesOfTypeIncludesTheFoldersAboveThem()
     {
         FsNode root = Drive();
@@ -81,17 +98,51 @@ public class DriveInsightsTests
     }
 
     [Fact]
-    public void MonthFilterBracketsTheMonthInDays()
+    public void MonthFilterBracketsTheMonthInWholeDays()
     {
-        FilterSpec spec = DriveInsights.MonthFilter(Now, 36, 35);           // this month
-        Assert.Null(spec.OlderThanDays);
-        Assert.True(spec.NewerThanDays is >= 7 and <= 8);
-        FilterSpec sep = DriveInsights.MonthFilter(Now, 36, 34);            // September
-        Assert.True(sep.NewerThanDays is >= 37 and <= 38);
-        Assert.Equal(7, sep.OlderThanDays);
-        FilterSpec first = DriveInsights.MonthFilter(Now, 36, 0);           // oldest bar
-        Assert.Null(first.NewerThanDays);
-        Assert.Equal(ItemKind.Files, first.Kind);
+        // Now is noon on 8 October 2026, seven and a half days into the month. The bounds round outward so no file of the month is lost.
+        FilterSpec thisMonth = DriveInsights.MonthFilter(Now, 36, 35);
+        Assert.Equal(8, thisMonth.NewerThanDays);                           // back to 1 October, rounded up
+        Assert.Null(thisMonth.OlderThanDays);                               // nothing is newer than the current month
+        Assert.Equal(ItemKind.Files, thisMonth.Kind);
+
+        FilterSpec september = DriveInsights.MonthFilter(Now, 36, 34);
+        Assert.Equal(38, september.NewerThanDays);                          // back to 1 September: 37.5 days, rounded up
+        Assert.Equal(7, september.OlderThanDays);                           // back to 1 October: 7.5 days, rounded down
+    }
+
+    [Fact]
+    public void TheOldestMonthsFilterHasNoLowerBound()
+    {
+        // The first bar also holds everything older, so its filter only says "older than the bar's end", 1 December 2023.
+        FilterSpec oldest = DriveInsights.MonthFilter(Now, 36, 0);
+
+        Assert.Null(oldest.NewerThanDays);
+        Assert.Equal(1042, oldest.OlderThanDays);
+        Assert.Equal(ItemKind.Files, oldest.Kind);
+    }
+
+    [Theory]
+    [InlineData(InspectSummary.AgeBucket.ThisMonth, 30, null)]
+    [InlineData(InspectSummary.AgeBucket.ThisYear, 365, 30)]
+    [InlineData(InspectSummary.AgeBucket.OneToThreeYears, 1095, 365)]
+    [InlineData(InspectSummary.AgeBucket.Older, null, 1095)]
+    public void BandFilterUsesTheSameDayLimitsAsTheAgeBands(InspectSummary.AgeBucket band, int? newerThanDays, int? olderThanDays)
+    {
+        FilterSpec spec = DriveInsights.BandFilter(band);
+
+        Assert.Equal(newerThanDays, spec.NewerThanDays);
+        Assert.Equal(olderThanDays, spec.OlderThanDays);
+        Assert.Equal(ItemKind.Files, spec.Kind);
+        // The limits are the ones that sort a file into the band: a file one day inside each limit lands in it.
+        if (olderThanDays is { } older)
+        {
+            Assert.Equal(band, InspectSummary.BucketFor(Now.AddDays(-older), Now));
+        }
+        if (newerThanDays is { } newer)
+        {
+            Assert.Equal(band, InspectSummary.BucketFor(Now.AddDays(-(newer - 1)), Now));
+        }
     }
 
     [Fact]
@@ -163,6 +214,8 @@ public class DriveInsightsTests
     public void ProjectionOnAnUnknownDriveHasNoShares()
     {
         var p = new FreeProjection(Total: 0, FreeNow: 0, Freed: 5 * GB);
+        Assert.Equal(0, p.UsedNow);
+        Assert.Equal(0, p.UsedAfter);
         Assert.Equal(0, p.UsedNowShare);
         Assert.Equal(0, p.UsedAfterShare);
         Assert.Equal(0, p.FreedShare);
@@ -178,6 +231,9 @@ public class DriveInsightsTests
         Assert.Equal((12 * GB, true), DriveInsights.DriftSince(freeAtScan: 100 * GB, freeNow: 88 * GB, total));
         Assert.Equal((-12 * GB, true), DriveInsights.DriftSince(freeAtScan: 88 * GB, freeNow: 100 * GB, total));
         Assert.Equal((8 * GB, false), DriveInsights.DriftSince(freeAtScan: 100 * GB, freeNow: 92 * GB, total));
+        // exactly one percent counts, one byte less does not
+        Assert.Equal((10 * GB, true), DriveInsights.DriftSince(freeAtScan: 100 * GB, freeNow: 90 * GB, total));
+        Assert.Equal((10 * GB - 1, false), DriveInsights.DriftSince(freeAtScan: 100 * GB, freeNow: 90 * GB + 1, total));
     }
 
     [Fact]

@@ -164,7 +164,7 @@
   <data name="Dialog_SaveScan" xml:space="preserve"><value>Salva scansione</value></data>
   <data name="Dialog_ScanFailed" xml:space="preserve"><value>Scansione non riuscita</value></data>
   <data name="Dialog_OutOfMemory32" xml:space="preserve"><value>La versione a 32 bit ha esaurito la memoria prima della fine della scansione. Un processo a 32 bit può indirizzare solo pochi gigabyte, a prescindere dalla RAM del PC, quindi un'unità con così tanti file richiede la versione a 64 bit (SpaceSharp-win-x64).</value></data>
-  <data name="Dialog_ScanFilter" xml:space="preserve"><value>Scansione SpaceSharp (*.sscan)|*.sscan</value></data>
+  <data name="Dialog_ScanFilter" xml:space="preserve"><value>Scansione SpaceSharp (*.sharpmap)|*.sharpmap;*.sscan</value></data>
   <data name="Drive_Free" xml:space="preserve"><value>{0} liberi</value></data>
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} usati su {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Disco locale</value></data>
@@ -226,7 +226,6 @@
   <data name="Key_Copy" xml:space="preserve"><value>Copia i percorsi selezionati</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Sposta l'elemento selezionato nel Cestino</value></data>
   <data name="Key_Filter" xml:space="preserve"><value>Filtra la mappa</value></data>
-  <data name="Key_Grouping" xml:space="preserve"><value>Passa alla densità Tutto (nessun raggruppamento) e viceversa</value></data>
   <data name="Key_Inspect" xml:space="preserve"><value>Esamina la selezione</value></data>
   <data name="Key_NextColor" xml:space="preserve"><value>Modalità colore successiva</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Apri una scansione salvata</value></data>
@@ -722,7 +721,7 @@
   <data name="Settings_Treemap" xml:space="preserve"><value>Treemap</value></data>
   <data name="Settings_Treemap_Desc" xml:space="preserve"><value>Nessuna di queste è essenziale, ma cambiano la leggibilità della mappa.</value></data>
   <data name="Treemap_Density" xml:space="preserve"><value>Densità</value></data>
-  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Quanti elementi piccoli disegna la mappa prima di raggrupparli in un unico riquadro "312 file" o escluderli. Rada è tranquilla, Massima raggruppa solo i più minuscoli, Tutto non raggruppa mai. Scelta rapida: G passa a Tutto e viceversa.</value></data>
+  <data name="Treemap_Density_Desc" xml:space="preserve"><value>Quanti elementi piccoli disegna la mappa prima di raggrupparli in un unico riquadro "312 file" o escluderli. Rada è tranquilla, Massima raggruppa solo i più minuscoli.</value></data>
   <data name="Density_Sparse" xml:space="preserve"><value>Rada</value></data>
   <data name="Density_Normal" xml:space="preserve"><value>Normale</value></data>
   <data name="Density_Dense" xml:space="preserve"><value>Densa</value></data>
@@ -748,7 +747,6 @@
   <data name="Treemap_ShowDates" xml:space="preserve"><value>Mostra date</value></data>
   <data name="Treemap_ShowCounts" xml:space="preserve"><value>Mostra numero di file</value></data>
   <data name="Group_FilesCount" xml:space="preserve"><value>{0:N0} file</value></data>
-  <data name="Density_Everything" xml:space="preserve"><value>Tutto (nessun raggruppamento)</value></data>
   <data name="Status_Density" xml:space="preserve"><value>Densità: {0}</value></data>
   <data name="SettingsTab_General" xml:space="preserve"><value>Generale</value></data>
   <data name="SettingsTab_Appearance" xml:space="preserve"><value>Aspetto</value></data>
@@ -979,7 +977,7 @@
   <data name="Palette_NoCustom" xml:space="preserve"><value>Ancora nessuna tavolozza personale. Nuova tavolozza… ne crea una nell'editor; la cartella delle tavolozze accetta anche file JSON (Impostazioni › Aspetto).</value></data>
   <data name="Palette_SwitchesTheme" xml:space="preserve"><value>Sceglierne una passa al tema {0}</value></data>
   <data name="Palette_CustomAbout" xml:space="preserve"><value>Dalla tua cartella delle tavolozze · {0}</value></data>
-  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Tinte smorzate su grigio; la predefinita</value></data>
+  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>Tinte smorzate su grigio</value></data>
   <data name="PaletteAbout_Ocean" xml:space="preserve"><value>Blu e verde acqua</value></data>
   <data name="PaletteAbout_Sunset" xml:space="preserve"><value>Dal rosso al prugna passando per l'oro</value></data>
   <data name="PaletteAbout_Forest" xml:space="preserve"><value>Verdi, muschio e corteccia</value></data>
@@ -989,8 +987,8 @@
   <data name="PaletteAbout_Twilight" xml:space="preserve"><value>Indaco, viola e un po' di rosa</value></data>
   <data name="PaletteAbout_Copper" xml:space="preserve"><value>Rame, ottone, oliva e ruggine</value></data>
   <data name="PaletteAbout_Prism" xml:space="preserve"><value>Lo spettro a piena forza</value></data>
-  <data name="PaletteAbout_Monochrome" xml:space="preserve"><value>Grigi, ambra come accento</value></data>
-  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Tinte morbide di ogni colore; la predefinita in chiaro</value></data>
+  <data name="PaletteAbout_Canyon" xml:space="preserve"><value>Roccia rossa, salvia, turchese e sabbia</value></data>
+  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>Tinte morbide di ogni colore</value></data>
   <data name="PaletteAbout_Paper" xml:space="preserve"><value>Toni sbiaditi su carta</value></data>
   <data name="PaletteAbout_Candy" xml:space="preserve"><value>Dolce e brillante</value></data>
   <data name="PaletteAbout_Nordic" xml:space="preserve"><value>I colori Nord, brina e aurora</value></data>
@@ -1315,6 +1313,12 @@ pagefile.sys e swapfile.sys sono la memoria virtuale. La loro dimensione si impo
   <data name="Ach_NewestFirst" xml:space="preserve"><value>Prima i più recenti</value></data>
   <data name="Ach_StillOut" xml:space="preserve"><value>Ancora da trovare</value></data>
   <data name="Ach_StillOutHint" xml:space="preserve"><value>Fai clic su uno per un indizio. L'ultimo, {0}, porta con sé il tema {1}.</value></data>
+  <data name="AchGroup_BetweenScans" xml:space="preserve"><value>Tra due scansioni</value></data>
+  <data name="AchGroup_Scanning" xml:space="preserve"><value>Scansione</value></data>
+  <data name="AchGroup_Finds" xml:space="preserve"><value>Cosa trova una scansione</value></data>
+  <data name="AchGroup_CleaningUp" xml:space="preserve"><value>Pulizia</value></data>
+  <data name="AchGroup_AroundTheApp" xml:space="preserve"><value>In giro per l'app</value></data>
+  <data name="AchGroup_Last" xml:space="preserve"><value>L'ultimo</value></data>
   <data name="Ach_NoneYet" xml:space="preserve"><value>Ancora nessuno. Arrivano mentre usi l'app.</value></data>
   <data name="Ach_AllFound" xml:space="preserve"><value>Non resta niente da trovare.</value></data>
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Bloccato. Come si ottiene resta un segreto finché non lo ottieni.</value></data>
@@ -1518,7 +1522,7 @@ pagefile.sys e swapfile.sys sono la memoria virtuale. La loro dimensione si impo
   <data name="Scan_Stop" xml:space="preserve"><value>Ferma</value></data>
   <data name="Scan_StopTip" xml:space="preserve"><value>Ferma l'analisi e torna alla pagina iniziale; ciò che è stato letto finora viene scartato (Esc)</value></data>
   <data name="Settings_ScanCard" xml:space="preserve"><value>Scheda di analisi</value></data>
-  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Dove sta la scheda di avanzamento durante un'analisi. Oppure trascina la scheda in un angolo della mappa.</value></data>
+  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>Dove sta la scheda di avanzamento durante un'analisi. Oppure trascina la scheda in un angolo della mappa o al centro.</value></data>
   <data name="Settings_Minimap" xml:space="preserve"><value>Minimappa</value></data>
   <data name="Settings_Minimap_Desc" xml:space="preserve"><value>Mentre lo zoom è attivo: una piccola immagine essenziale delle cartelle più grandi della scansione in un angolo della mappa, con un riquadro nel punto in cui ti trovi. Fai clic o trascina al suo interno per spostarti. Oppure indicatori sui bordi: due barre sottili lungo i bordi della mappa, che non coprono nulla. Fai clic con il pulsante destro sull'immagine per nasconderla.</value></data>
   <data name="Settings_MinimapLevels" xml:space="preserve"><value>Livelli della minimappa</value></data>
@@ -1552,4 +1556,47 @@ pagefile.sys e swapfile.sys sono la memoria virtuale. La loro dimensione si impo
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Sostenitori</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp è gratuito e resterà gratuito. Queste persone hanno contribuito con una [chiave sostenitore](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp è gratuito e resterà gratuito. Una [chiave sostenitore](https://spacesharp.app/supporter/) è un modo per dire grazie, e mette il tuo nome qui.</value></data>
+  <data name="Tip_LargestHere" xml:space="preserve"><value>Il più grande di {0:N0} file qui</value></data>
+  <data name="Tip_GrewSince" xml:space="preserve"><value>Cresciuto di {0} dall'ultima scansione</value></data>
+  <data name="Tip_ShrankSince" xml:space="preserve"><value>Ridotto di {0} dall'ultima scansione</value></data>
+  <data name="Tip_UnchangedSince" xml:space="preserve"><value>Invariato dall'ultima scansione</value></data>
+  <data name="Tip_HintZoom" xml:space="preserve"><value>Doppio clic per ingrandire</value></data>
+  <data name="Tip_HintZoomFolder" xml:space="preserve"><value>Doppio clic per andare alla sua cartella</value></data>
+  <data name="Tip_HintInspect" xml:space="preserve"><value>{0} per esaminare</value></data>
+  <data name="Tip_HintMenu" xml:space="preserve"><value>Clic destro per altro</value></data>
+  <data name="Basket_Title" xml:space="preserve"><value>Raccolta</value></data>
+  <data name="Basket_Summary" xml:space="preserve"><value>{0} nella raccolta, {1} da liberare</value></data>
+  <data name="Basket_Empty" xml:space="preserve"><value>La raccolta è vuota. Trascina file o cartelle dalla mappa sulla raccolta, oppure fai clic destro su uno e scegli Aggiungi alla raccolta. Nulla viene eliminato finché non decidi qui.</value></data>
+  <data name="Basket_Add" xml:space="preserve"><value>Aggiungi alla raccolta</value></data>
+  <data name="Basket_EmptyIt" xml:space="preserve"><value>Svuota la raccolta</value></data>
+  <data name="Basket_Remove" xml:space="preserve"><value>Togli dalla raccolta</value></data>
+  <data name="Basket_DropHint" xml:space="preserve"><value>Rilascia sulla raccolta per raccogliere</value></data>
+  <data name="Basket_ReleaseHint" xml:space="preserve"><value>Rilascia per aggiungere</value></data>
+  <data name="Basket_Carry" xml:space="preserve"><value>{0:N0} selezionati · {1}</value></data>
+  <data name="Basket_Added" xml:space="preserve"><value>Aggiunti alla raccolta: {0:N0}</value></data>
+  <data name="Basket_AlreadyIn" xml:space="preserve"><value>Già nella raccolta</value></data>
+  <data name="Basket_LeftOut" xml:space="preserve"><value>Esclusi perché servono al sistema: {0}</value></data>
+  <data name="Basket_Protected" xml:space="preserve"><value>Serve al sistema, quindi non può essere eliminato</value></data>
+  <data name="Protect_Refused" xml:space="preserve"><value>Non eliminato perché serve al sistema: {0}</value></data>
+  <data name="Switch_NotScanned" xml:space="preserve"><value>Non ancora scansionate</value></data>
+  <data name="Switch_ScanNow" xml:space="preserve"><value>Scansiona adesso</value></data>
+  <data name="Switch_Scans" xml:space="preserve"><value>Scansioni</value></data>
+  <data name="Switch_ScannedAgo" xml:space="preserve"><value>Scansionato {0}</value></data>
+  <data name="Switch_Showing" xml:space="preserve"><value>Sullo schermo</value></data>
+  <data name="Switch_ScansHint" xml:space="preserve"><value>Fai clic su una per aprirla in una nuova scheda. Nulla viene scansionato di nuovo.</value></data>
+  <data name="Switch_InTab" xml:space="preserve"><value>Aperta in una scheda</value></data>
+  <data name="Tabs_New" xml:space="preserve"><value>Nuova scheda</value></data>
+  <data name="Tabs_Close" xml:space="preserve"><value>Chiudi scheda</value></data>
+  <data name="Tabs_Limit" xml:space="preserve"><value>Sono aperte {0} scansioni, il massimo consentito. Chiudine una per aprirne un’altra.</value></data>
+  <data name="Key_NextTab" xml:space="preserve"><value>Scheda successiva</value></data>
+  <data name="Settings_ScanAnimation" xml:space="preserve"><value>Riquadri in movimento durante una scansione della tabella dei file</value></data>
+  <data name="Settings_ScanAnimation_Desc" xml:space="preserve"><value>Mentre viene letta la tabella dei file non c’è una mappa da disegnare, quindi al suo posto si muovono dei riquadri semplici. Se disattivato, appare uno sfondo fermo a puntini.</value></data>
+  <data name="Settings_VsCode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="Settings_VsCodeExtension" xml:space="preserve"><value>SpaceSharp in VS Code</value></data>
+  <data name="Settings_VsCodeExtension_Desc" xml:space="preserve"><value>Mostra le scansioni salvate come tabella dentro VS Code e aggiunge «Scan in SpaceSharp» al menu delle cartelle del suo Esplora risorse. L’estensione è inclusa in SpaceSharp; non viene scaricato nulla.</value></data>
+  <data name="VsCode_Install" xml:space="preserve"><value>Installa l’estensione</value></data>
+  <data name="VsCode_Installed" xml:space="preserve"><value>Installata</value></data>
+  <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code non è stato trovato su questo computer. Installalo, oppure verifica che il comando «code» sia nel PATH, e riprova.</value></data>
+  <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code non è riuscito a installare l’estensione.</value></data>
+  <data name="VsCode_InstallAgain" xml:space="preserve"><value>Installa di nuovo</value></data>
 </root>

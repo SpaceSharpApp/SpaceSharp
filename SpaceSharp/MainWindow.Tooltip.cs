@@ -1,19 +1,26 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
+using SpaceSharp.Controls;
 using SpaceSharp.Models;
 using SpaceSharp.Services;
 using SpaceSharp.Util;
 
 namespace SpaceSharp;
 
-/// <summary>The hover tooltip over the map.</summary>
+/// <summary>The hover card over the map: name and size, the share as a bar, a line per fact, and what the mouse and keys do.</summary>
 /// <remarks>Drawn as a Border over the map, not a popup, for consistent cross-platform behavior.</remarks>
 public partial class MainWindow
 {
     private readonly DispatcherTimer _tipTimer = new() { Interval = TimeSpan.FromMilliseconds(450) };
     private FsNode? _tipNode;
+    /// <summary>The binding that colors the card's icon; replaced each time the card is filled.</summary>
+    private IDisposable? _tipIconBrush;
+    /// <summary>The slot every line's icon or swatch is centered in, so the texts line up.</summary>
+    private const double TipLeadSlot = 14;
+    private const double TipLineHeight = 16;
     private Point _pointerPosition;
 
     /// <summary>Hooks the map's pointer events to the tooltip: moves reposition it, leaving, scrolling and clicking hide it, a new hovered node restarts the delay.</summary>
@@ -64,7 +71,7 @@ public partial class MainWindow
         _tipNode = null;
     }
 
-    /// <summary>Fills and shows the tip for the armed node: name and size, then one line for the kind, one for history, one for denied access.</summary>
+    /// <summary>Fills and shows the card for the armed node.</summary>
     private void ShowTooltip()
     {
         FsNode? node = _tipNode;
@@ -72,118 +79,212 @@ public partial class MainWindow
         {
             return;
         }
+        FillTooltip(node);
+    }
 
+    /// <summary>Shows the card for a node as if the pointer rested on the middle of its box; for the posed scenes, which have no pointer.</summary>
+    /// <param name="node">A node the map is drawing; nothing is shown for one too small to have a box.</param>
+    private void PoseTooltip(FsNode node)
+    {
+        if (Treemap.BoundsOf(node) is not { } box)
+        {
+            return;
+        }
+        _tipTimer.Stop();
+        _tipNode = node;
+        // The card is placed from the pointer's position in the map's host, as a real move reports it.
+        _pointerPosition = Treemap.TranslatePoint(box.Center, MapHost) ?? box.Center;
+        FillTooltip(node);
+    }
+
+    /// <summary>Fills the card with a node's facts, shows it and places it by the pointer.</summary>
+    /// <param name="node">The node the card is about.</param>
+    private void FillTooltip(FsNode node)
+    {
         SizeMeasure measure = Treemap.SizeMode;
         long size = node.IsHardLinkDuplicate ? node.LinkedSize : node.SizeFor(measure);
         TipName.Text = node.IsFreeSpace ? Strings.Get("Tip_FreeSpace") : node.Name;
         TipSize.Text = SizeFormatter.Format(size);
-        TipLines.Children.Clear();
+        ShowTipIcon(node);
+        ShowTipShare(node, measure);
 
+        TipLines.Children.Clear();
         if (node.IsGroup)
         {
-            TipLine(RichText.Dim(Strings.Format("Tip_FilesInGroup", node.FileCount) + RichText.Separator + Strings.Get("Tip_HintGroup")));
-            Open();
-            return;
+            TipLine(TipLines, TipGlyph("Files"), RichText.Dim(Strings.Format("Tip_FilesInGroup", node.FileCount)));
         }
-        if (node.IsFreeSpace)
+        else if (node.IsFreeSpace)
         {
-            TipLine(RichText.Dim(node.Parent?.FullPath ?? string.Empty));
-            Open();
-            return;
+            TipLine(TipLines, TipGlyph("Drive"), RichText.Dim(node.Parent?.FullPath ?? string.Empty));
         }
+        else
+        {
+            AddTipFacts(TipLines, node, measure);
+        }
+        ShowTipHints(node);
 
-        TipLine(TipKindLine(node, measure));
-        List<RichText.Part> historyLine = TipHistoryLine(node, measure);
-        if (historyLine.Count > 0)
-        {
-            TipLine(historyLine);
-        }
-        if (node.AccessDenied)
-        {
-            TipLine(RichText.Dim(Strings.Get("Tip_AccessDenied")));
-        }
-        Open();
-
-        void Open()
-        {
-            HoverTip.IsVisible = true;
-            PlaceTooltip();
-        }
+        HoverTip.IsVisible = true;
+        PlaceTooltip();
     }
 
-    /// <summary>Line 1: the type (or file count), a hard link's real size, and the share of the focused folder.</summary>
-    /// <param name="node">A file or folder; groups and the free-space box are handled before this is called.</param>
-    /// <param name="measure">Which size the share is computed from (file size or allocated size), the map's current mode.</param>
-    /// <returns>The dim text parts of the line, never empty: it always begins with the kind.</returns>
-    private List<RichText.Part> TipKindLine(FsNode node, SizeMeasure measure)
+    /// <summary>The icon beside the name: an amber folder, or a dim glyph for a file, a group of files or free space.</summary>
+    /// <param name="node">The node the card is about.</param>
+    private void ShowTipIcon(FsNode node)
     {
-        var line = new List<RichText.Part> { RichText.Dim(node.IsDirectory ? Strings.Get("Inspect_Folder") : DescribeType(node)) };
+        string glyph = "File";
         if (node.IsDirectory)
         {
-            line.Add(RichText.Dim(RichText.Separator + Strings.Format("Tip_FilesInGroup", node.FileCount)));
+            glyph = "Folder";
         }
-        if (node.IsHardLinkDuplicate)
+        else if (node.IsGroup)
         {
-            line.Add(RichText.Dim(RichText.Separator + Strings.Format("Tip_SizeHardLink", SizeFormatter.Format(node.LinkedSize))));
+            glyph = "Files";
         }
-
-        // The share is of the focused folder when the node is inside it, otherwise of the whole scan.
-        FsNode? whole = Treemap.FocusedFolder is { } focus && !ReferenceEquals(focus, node) && focus.IsAncestorOf(node) ? focus : _root;
-        if (whole is not null && !ReferenceEquals(whole, node) && whole.SizeFor(measure) > 0 && !node.IsHardLinkDuplicate)
+        else if (node.IsFreeSpace)
         {
-            line.Add(RichText.Dim(RichText.Separator));
-            string percent = InspectSummary.Percent(InspectSummary.Fraction(node.SizeFor(measure), whole.SizeFor(measure)));
-            RichText.Part[] share = RichText.Format("Inspect_Of", RichText.Accent(percent), RichText.Plain(whole.Name));
-            line.AddRange(share.Select(part => part.Bold ? part : part with { BrushKey = "TextDim" }));
+            glyph = "Drive";
         }
-        return line;
+        TipIcon.Glyph = Icons.Get(glyph);
+        _tipIconBrush?.Dispose();
+        _tipIconBrush = TipIcon.Bind(Controls.Icon.ForegroundProperty, this.GetResourceObservable(node.IsDirectory ? "Link" : "TextDim"));
     }
 
-    /// <summary>Line 2: the top category, the last change, and the change since the baseline; empty when there is nothing to say.</summary>
-    /// <param name="node">A file or folder; the top category is only computed for folders with at most 250,000 files.</param>
-    /// <param name="measure">Which size the category totals and the baseline change use.</param>
-    /// <returns>The parts of the line in display order, or an empty list when the node has no date, no baseline change and no category.</returns>
-    private List<RichText.Part> TipHistoryLine(FsNode node, SizeMeasure measure)
+    /// <summary>The bar and the "21% of C:\" beside it; hidden for a node that has no share (the whole itself, a hard link counted elsewhere, a group, free space).</summary>
+    /// <param name="node">The node the card is about.</param>
+    /// <param name="measure">Which size the share is computed from, the map's current mode.</param>
+    private void ShowTipShare(FsNode node, SizeMeasure measure)
     {
-        var line = new List<RichText.Part>();
-        // Summing categories over a very large folder would stall the tooltip.
-        if (node.IsDirectory && node.FileCount > 0 && node.FileCount <= 250_000 && TopCategory(node, measure) is { } topCategory)
+        // The share is of the focused folder when the node is inside it, otherwise of the whole scan.
+        FsNode? whole = Treemap.FocusedFolder is { } focus && !ReferenceEquals(focus, node) && focus.IsAncestorOf(node) ? focus : _root;
+        if (whole is null || ReferenceEquals(whole, node) || !node.IsReal || node.IsHardLinkDuplicate || whole.SizeFor(measure) <= 0)
         {
-            line.Add(RichText.Dim(Strings.Format("Tip_Mostly", Strings.Category(topCategory).ToLowerInvariant())));
+            TipShare.IsVisible = false;
+            return;
         }
+
+        double fraction = InspectSummary.Fraction(node.SizeFor(measure), whole.SizeFor(measure));
+        // A sliver stays visible: a bar with nothing in it reads as "no data".
+        double drawn = Math.Max(fraction, 0.01);
+        TipShareTrack.ColumnDefinitions[0].Width = new GridLength(drawn, GridUnitType.Star);
+        TipShareTrack.ColumnDefinitions[1].Width = new GridLength(1 - drawn, GridUnitType.Star);
+
+        RichText.Part[] share = RichText.Format("Inspect_Of", RichText.Accent(InspectSummary.Percent(fraction)), RichText.Plain(whole.Name));
+        RichText.Fill(TipShareText, share.Select(part => part.Bold ? part : part with { BrushKey = "TextDim" }), this);
+        TipShare.IsVisible = true;
+    }
+
+    /// <summary>The lines for a file or folder: what it is or holds, when it last changed, how it changed since the last scan, and denied access.</summary>
+    /// <param name="lines">The panel the lines are added to: the hover card's, or the basket's details.</param>
+    /// <param name="node">A file or folder; groups and the free-space box get their one line in <see cref="ShowTooltip"/>.</param>
+    /// <param name="measure">Which size the type totals, the rank and the change use.</param>
+    private void AddTipFacts(Panel lines, FsNode node, SizeMeasure measure)
+    {
+        if (node.IsDirectory)
+        {
+            TipLine(lines, TipGlyph("Files"), TipFolderContents(node, measure));
+        }
+        else
+        {
+            TipLine(lines, TipSwatch(CategoryBrush(FileCategories.Categorize(node.Extension))), TipFileKind(node, measure));
+        }
+
         if (node.LastWriteUtc > DateTime.MinValue)
         {
             string when = Strings.Format(node.IsDirectory ? "Tip_Changed" : "Tip_Modified", Ago(node.LastWriteUtc));
-            line.Add(RichText.Dim(line.Count == 0 ? Capitalize(when) : RichText.Separator + when));
+            TipLine(lines, TipGlyph("Age"), RichText.Dim(Capitalize(when)));
         }
-        if (node.HasBaseline && BaselineChangePart(node, measure) is { } change)
+        if (node.HasBaseline)
         {
-            if (line.Count > 0)
-            {
-                line.Add(RichText.Dim(RichText.Separator));
-            }
-            line.Add(change);
+            AddTipChange(lines, node, measure);
         }
-        return line;
+        if (node.AccessDenied)
+        {
+            TipLine(lines, TipGlyph("Lock"), RichText.Dim(Strings.Get("Tip_AccessDenied")));
+        }
     }
 
-    /// <summary>"New since last scan", a signed size change, or null for an unchanged node.</summary>
-    /// <param name="node">A node whose <see cref="FsNode.HasBaseline"/> is true; a null <see cref="FsNode.BaselineSize"/> means it did not exist in the baseline.</param>
+    /// <summary>"139 files", and the type that takes the most room when the folder is small enough to sum.</summary>
+    /// <param name="folder">The hovered folder.</param>
+    /// <param name="measure">Which size the type totals use.</param>
+    /// <returns>The dim text of the line.</returns>
+    private static RichText.Part TipFolderContents(FsNode folder, SizeMeasure measure)
+    {
+        string text = Strings.Format("Tip_FilesInGroup", folder.FileCount);
+        if (HoverFacts.TopCategory(folder, measure) is { } topCategory)
+        {
+            text += RichText.Separator + Strings.Format("Tip_Mostly", Strings.Category(topCategory).ToLowerInvariant());
+        }
+        return RichText.Dim(text);
+    }
+
+    /// <summary>"SCS file (game data)", a hard link's real size, and "Largest of 139 files here" when it is.</summary>
+    /// <param name="file">The hovered file.</param>
+    /// <param name="measure">Which size decides the largest file of the folder.</param>
+    /// <returns>The dim text of the line.</returns>
+    private static RichText.Part TipFileKind(FsNode file, SizeMeasure measure)
+    {
+        string text = DescribeType(file);
+        if (file.IsHardLinkDuplicate)
+        {
+            text += RichText.Separator + Strings.Format("Tip_SizeHardLink", SizeFormatter.Format(file.LinkedSize));
+        }
+        if (HoverFacts.FilesWhereLargest(file, measure) is { } files)
+        {
+            text += RichText.Separator + Strings.Format("Tip_LargestHere", files);
+        }
+        return RichText.Dim(text);
+    }
+
+    /// <summary>The line for the change since the last scan: new, grew, shrank or unchanged, each with its own icon and color.</summary>
+    /// <param name="node">A node whose <see cref="FsNode.HasBaseline"/> is true; a null <see cref="FsNode.BaselineSize"/> means it did not exist in the last scan.</param>
     /// <param name="measure">Which size the change is measured in.</param>
-    /// <returns>A colored part (green for new, grew or shrank brushes for a change), or null when the size is unchanged.</returns>
-    private static RichText.Part? BaselineChangePart(FsNode node, SizeMeasure measure)
+    /// <param name="lines">The panel the line is added to.</param>
+    private void AddTipChange(Panel lines, FsNode node, SizeMeasure measure)
     {
         if (node.BaselineSize is null)
         {
-            return RichText.Colored(Strings.Get("Tip_NewSinceLastScan"), Palette.NewBrush);
+            TipLine(lines, TipGlyph("Add", Palette.NewBrush), new RichText.Part(Capitalize(Strings.Get("Tip_NewSinceLastScan")), string.Empty, Palette.NewBrush));
+            return;
         }
+
         long change = node.ChangeFor(measure);
         if (change == 0)
         {
-            return null;
+            TipLine(lines, TipGlyph("Steady"), RichText.Dim(Strings.Get("Tip_UnchangedSince")));
+            return;
         }
-        string sign = change > 0 ? "+" : "−";
-        return RichText.Colored(sign + SizeFormatter.Format(Math.Abs(change)), change > 0 ? Palette.GrewBrush : Palette.ShrankBrush);
+
+        bool grew = change > 0;
+        IBrush brush = grew ? Palette.GrewBrush : Palette.ShrankBrush;
+        string text = Strings.Format(grew ? "Tip_GrewSince" : "Tip_ShrankSince", SizeFormatter.Format(Math.Abs(change)));
+        TipLine(lines, TipGlyph(grew ? "TrendUp" : "TrendDown", brush), new RichText.Part(text, string.Empty, brush));
+    }
+
+    /// <summary>The foot of the card: what a double-click does here, and how to get to Inspect.</summary>
+    /// <remarks>The inspect key works on the selection, so it is only offered for an item that is selected; any other item is told about the right-click menu, which selects it.</remarks>
+    /// <param name="node">The node the card is about; free space has nothing to do and gets no foot.</param>
+    private void ShowTipHints(FsNode node)
+    {
+        var hints = new List<string>();
+        if (node.IsGroup)
+        {
+            hints.Add(Strings.Get("Tip_HintGroup"));
+        }
+        else if (node.IsReal)
+        {
+            if (node.IsDirectory && !ReferenceEquals(node, Treemap.FocusedFolder))
+            {
+                hints.Add(Strings.Get("Tip_HintZoom"));
+            }
+            else if (!node.IsDirectory && !ReferenceEquals(node.Parent, Treemap.FocusedFolder))
+            {
+                hints.Add(Strings.Get("Tip_HintZoomFolder"));
+            }
+            string inspectKeys = OperatingSystem.IsMacOS() ? "⌘I" : "Ctrl+I";
+            hints.Add(Treemap.SelectedNodes.Contains(node) ? Strings.Format("Tip_HintInspect", inspectKeys) : Strings.Get("Tip_HintMenu"));
+        }
+        TipHints.Text = string.Join(RichText.Separator, hints);
+        TipFoot.IsVisible = hints.Count > 0;
     }
 
     /// <summary>Positions the tooltip beside the pointer, clamped to the map.</summary>
@@ -214,33 +315,42 @@ public partial class MainWindow
 
     private static string Capitalize(string text) => text.Length > 0 ? char.ToUpper(text[0]) + text[1..] : text;
 
-    private void TipLine(RichText.Part part) => TipLine(new[] { part });
-
-    /// <summary>Appends one 12 pt line to the tip, trimmed with an ellipsis when wider than the card.</summary>
-    /// <param name="parts">The rich text parts of the line in order; brush keys resolve against this window's theme.</param>
-    private void TipLine(IEnumerable<RichText.Part> parts)
+    /// <summary>A 13 px icon for the start of a line.</summary>
+    /// <param name="name">The icon name without the "Icon." prefix.</param>
+    /// <param name="brush">A fixed color that means something (grew, shrank, new); null follows the theme's dim text.</param>
+    /// <returns>A new icon.</returns>
+    private static Icon TipGlyph(string name, IBrush? brush = null)
     {
-        var block = new TextBlock { FontSize = FontSizes.Small, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 1, 0, 1) };
-        RichText.Fill(block, parts, this);
-        TipLines.Children.Add(block);
+        Icon icon = Icons.Make(name, 13, brush is null ? "TextDim" : null);
+        if (brush is not null)
+        {
+            icon.Foreground = brush;
+        }
+        return icon;
     }
 
-    /// <summary>The file category with the most bytes under a folder, or null.</summary>
-    /// <param name="folder">The folder whose descendant files are summed; hard link duplicates are not counted.</param>
-    /// <param name="measure">Which size each file contributes.</param>
-    /// <returns>The category with the largest total, or null when the folder holds no bytes at all.</returns>
-    private static FileCategory? TopCategory(FsNode folder, SizeMeasure measure)
+    /// <summary>A file type's color as a small square, as the Inspect window draws it.</summary>
+    /// <param name="brush">The type's color in the current palette.</param>
+    /// <returns>A new 10 px square.</returns>
+    private static Border TipSwatch(IBrush brush) => new() { Width = 10, Height = 10, CornerRadius = new CornerRadius(2), Background = brush };
+
+    /// <summary>Appends one 12 pt line to a card: an icon or swatch, then text that wraps under itself when it is wider than the card.</summary>
+    /// <param name="lines">The panel the line is added to.</param>
+    /// <param name="lead">The icon or swatch, with its width and height set; it is centered in the slot beside the first line of text.</param>
+    /// <param name="parts">The rich text parts of the line in order; brush keys resolve against this window's theme.</param>
+    private void TipLine(Panel lines, Control lead, params RichText.Part[] parts)
     {
-        long[] bytesPerCategory = new long[Enum.GetValues<FileCategory>().Length];
-        foreach (FsNode file in folder.DescendantFiles())
-        {
-            if (!file.IsHardLinkDuplicate)
-            {
-                bytesPerCategory[(int)FileCategories.Categorize(file.Extension)] += file.SizeFor(measure);
-            }
-        }
-        int largest = Array.IndexOf(bytesPerCategory, bytesPerCategory.Max());
-        return bytesPerCategory[largest] > 0 ? (FileCategory)largest : null;
+        var text = new TextBlock { FontSize = FontSizes.Small, TextWrapping = TextWrapping.Wrap };
+        RichText.Fill(text, parts, this);
+        lead.HorizontalAlignment = HorizontalAlignment.Center;
+        lead.VerticalAlignment = VerticalAlignment.Top;
+        lead.Margin = new Thickness(0, Math.Max(0, (TipLineHeight - lead.Height) / 2), 0, 0);
+
+        var row = new Grid { ColumnDefinitions = { new ColumnDefinition(TipLeadSlot, GridUnitType.Pixel), new ColumnDefinition(GridLength.Star) }, ColumnSpacing = 8 };
+        Grid.SetColumn(text, 1);
+        row.Children.Add(lead);
+        row.Children.Add(text);
+        lines.Children.Add(row);
     }
 
     /// <summary>A file's type for display: its upper-case extension and category, or the category alone for a file without one.</summary>

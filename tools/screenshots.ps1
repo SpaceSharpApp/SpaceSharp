@@ -12,7 +12,7 @@
 # Every scene is posed with the Accessibility settings at their defaults and without a supporter key, whatever this PC's
 # own settings are, so the pictures come out the same for everyone.
 param(
-    [string[]] $Scenes = @("none", "drawer", "insights", "changes", "inspect", "settings", "menu", "start", "about", "update", "light", "duplicates", "tree"),
+    [string[]] $Scenes = @("none", "drawer", "insights", "changes", "inspect", "settings", "menu", "start", "about", "update", "light", "duplicates", "tree", "tabs", "basket"),
     [string] $Size = "1920x1080",
     [string] $Configuration = "Release"
 )
@@ -27,7 +27,7 @@ $files = @{
     none = "screenshot.png"; drawer = "shot-filter.png"; insights = "shot-insights.png"; changes = "shot-changes.png"
     inspect = "shot-inspect.png"; settings = "shot-settings.png"; menu = "shot-menu.png"; start = "shot-start.png"
     about = "shot-about.png"; update = "shot-update.png"; light = "shot-light.png"; duplicates = "shot-duplicates.png"
-    tree = "shot-tree.png"
+    tree = "shot-tree.png"; tabs = "shot-tabs.png"; basket = "shot-basket.png"
 }
 
 Write-Host "Building $Configuration..."

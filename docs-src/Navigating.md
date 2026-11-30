@@ -2,12 +2,12 @@
 
 ## Moving around the map
 
-<p align="center"><img src="images/zoomed.png" width="900" alt="The map zoomed three folders down, with the crumbs in the path row above it"></p>
+<p align="center"><img src="images/zoomed.png" width="900" alt="The map zoomed three folders down, with the path in the status bar under it"></p>
 
 | Action | How |
 |---|---|
 | Zoom into a folder | Double-click it |
-| Up one folder | **Backspace**, the Up button, or a crumb in the path row |
+| Up one folder | **Backspace**, the Up button, or a step of the path in the status bar |
 | The whole map | **Home**, or the home button |
 | Zoom in and out freely | Mouse wheel, or **+** and **−** |
 | Pan while zoomed in | Drag the map |
@@ -27,17 +27,19 @@ Settings › Behavior › **Minimap levels** sets how deep the picture goes: the
 
 ## Saving the map as a picture
 
-The **Snapshot** button in the path row, beside Filter, saves the map as you see it, zoom and all, to a PNG at twice the screen's pixels. The side panel, toolbar and path row are not in it.
+The **Snapshot** button in the row under the toolbar, beside Filter, saves the map as you see it, zoom and all, to a PNG at twice the screen's pixels. The side panel, the toolbar and the bars around the map are not in it.
 
-## The path row
+## The path
 
-Under the toolbar: the path to the folder you are looking at, each part a button. On the right, the Filter button ([The filter](The-Filter)).
+At the start of the status bar, under the map: the path to the folder you are looking at, each step a button that takes you there. A path more than four steps deep keeps its first step and its last three, with "…" for the ones between; hover the dots for the full path. Beside the path the status bar shows what the pointer is over.
+
+The row under the toolbar holds the open scans as tabs and, at its end, the size and file count of the folder on screen, Snapshot, and the Filter button ([The filter](The-Filter)).
 
 ## The side panel
 
 On the left; **L** or the panel button hides and shows it, and its edge drags to set its width.
 
-- **Drives**: every drive with a tile that is the SpaceSharp cube in the color of its kind (amber NVMe, green SSD, grey spinning disk, blue removable, purple network, teal optical). The small cube inside grows with how full the drive is, as a hint; the bar under the name is the exact reading. From 85% used the bar and the small cube turn orange and from 92% red, and the free figure beside the name turns with them; no kind is orange or red, so those two always mean nearly full. Beside it: the letter and label with the free space, and under them how much is used of how much and the kind with the icon Windows uses for it. Before a scan the list takes the whole panel. Click one to scan it. The line under the list drags to give the list more or less room.
+- **Drives**: every drive with a tile that is the SpaceSharp cube in the color of its kind (amber NVMe, green SSD, grey spinning disk, blue removable, purple network, teal optical). The small cube inside grows with how full the drive is, as a hint; the bar under the name is the exact reading. From 85% used the bar and the small cube turn orange and from 92% red, and the free figure beside the name turns with them; no kind is orange or red, so those two always mean nearly full. Beside it: the letter and label with the free space, and under them how much is used of how much and the kind with the icon Windows uses for it. The small partitions the system keeps for itself (System Reserved, EFI, Recovery) are not listed even when they have a drive letter. Before a scan the list takes the whole panel. Click one to scan it. The line under the list drags to give the list more or less room. While a scan is open this list is **Scans** instead: your saved scans, which open with a click and without scanning; see [Saved Scans and the Start Screen](Saved-Scans-and-the-Start-Screen).
 - **Largest items**: a **Files / Folders / Types** switch, then the top of each. Before a scan the section is hidden and the drive list has the whole panel. Click a row to go to it on the map; hover for its path. The **Share** column shows each item's share of the scan.
 
 ## The three views

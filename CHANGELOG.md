@@ -2,17 +2,115 @@
 
 What changed in each SpaceSharp release from 2.9 on, newest first. Releases 2.0.0 through 2.8.0 are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md); the 1.x releases are on the [releases page](https://github.com/SpaceSharpApp/SpaceSharp/releases). A section marked unreleased is what the next version will say; the marker comes off when it ships, since the release script and the in-app What's new read the `## version` heading.
 
+## 3.0.0
+
+### Basket
+
+There is a basket in the toolbar now, for collecting what you mean to delete before anything is deleted. Select files or folders on the map and drag them onto the basket: a small card follows the pointer with the count and the size, the basket lights up as the place to drop, and the card says "Release to add" once you are over it. Right-click has **Add to basket** too. The number beside the basket icon is how many items are in it. On the map, what is in the basket is grayed out and carries a small basket mark, so you can see at a glance what you have already picked.
+
+Click the basket and a popup opens under it. The items are listed on the left with their folders and sizes, and a button on each row takes it out again. Click a row and the right side shows that item: the full path, its size, its share of the scan, and the same facts the map's hover card gives (what a folder holds, a file's type, when it last changed, how it changed since the last scan), with **Show on map** and **Inspect** underneath. The header keeps the total that would be freed.
+
+Nothing happens to the files until you press one of the two buttons at the bottom. **Move to Recycle Bin** is the main one; **Delete permanently** is beside it in red. Both go through the same question, progress and Stop as the map's own deletes, including the warning for items in program folders, and what could not be deleted stays in the basket. **Empty the basket** only clears the list. A folder in the basket stands for everything in it, so adding a folder replaces any of its contents already there, and the basket empties when the scan is closed or replaced.
+
+On a zoomed-in map a drag used to pan and still does, with one exception: a drag that starts on an item that is already selected carries the selection. Dragging from anywhere else, or with the middle button, pans as before.
+
+The basket's popup is narrow while the basket is empty, where it used to open at the full width of a list and its details for one sentence, and its top corners are rounded like the rest of it. On the map, an item in the basket no longer has a white basket drawn over its icon and name. Its box is grayed and finely hatched, and an amber tag with the basket sits in its top corner, clear of the label.
+
+### System files
+
+SpaceSharp now refuses to delete what the operating system needs, everywhere: the basket, the right-click deletes, the duplicates window, the empty folder list and Insights. On Windows that is the Windows folder, the page, hibernation and boot files in a drive's root, System Volume Information, the Recycle Bin's own folder, Recovery and the boot folders, the Store apps' program folder, and the registry files in each user profile. The folders that hold everything else are protected as folders but not their contents: Program Files, ProgramData, Users, each profile, AppData, and Desktop, Documents, Downloads, Pictures, Music and Videos themselves. A folder that contains something protected is protected too. What Insights offers to clear on purpose, such as the temporary files and the update downloads inside the Windows folder, still clears.
+
+A protected item cannot go in the basket: the card that follows the pointer says the system needs it, and anything left out of a mixed selection is named in the status bar and in the basket. If a protected path reaches a delete some other way, it is skipped and reported, and the rest goes ahead. The rules for Linux and macOS are in place for those versions.
+
+### Map
+
+The card that follows the pointer over the map is redesigned. The name and the size used to share a line with whatever gap the name left, above two rows of facts strung together with dots. Now the size is pinned to the right edge, a long name wraps to a second line instead of being cut, and the share is a bar you can read at a glance with "21% of C:\" beside it. Each fact has its own line and icon: how many files a folder holds and which type takes the most room, a file's type next to that type's color on the map and a note when it is the largest file in its folder, when it last changed, and how it changed since the last scan. That last line now says "Grew 1.2 GB since the last scan" in words, and says "Unchanged" too, so a missing line no longer has to be guessed at. The foot of the card says what a double-click does here, and offers Ctrl+I for Inspect when the item is selected or the right-click menu when it is not. Lines wrap inside the card, so nothing in it is shortened with an ellipsis except a name longer than two lines.
+
+Labels in the map's boxes are no longer cut off. A file name too wide for its box used to end in three dots, and so did the size and the date under it, which left narrow boxes full of fragments like "10.86 …". Now a name goes over up to three lines, breaking where a word, an extension or a capital starts, and the size and the date are each shown whole or left out. Only a name too long even for its lines is shortened, from the middle so the extension stays, and a box too narrow to say anything of the name shows none; the hover card has it.
+
+The **Everything (no grouping)** density is gone. On a folder with tens of thousands of children it drew a field of dots that told nothing and slowed the map down. **Maximum** is the densest setting now, and a saved setting of Everything goes back to the density used before it, or to Maximum.
+
+### Saved scans
+
+Saved scans are now `.sharpmap` files; the old `.sscan` name is retired. Nothing inside the file changed, so every scan you have still opens: the automatic saves in the scans folder are renamed the first time this version starts, and a `.sscan` you saved somewhere yourself opens from the dialog, by double-click and on the command line as before. New files are written as `.sharpmap` only. One thing to know if you go back to 2.11: it looks for `.sscan`, so it will not list the renamed automatic saves until they are renamed back.
+
+### Identity
+
+SpaceSharp looks like one thing everywhere now. The README header, the social preview and the two pictures in the installer are drawn the same way: a flat Graphite page, one amber bar along the edge, the mark, the wordmark, two lines and one map. The two lines are "See where your disk space went." and "Open source. No telemetry. Nothing leaves your device.", and no line names an operating system any more. The map is the same sixteen boxes wherever it appears, stretched to fit and never rearranged, in the colors of Canyon, the new default palette, with the amber box kept. The cards, borders and faceted backgrounds of the earlier pictures are gone.
+
+The wordmark is set in Bricolage Grotesque ExtraBold and every SVG now holds outlines instead of text, so the name and the README buttons look right on GitHub, where the font was never installed and the text fell back to whatever the browser had. There are new files for places the old ones did not fit: the mark and the wordmark for light backgrounds, and the mark in a single color.
+
+In the app, the name in the About window is set in the same typeface, bundled as one small font file. It follows the reading font when one is chosen under Settings › Accessibility. The app icon's three smallest sizes, the ones a title bar and the small taskbar use, are redrawn: the well is one dark shape and the cube is a little larger, so it still reads as a cube at 16 pixels. The larger sizes are untouched.
+
+Saved scans have an icon of their own, the mark on a dark page with a folded corner. On Windows SpaceSharp registers it for `.sharpmap` files (and for `.sscan` from earlier versions) when it starts, for the current user only, so the files are recognizable in Explorer and open in SpaceSharp on a double-click.
+
+### Switching between scans
+
+You can now go from one scanned drive to another without scanning again and without a detour over the start screen. While a scan is open, the side panel lists your scans where it used to list the drives: the one on screen first, marked with the accent and a check, then the others with their usage bar, free space and when they were scanned, folders included. A click on one opens it at once from its saved file. Drives that have never been scanned sit under their own heading and say "Scan now", so opening a saved scan and starting a new one can no longer be mixed up, and a small button on each row scans that place again and shows what changed. On the start screen the panel is the drive list it always was. While a scan is running the panel steps aside, since nothing in it can be used until the scan is done, and comes back with the map.
+
+### Tabs
+
+Several scans can now be open at once, like pages in a browser. With a scan on screen, a click on another saved scan in the side panel opens it in a new tab, and the scan you were looking at stays open; scanning another drive from the panel gets a tab of its own too. A strip of tabs sits under the toolbar from the first scan on, so the plus for a new tab is there even with one scan open; only the start screen with nothing open is without it. The tabs share their row with what used to be a row of its own under them: the size and file count of the folder on screen, Snapshot and Filter are at the end of the tab row, and the path has moved to the start of the status bar, where each step is still a button. A path more than four steps deep shows its first step and its last three. While a scan runs in a new tab, that tab carries the name of the drive or folder being scanned from the first moment, where it said "New tab" until the scan was done, and it stays lit while the other tabs wait. A drive that is already open in a tab says "Open in a tab" in the Drives list of a new tab, and a click on it goes to that tab instead of scanning the drive a second time. The tabs are buttons like the toolbar's own, each with the drive's cube, its name and a close button, and the tab on screen is yellow like the picked view. Ctrl+Tab and Ctrl+Shift+Tab move between them, Ctrl+W closes the one on screen, and the plus at the end of the strip opens a new tab on the start screen.
+
+Each tab keeps its own place: the folder you had zoomed to, the filter, a comparison with an earlier scan, the view, and its basket. A scan that is already open in another tab says so in the side panel, and a click takes you there. Since every open scan holds its whole tree in memory, eight tabs is the most at a time.
+
+### Scanning
+
+A scan that reads the file table has no map to draw until the whole table is in, which used to leave the window empty for those seconds. The map's place now shows the outline of a map that is not there yet: plain gray boxes that fade in, slide, grow and shrink against each other, split in two, and now and then fade out, until the real map arrives. They move in calm beats, sideways in one and up or down in the next, never both at once. They are silhouettes on purpose, without the palette's colors, so they are never taken for a picture of your drive. They stand still when Reduce motion is on, and "Moving boxes during a file-table scan" in Settings turns them off for a still background of faint dots.
+
+The scanning card can be dropped in the middle of the map as well as in a corner. While you drag it, a quiet outline of the card, named Center, marks the middle of the map; bring the card into the middle third of the map and the outline lights up, and letting go there puts the card dead center, as the Center choice in Settings always did.
+
+### Visual Studio Code
+
+SpaceSharp now comes with an extension for Visual Studio Code. Install it with one click from Settings › General; nothing is downloaded, since the extension is inside the app. A saved scan clicked in VS Code opens right there as a table: the folders and files of the scan, largest first, with sizes, shares and dates, and folders that open on a click. It also adds "Scan in SpaceSharp" to a folder's menu in VS Code's Explorer and a command that scans the folder you have open. The extension sends nothing anywhere: it reads the scan file you open, and it starts SpaceSharp with the path you picked.
+
+### Filter
+
+The filter drawer is tighter. The file-type tiles are one line each and all the same height, with small, even gaps; before, one type name that wrapped onto two lines made every row as tall as it and left wide gaps between the others. The drawer is a little wider so every English name fits beside its size; in a language where a name still does not fit half the width, the tiles go one to a row, all the same size, so nothing wraps and nothing is cut. The spacing around the scales, the Show tiles and the quick filters is evened out to match.
+
+### Drives
+
+The small partitions the system keeps for itself, such as System Reserved, EFI and Recovery, are no longer offered for scanning when they happen to have a drive letter. They hold boot and recovery files that are not yours to clean up, and a 50 MB entry between the real drives was only in the way. A drive counts as one of these when it is an internal disk under 1 GB, or under 4 GB with one of the labels Windows and PC makers use for them; removable and network drives are always listed.
+
+### Palettes
+
+Palettes are listed alphabetically everywhere: in the picker's Dark, Light and Custom tabs, in Settings, and in the editor's Start from menu. Settings and Start from still put the palettes made for the current theme first, then the others, each group by name.
+
+The Monochrome palette is replaced by **Canyon**: red rock and clay against sage, turquoise and sky. A map in twelve grays could not tell folders apart, which is the one thing a palette is for.
+
+The default palettes are new: **Canyon** on the dark theme and **Earth** on the light one, in place of Graphite and Pastel, which are still in the picker. If you never picked a palette, the map changes color with this update; a palette you chose yourself stays. A settings file that had Monochrome chosen gets the new default.
+
+### Settings
+
+The sliders where one percent more or less cannot be seen now move in steps of 5: Dim behind windows on the Appearance page, and every shading slider on the Treemap page (Strength, Depth, Softness, Spread, Fade inside folders and Tone). They land on 45 or 50 where they used to stop at 47 or 54, and the arrow keys move them by the same step. A value you set before stays as it is until you move its slider. The first-run shading follows the steps: Sheen is now strength 45 and spread 80, with Fade inside folders at 70 and Tone at 50, a point or two from where they were. Your own settings are not touched.
+
+### Achievements
+
+A click on the toast that announces an achievement now opens the Achievements window, where the new one is at the top of the journal. Before, a click only made the toast go away.
+
+The Still out there panel in that window is no longer a plain grid of names. The locked achievements are drawn as a small map, like a drive: a frame for each kind of achievement and a box for each one, larger the more it asks for, with the map's sheen on it. A box brightens under the pointer, and a click turns it amber and shows its hint and its kind under the map. The window is a little wider to give the map room.
+
+### Toolbar
+
+Color by and Palette in the toolbar no longer look like two more buttons. At rest they show only the current choice and a chevron; a soft fill, with no outline, shows under the pointer and while the list is open. In the palette picker a long description is no longer cut off with dots: it wraps to a second line and the row grows to hold it.
+
+### Languages
+
+Settings › General › Language listed languages SpaceSharp has no translation for. On a PC set to a regional variety, Norwegian bokmål (Norway) or German (Austria) for instance, that variety showed up as a second entry beside the real translation, and on a PC set to a language there is no file for, Finnish for one, that language was offered and gave English. Looking a string up under such a culture was enough to add it to the list. The list now holds only the languages that have a translation of their own.
+
+### Tests
+
+Every test was read through against the code it is meant to hold. Those that could not fail, checked less than their name said or checked several rules at once were rewritten: one rule per test, exact expected values worked out by hand, and both sides of every limit. The check that every string the code asks for exists now reads the Core project as well as the app, and covers the keys that are put together at run time from a table that fails when a new prefix appears. TESTS.md at the top of the repository says in a sentence what each test holds, and a test fails when a test has no line there or a line names a test that is gone.
+
+The pretend PC behind `--mock`, which the screenshots are made on, has a map of its own for each of its five drives and for one scanned folder, so tabs and the scan switcher can be shown with different drives side by side. There are new screenshot scenes for tabs, the basket and the hover card.
+
 ## 2.11.1
 
-### Fixes
-
-In Inspect, the By type and By age cards cut their labels short on a window of ordinary width: "Archives" read "Arc…" and "This year" read "Thi…". The number columns were wider than their figures needed and left the label almost no room. They are now as wide as the widest figure in the card, and the file counts step aside when a card is too narrow to show them beside every name in full. A long file name under Largest files is shortened in the middle, so its start and its extension both stay readable where it used to lose its end. The three cards are the same height, so their lower edges line up. The bar over Where the space is no longer shows half a label either: a part too narrow for its whole name and share shows none, and the table under it and the tooltip still say what it is.
-
-## 2.11.0
+2.11.0 was out for a few hours before a layout bug turned up in the new Inspect window, where the labels in its cards were cut short on a window of ordinary width. It was withdrawn, and 2.11.1 takes its place with everything below and that fix. If you installed 2.11.0, the app offers this update on its own.
 
 ### Supporter edition
 
-SpaceSharp is free and complete, and stays that way. If you want to say thanks, a supporter key is a one-time contribution of your choosing: it puts "Supporter edition" under the version in About, switches on the supporter card in its own window, and, if you ask for it, adds your name to the Credits window. It unlocks no feature, because there is none held back.
+New in this release: the Supporter edition. SpaceSharp is free and complete, and stays that way. If you want to say thanks, a supporter key is a one-time contribution of your choosing: it puts "Supporter edition" under the version in About, switches on the supporter card in its own window, and, if you ask for it, adds your name to the Credits window. It unlocks no feature, because there is none held back.
 
 About › Supporter edition is where a key is pasted. The window opens on a supporter card that is a dashed outline until a key fills it in; the card shows the month the key dates from and never your name, so it is safe on a shared screen. The key is a short signed note with the name you chose, the order and the date, and it is checked on your PC against a public key built into the app, so entering it sends nothing anywhere and it works offline and forever. Line breaks an email put into the key do not matter. Remove the key from this PC takes it out of the settings again; Reset to defaults leaves it alone.
 
@@ -31,6 +129,8 @@ The Inspect window is rebuilt. The card of sentences is gone: its numbers are no
 The window no longer has to close to look further. A click on a row, on one of the largest files, on a crumb in the path or on Inspect it fills the window again for that item, and the crumbs lead back up. The footer has Show on map and Show in Tree view next to Show in Explorer and Copy details, and the name has a button that copies the path.
 
 One file gets a layout of its own, in two panes like About: the icon, the size and the kind at the left, and at the right the path and name over a row each for its share of its folder, its share of the scan and when it was modified.
+
+The three cards are the same height and their labels read in full: the number columns are as wide as their widest figure and no wider, and the file counts step aside when a card is too narrow to show them beside every name. A long file name under Largest files is shortened in the middle, so its start and its extension both stay readable. In the bar over Where the space is, a part too narrow for its whole name and share shows none; the table under it and the tooltip still say what it is.
 
 By type now lists the kinds strictly by size. Other used to be kept last whatever its size, which in a folder of files the app has no kind for put the largest slice behind "n more".
 

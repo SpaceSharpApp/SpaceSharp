@@ -20,14 +20,14 @@ To put things back: open the **Recycle Bin**, sort by **Date deleted**, select t
 
 ## The map is blank, or a folder is empty
 
-- A filter may be on: the path row's Filter button is lit and the box has text. Esc clears it.
+- A filter may be on: the Filter button under the toolbar is lit and the box has text. Esc clears it.
 - Settings › Scanning › Leave out may be hiding it; check the list.
 - Hidden and system files are left out when Settings › Scanning › Include hidden and system files is off.
 - F5 rescans; if the folder is really empty, Explorer will agree.
 
 ## The app is slow or uses a lot of memory
 
-A million files is a million tree nodes; that is normal and shows in the status bar's memory meter. Things that make it worse: Density set to Everything (no grouping) on a huge folder, shading at Maximum density, and the hover card over a folder with hundreds of thousands of files. Close the scan with Ctrl+W when you are done with it.
+A million files is a million tree nodes; that is normal and shows in the status bar's memory meter. Things that make it worse: shading at Maximum density, and the hover card over a folder with hundreds of thousands of files. Close the scan with Ctrl+W when you are done with it.
 
 ## The map looks wrong after a Windows scaling change
 

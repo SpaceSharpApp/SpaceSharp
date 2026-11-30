@@ -10,6 +10,7 @@
 |---|---|---|
 | App language | The interface language; "Same as Windows" follows the system. Takes effect after a restart. Machine translations are marked as such. | Same as Windows |
 | "Scan with SpaceSharp" in Explorer | Adds an entry to the right-click menu of folders, drives and the folder background. For this Windows user only; no administrator rights. | Off |
+| SpaceSharp in VS Code | A button that installs the extension shipped with the app into Visual Studio Code; see [Visual Studio Code](VS-Code). | Not installed |
 | Command line | Not a setting: the ways to start SpaceSharp from a shortcut or script ([Command line](Command-Line)). | |
 
 ## Behavior
@@ -20,7 +21,8 @@
 |---|---|---|
 | Check for updates on startup | Looks for a new release on GitHub a few seconds after start and offers to install it. Installed copies only; the portable exe does not update itself. | On |
 | Draw the map as the scan goes | During a folder walk the map fills in as folders are placed, and what is drawn becomes the finished map. Off keeps the last map until the new one is ready. File-table scans arrive whole either way. | On |
-| Scanning card | Where the progress card sits while a scan runs: bottom right, bottom left, top right, top left or center. Dragging the card to a corner during a scan changes this too. | Bottom right |
+| Moving boxes during a file-table scan | While the file table is read there is no map to draw, so plain gray boxes move in its place: they slide, split and fade, sideways in one beat and up or down in the next. Off shows a still background of faint dots instead. With Reduce motion on, the boxes are shown but do not move. | On |
+| Scanning card | Where the progress card sits while a scan runs: bottom right, bottom left, top right, top left or center. Dragging the card to a corner or to the middle of the map during a scan changes this too. | Bottom right |
 | Keep saved scans for | Automatic saves older than this are deleted at startup: 7 days, 30 days, 3 months, 6 months, 1 year or forever. | 3 months |
 | Saved scans | How many automatic saves there are and what they take on disk. **Delete all saved scans** asks with a table of what goes, and closes a comparison whose scan went with them. | |
 | Animate zoom | Fly into folders instead of jumping. | On |
@@ -42,6 +44,8 @@
 | Dim behind windows | How much the map darkens behind Settings, Inspect, About and the update prompt; 0 turns it off. | 45% |
 
 ## Accessibility
+
+[Accessibility](Accessibility) explains these at length.
 
 <p align="center"><img src="images/settings-accessibility.png" width="900" alt="Settings, Accessibility"></p>
 
@@ -81,11 +85,11 @@ A sample map at the top of the page follows every change. Pick the style first: 
 | Look | How files are shaded: Off (flat colors), Edges, Pillow, Sheen, Layers or Side light. Each look has its own settings, shown under the picker, and keeps them when you switch away. | Sheen |
 | Edges: Strength, Light from, Folder frames too | A one-pixel rim on every box, light on the lit side and dark opposite, like raised tiles; the colors stay flat. Folder frames can get the same rim at half strength. | 55%, top left, on |
 | Pillow: Depth, Softness | Files are brightest in the middle and darken toward their edges. Depth is how dark the edges get, Softness how far the shadow reaches in. | 60%, 45% |
-| Sheen: Strength, Spread | Light from the top of every file that fades out on the way down. Spread is how far down it reaches. | 44%, 78% |
+| Sheen: Strength, Spread | Light from the top of every file that fades out on the way down. Spread is how far down it reaches. | 45%, 80% |
 | Layers: Strength, Sink folders | Files lie on their folder with a small shadow under them; Sink folders draws each folder as a shallow tray. Shows best in the Modern style, where boxes have gaps between them. | 50%, on |
 | Side light: Strength, Light from | One even slope of light across every file, from the lit side to the dark one. | 55%, top left |
-| Fade inside folders | How much shading nested files keep; low calms deep levels. Every look but Edges has it. | 68% |
-| Tone | Lighter or darker shaded files overall; folders keep their color. | 52% |
+| Fade inside folders | How much shading nested files keep; low calms deep levels. Every look but Edges has it. | 70% |
+| Tone | Lighter or darker shaded files overall; folders keep their color. | 50% |
 | Reset shading | Shading, grid and highlight back to how they ship. | |
 
 **Text and title bars**
@@ -119,7 +123,7 @@ The Modern style has gaps between the boxes instead of a grid, so there only the
 | Setting | What it does | Default |
 |---|---|---|
 | Map | Physical sizes every box by the disk space it uses. Uniform keeps folders that way but draws every file in a folder the same size, so a folder of a thousand small files reads as a thousand files rather than a sliver. Shortcut: U. | Uniform |
-| Density | How many small items are drawn before they are grouped into one "312 files" box: Sparse, Normal, Dense, Maximum, Everything (no grouping). | Dense |
+| Density | How many small items are drawn before they are grouped into one "312 files" box: Sparse, Normal, Dense, Maximum. | Dense |
 | Bias | Whether the layout favors wide boxes or tall ones; Equal is the plain squarified layout. | Equal |
 | Padding | Extra space around every box, on top of the 3 px gap the Modern style always keeps. | 0 |
 

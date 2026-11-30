@@ -8,7 +8,7 @@ Twenty-four built in, twelve per theme. Each has twelve folder hues, ordered so 
 
 | Dark theme | | Light theme | |
 |---|---|---|---|
-| **Graphite** | Muted hues on gray; the default | **Pastel** | Soft tints of every hue; the light default |
+| **Graphite** | Muted hues on gray | **Pastel** | Soft tints of every hue |
 | **Ocean** | Blues and teals | **Paper** | Faded tones on paper |
 | **Sunset** | Reds through gold to plum | **Candy** | Sweet and bright |
 | **Forest** | Greens, moss and bark | **Nordic** | The Nord colors, frost and aurora |
@@ -18,7 +18,7 @@ Twenty-four built in, twelve per theme. Each has twelve folder hues, ordered so 
 | **Twilight** | Indigo, violet and a little pink | **Sea glass** | Washed blue-greens, close in tone |
 | **Copper** | Copper, brass, olive and rust | **Terracotta** | Clay, sand and rose; warmer than Earth |
 | **Prism** | The spectrum at full strength | **Lilac** | Violets and powder blues |
-| **Monochrome** | Grays, amber for the accent | **Retro** | Seven bold primaries |
+| **Canyon** | Red rock, sage, turquoise and sand | **Retro** | Seven bold primaries |
 | **Marina** | Sea blues, rust and rope | **Orchard** | Blossom, leaf and ripe fruit |
 
 ### Color vision

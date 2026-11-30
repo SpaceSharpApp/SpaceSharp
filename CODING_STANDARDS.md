@@ -1082,7 +1082,7 @@ A change that is "only renames" can still break the app at runtime. Before renam
 | Tests | `internal` members (`UpdateWindow.Abridge`, `MftScanner.Geometry`) and named arguments (`includeHidden: true`, `nowUtc: Now`) | the test project fails to compile |
 | Strings | `Strings.Get("Scan_StageRead")`, `Strings.Format(...)` | `LocalizationTests` fails; a missing key shows as English or as the key |
 | Settings | property names in `AppSettings` are the `settings.json` keys | the setting resets for every user |
-| Saved scans, custom palettes, CSV | `.sscan` layout, `[JsonPropertyName]`, column order | files written by older versions stop loading |
+| Saved scans, custom palettes, CSV | `.sharpmap` layout, `[JsonPropertyName]`, column order | files written by older versions stop loading |
 | Command line | `--scene`, `--shot`, `--audit` in `CommandLine.cs` and the PowerShell tools | the scripts break |
 | P/Invoke | signatures and struct layouts in `MftScanner`, `ElevatedScan`, `TitleBarTheme`, `ShellProperties` | Windows does not care what the names say; the offsets must match |
 

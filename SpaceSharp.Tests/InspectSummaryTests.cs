@@ -4,6 +4,7 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Tests;
 
+/// <summary>The figures of the Inspect window for one item or a selection: size, shares, largest items, types, ages and what stands out.</summary>
 public class InspectSummaryTests
 {
     private static readonly DateTime Now = new(2026, 10, 6, 12, 0, 0, DateTimeKind.Utc);
@@ -33,7 +34,7 @@ public class InspectSummaryTests
     }
 
     [Fact]
-    public void HeadlineNumbersAndShares()
+    public void TheHeadlineCountsSizesAndSharesComeFromTheItemAndItsParent()
     {
         (FsNode? root, FsNode? local) = Sample();
         var s = new InspectSummary(new[] { local }, root, SizeMeasure.FileSize, nowUtc: Now);
@@ -47,6 +48,18 @@ public class InspectSummaryTests
         Assert.Equal(@"C:\", s.OfParent!.Value.Name);
         Assert.Equal(8100.0 / 11000, s.OfParent.Value.Share, 6);   // root includes free space
         Assert.Null(s.OfRoot);                                // parent is the root
+    }
+
+    [Fact]
+    public void FoldersCountsTheFoldersBelowAndNotTheItemItself()
+    {
+        (FsNode? root, FsNode? local) = Sample();
+        FsNode docker = local.FindDescendant(@"C:\Local\Docker")!;
+        FsNode google = local.FindDescendant(@"C:\Local\Google")!;
+
+        Assert.Equal(0, new InspectSummary(new[] { docker }, root, SizeMeasure.FileSize, nowUtc: Now).Folders);   // holds one file and no folder
+        Assert.Equal(2, new InspectSummary(new[] { google }, root, SizeMeasure.FileSize, nowUtc: Now).Folders);   // Chrome and User Data
+        Assert.Equal(2, new InspectSummary(new[] { google, docker }, root, SizeMeasure.FileSize, nowUtc: Now).Folders);
     }
 
     [Fact]
@@ -84,19 +97,16 @@ public class InspectSummaryTests
     }
 
     [Fact]
-    public void TypeBreakdownPutsOtherLast()
+    public void TypeBreakdownIsLargestFirstWithOtherLast()
     {
         (FsNode? root, FsNode? local) = Sample();
         var s = new InspectSummary(new[] { local }, root, SizeMeasure.FileSize, nowUtc: Now);
 
-        Assert.Equal(8100, s.ByType.Sum(t => t.Bytes));
-        Assert.Equal(1.0, s.ByType.Sum(t => t.Share), 6);
-        if (s.ByType.Any(t => t.Category == FileCategory.Other))
-        {
-            Assert.Equal(FileCategory.Other, s.ByType[^1].Category);
-        }
-        var sized = s.ByType.Where(t => t.Category != FileCategory.Other).Select(t => t.Bytes).ToList();
-        Assert.Equal(sized.OrderByDescending(b => b), sized);
+        // Other is the largest here (History, Cookies and the two .tmp files have no known type) and still comes last.
+        Assert.Equal(new FileCategory?[] { FileCategory.DiskImages, FileCategory.Documents, FileCategory.Other }, s.ByType.Select(type => type.Category));
+        Assert.Equal(new long[] { 2200, 90 + 10, 4100 + 800 + 500 + 400 }, s.ByType.Select(type => type.Bytes));
+        Assert.Equal(2200.0 / 8100, s.ByType[0].Share, 6);
+        Assert.Equal(1.0, s.ByType.Sum(type => type.Share), 6);
     }
 
     [Fact]
@@ -122,7 +132,7 @@ public class InspectSummaryTests
     [InlineData(365, InspectSummary.AgeBucket.OneToThreeYears)]
     [InlineData(1094, InspectSummary.AgeBucket.OneToThreeYears)]
     [InlineData(1095, InspectSummary.AgeBucket.Older)]
-    public void AgeBucketEdges(int daysAgo, InspectSummary.AgeBucket expected) =>
+    public void EachAgeBandStartsAtItsDayLimit(int daysAgo, InspectSummary.AgeBucket expected) =>
         Assert.Equal(expected, InspectSummary.BucketFor(Now.AddDays(-daysAgo), Now));
 
     [Fact]
@@ -175,7 +185,7 @@ public class InspectSummaryTests
     }
 
     [Fact]
-    public void MedianFileSize()
+    public void TheMedianIsTheMiddleFileOrTheMeanOfTheTwoMiddleOnes()
     {
         (FsNode? root, FsNode? local) = Sample();
         var s = new InspectSummary(new[] { local }, root, SizeMeasure.FileSize, nowUtc: Now);
@@ -233,6 +243,21 @@ public class InspectSummaryTests
     }
 
     [Fact]
+    public void InAScanOfNoBytesThereIsNoShareOfTheScan()
+    {
+        // Nothing to divide by: the share of the scan is left out instead of coming out as "not a number".
+        FsNode root = TestTree.Dir(@"C:\");
+        FsNode inner = TestTree.Dir("Inner", TestTree.Dir("Outer", root));
+        TestTree.File(inner, "zero.txt", 0);
+        TestTree.Finish(root);
+
+        var s = new InspectSummary(new[] { inner }, root, SizeMeasure.FileSize, nowUtc: Now);
+
+        Assert.Null(s.OfRoot);
+        Assert.Equal(0, s.Size);
+    }
+
+    [Fact]
     public void SizeOnDiskMeasureIsHonored()
     {
         FsNode root = TestTree.Dir(@"C:\");
@@ -255,14 +280,20 @@ public class InspectSummaryTests
     [InlineData(0.0004, "<0.1%")]
     [InlineData(0, "0%")]
     [InlineData(1, "100%")]
-    public void PercentFormatting(double share, string expected) => Assert.Equal(expected, InspectSummary.Percent(share));
+    public void PercentShowsOneDecimalOnlyBelowTen(double share, string expected) => Assert.Equal(expected, InspectSummary.Percent(share));
 
-    [Fact]
-    public void AgeBucketStringsExist()
+    /// <summary>A missing key reads as the key in square brackets, which is what this looks for.</summary>
+    /// <param name="bucket">The age band whose name is looked up.</param>
+    [Theory]
+    [InlineData(InspectSummary.AgeBucket.ThisMonth)]
+    [InlineData(InspectSummary.AgeBucket.ThisYear)]
+    [InlineData(InspectSummary.AgeBucket.OneToThreeYears)]
+    [InlineData(InspectSummary.AgeBucket.Older)]
+    public void EveryAgeBandHasAName(InspectSummary.AgeBucket bucket)
     {
-        foreach (string b in Enum.GetNames<InspectSummary.AgeBucket>())
-        {
-            Assert.DoesNotContain("[", Strings.Get("Inspect_Age_" + b));
-        }
+        string key = "Inspect_Age_" + bucket;
+
+        Assert.NotEqual($"[{key}]", Strings.Get(key));
+        Assert.Equal(4, Enum.GetValues<InspectSummary.AgeBucket>().Length);   // a fifth band needs a row above
     }
 }

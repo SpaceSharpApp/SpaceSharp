@@ -16,6 +16,10 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 
 Atkinson Hyperlegible, regular and bold, in `SpaceSharp/Assets/Fonts`, can be chosen under Settings › Accessibility › Reading font. Copyright 2020 Braille Institute of America, Inc., https://github.com/googlefonts/atkinson-hyperlegible. It is licensed under the SIL Open Font License, Version 1.1; the license text is `OFL-AtkinsonHyperlegible.txt` beside the font files, and both are unmodified and ship inside the app.
 
+### Wordmark font
+
+Bricolage Grotesque, in `SpaceSharp/Assets/Fonts/BricolageGrotesque-ExtraBold.ttf`, sets the name "SpaceSharp" in the About window. Copyright 2022 The Bricolage Grotesque Project Authors, https://github.com/ateliertriay/bricolage. It is licensed under the SIL Open Font License, Version 1.1; the license text is `OFL-BricolageGrotesque.txt` beside the font file, and both ship inside the app. The file is a modified version, as the license allows: a static instance of the variable font at weight 800, optical size 96 and normal width, cut down to Basic Latin (U+0020 to U+007E). The same typeface, converted to outlines, draws the wordmark, the README buttons and the brand pictures in `docs/` and `installer/`.
+
 ### Lucide icons
 
 The interface icons in `SpaceSharp/Themes/Icons.axaml` are from Lucide, https://lucide.dev, release 0.468.0, converted to path geometry by `tools/make-icons.py`. A few drawn in the same style (the SSD and USB stick pictures) are SpaceSharp's own.
@@ -53,7 +57,7 @@ On Windows the scanner, the Recycle Bin, the title bar colors and the drive dete
 
 ## Used for the website, the screenshots and the brand files, not shipped
 
-- **Bricolage Grotesque** by Mathieu Triay, https://github.com/ateliertriay/bricolage, SIL Open Font License 1.1. The landing page loads it from Google Fonts, and the wordmark in the header, the installer bitmaps and the social preview is set in it. The font is not inside the app or the installers.
+- **Bricolage Grotesque** by Mathieu Triay, https://github.com/ateliertriay/bricolage, SIL Open Font License 1.1. The landing page loads it from Google Fonts. The app bundles one cut-down instance of it; see Wordmark font above.
 - **Pillow** (MIT-CMU / HPND license): `tools/make-mobile-shots.py` makes the WebP copies of the screenshots.
 - **Polar** (https://polar.sh) takes the payment for a supporter key; `tools/supporter/server` is SpaceSharp's own PHP that answers its webhook. None of it is in the app.
 - **Shields.io** badges in the README are images fetched from https://shields.io (CC0 for the service's output).

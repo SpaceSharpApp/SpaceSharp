@@ -16,7 +16,7 @@ namespace SpaceSharp;
 public partial class MainWindow
 {
     /// <summary>The README's scenes, each a screen or dialog posed on the pretend PC; <c>--scene &lt;name&gt;</c> shows one, <c>--shot &lt;file&gt;</c> also captures it.</summary>
-    public static readonly string[] Scenes = { "none", "drawer", "insights", "changes", "inspect", "settings", "menu", "start", "about", "update", "light", "duplicates" };
+    public static readonly string[] Scenes = { "none", "drawer", "insights", "changes", "inspect", "settings", "menu", "start", "about", "update", "light", "duplicates", "tabs", "basket" };
 
     /// <summary>The docs site's pictures (tools/screenshots_docs.ps1): one screen or state each, on top of the README scenes.</summary>
     public static readonly string[] WikiScenes =
@@ -26,7 +26,7 @@ public partial class MainWindow
         "wiki-shortcuts", "wiki-changes-everything", "wiki-inspect-selection", "wiki-palettes", "wiki-palette-editor",
         "wiki-settings-general", "wiki-settings-behavior", "wiki-settings-appearance", "wiki-settings-text", "wiki-settings-map", "wiki-settings-scanning", "wiki-rtl",
         "wiki-achievements", "wiki-achievement-toast", "wiki-empty-folders", "wiki-duplicates", "wiki-export", "statistics", "tree",
-        "wiki-inspect-file", "wiki-settings-accessibility", "wiki-color-vision", "wiki-supporter"
+        "wiki-inspect-file", "wiki-settings-accessibility", "wiki-color-vision", "wiki-supporter", "wiki-hover", "wiki-tabs-folder"
     };
 
     /// <summary>Runs one <c>--scene</c>: sizes the window, poses the scene, and with <c>--shot</c> captures it to a PNG and exits.</summary>
@@ -166,7 +166,7 @@ public partial class MainWindow
                 break;
             case "light":
                 _settings.Theme = "Light";
-                _settings.SetPalette(dark: false, "Pastel");
+                _settings.SetPalette(dark: false, Palette.DefaultLightName);
                 _settings.ColorMode = "ByFileType";
                 App.ApplyTheme();
                 ApplySettings();
@@ -326,6 +326,45 @@ public partial class MainWindow
                 ApplySettings();
                 ColorCombo.SelectedIndex = 2;
                 break;
+            case "tabs":
+                // Three scans open at once, each drive with a map of its own; the middle one is on screen, so the strip shows a tab on
+                // either side of the open one.
+                await PoseTabsAsync(MockSystem.Drives[2].Root, MockSystem.Drives[3].Root);
+                if (_tabs.Count > 1)
+                {
+                    SwitchToTab(_tabs[1]);
+                }
+                break;
+            case "wiki-tabs-folder":
+                // A drive and a folder scan side by side: the folder's tab has a folder icon and no label, and is the one on screen.
+                await PoseTabsAsync(MockSystem.Drives[2].Root, MockSystem.ProjectsFolder);
+                break;
+            case "basket":
+                if (_root is { } basketRoot)
+                {
+                    // What a clean-up collects: two disk images, a recording and the old Windows folder. The page file is offered too
+                    // and refused, so the popup shows the line about what the system keeps.
+                    var wanted = new List<FsNode?>
+                    {
+                        PoseNode(basketRoot, "os_installer.iso", "Users", "User", "Downloads"),
+                        PoseNode(basketRoot, "linux_image.iso", "Users", "User", "Downloads"),
+                        PoseNode(basketRoot, "recording_02.mp4", "Users", "User", "Videos", "Recordings"),
+                        PoseNode(basketRoot, "Windows.old"),
+                        PoseNode(basketRoot, "pagefile.sys")
+                    };
+                    AddToBasket(wanted.OfType<FsNode>().ToList());
+                    await Settle();
+                    _basketFlyout?.ShowAt(BasketButton);
+                }
+                break;
+            case "wiki-hover":
+                // The hover card over the largest file of a game's folder, which has every line a card can have.
+                if (_root is { } hoverRoot && PoseNode(hoverRoot, "streaming.pak", "Games Library", "common", "Game Three", "Data") is { } hovered)
+                {
+                    await Settle();
+                    PoseTooltip(hovered);
+                }
+                break;
             case "wiki-supporter":
                 dialog = new SupporterWindow();
                 _ = dialog.ShowModal(this);
@@ -372,7 +411,33 @@ public partial class MainWindow
         return dialog;
     }
 
-    /// <summary>Undoes what a scene did, so the next one starts clean: dialogs, flyouts, the filter, the view, the theme.</summary>
+    /// <summary>Opens more pretend places beside the one on screen, each in a tab of its own, the way a click on a saved scan does.</summary>
+    /// <param name="roots">Drive roots from <see cref="MockSystem.Drives"/>, or <see cref="MockSystem.ProjectsFolder"/>, in tab order; the last one is left on screen.</param>
+    private async Task PoseTabsAsync(params string[] roots)
+    {
+        foreach (string root in roots)
+        {
+            if (!NewTab())
+            {
+                return;
+            }
+            LoadMock(root);
+            await Settle();
+        }
+    }
+
+    /// <summary>Finds an item of the pretend drive by its name and the folders above it.</summary>
+    /// <param name="root">The scan's root.</param>
+    /// <param name="name">The file's or folder's name.</param>
+    /// <param name="folders">The folders from the root down to the one holding it; none for an item at the top.</param>
+    /// <returns>The node, or null when the pretend drive has no such item.</returns>
+    private static FsNode? PoseNode(FsNode root, string name, params string[] folders)
+    {
+        FsNode? folder = folders.Length == 0 ? root : root.FindDescendant(System.IO.Path.Combine(folders.Prepend(root.FullPath).ToArray()));
+        return folder?.Children.FirstOrDefault(child => child.IsReal && string.Equals(child.Name, name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>Undoes what a scene did, so the next one starts clean: dialogs, flyouts, the basket, extra tabs, the filter, the view, the theme.</summary>
     /// <param name="dialog">The window <see cref="PoseSceneAsync"/> returned, closed first; null when the scene opened none. Every other owned window is closed too.</param>
     private async Task UnposeSceneAsync(Window? dialog)
     {
@@ -382,6 +447,14 @@ public partial class MainWindow
             owned.Close();
         }
         PaletteButton.Flyout?.Hide();
+        _basketFlyout?.Hide();
+        _basket.Clear();
+        HideTooltip();
+        // A scene that opened more tabs leaves the first one for the next scene; nothing closes while something runs.
+        for (int extra = _tabs.Count - 1; extra > 0 && !TabsBusy; extra--)
+        {
+            CloseTab(_tabs[extra]);
+        }
         Treemap.ContextMenu?.Close();
         _toastQueue.Clear();
         DismissToast();
@@ -392,7 +465,7 @@ public partial class MainWindow
         if (_settings.Theme != "Dark")
         {
             _settings.Theme = "Dark";
-            _settings.SetPalette(dark: true, "Graphite");
+            _settings.SetPalette(dark: true, Palette.DefaultDarkName);
             App.ApplyTheme();
         }
         _settings.ColorMode = "ByDepth";
@@ -544,7 +617,8 @@ public partial class MainWindow
     /// <param name="milliseconds">How long to wait before draining the dispatcher at background priority; 400 covers the zoom animation.</param>
     private static async Task Settle(int milliseconds = 400)
     {
-        await Task.Delay(milliseconds);
+        // The audit measures layout, not pictures, so it does not wait for animations.
+        await Task.Delay(_auditing ? AuditPlan.SettleMilliseconds(milliseconds, App.Args.AuditThorough) : milliseconds);
         await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
     }
 

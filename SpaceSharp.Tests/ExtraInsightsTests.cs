@@ -108,28 +108,91 @@ public class ExtraInsightsTests
         Assert.Equal(1, downloads.ExtractedArchives);
         Assert.Equal(new DateTime(2023, 3, 1, 0, 0, 0, DateTimeKind.Utc), downloads.OldestUtc);
         Assert.Equal("setup.exe", downloads.Largest[0].Name);
-
-        Assert.Null(ExtraInsights.Compute(SampleDrive(), SizeMeasure.FileSize, "C:\\Nowhere\\Downloads").Downloads);
     }
 
     [Fact]
-    public void HardLinksSmallAndDeepAreMeasured()
+    public void WithoutADownloadsFolderThereAreNoDownloadsFacts()
+    {
+        Assert.Null(ExtraInsights.Compute(SampleDrive(), SizeMeasure.FileSize, "C:\\Nowhere\\Downloads").Downloads);
+        Assert.Null(ExtraInsights.Compute(SampleDrive(), SizeMeasure.FileSize, null).Downloads);
+    }
+
+    [Fact]
+    public void HardLinkSavingsAreSummedAndCreditedToTheirTopFolder()
     {
         ExtraFacts facts = ExtraInsights.Compute(SampleDrive(), SizeMeasure.FileSize, null);
 
         Assert.NotNull(facts.HardLinks);
-        Assert.Equal(5 * MB, facts.HardLinks!.BytesSaved);
+        Assert.Equal(5 * MB, facts.HardLinks!.BytesSaved);   // a-link.dll is a second name for 5 MB
         Assert.Equal(1, facts.HardLinks.LinkCount);
         Assert.Equal("Windows", facts.HardLinks.TopFolder?.Name);
+    }
 
-        Assert.True(facts.SmallAndEmpty.TinyFiles >= 10);
-        Assert.True(facts.SmallAndEmpty.SlackBytes >= 10 * (4096 - 100));
-        Assert.Equal(1, facts.SmallAndEmpty.EmptyFolders);
-        Assert.True(facts.SmallAndEmpty.ZeroByteFiles <= facts.SmallAndEmpty.TinyFiles);   // every empty file is also a tiny one
-        Assert.Equal(7, facts.SmallAndEmpty.SingleFileFolders);   // Screenshots, photos, bin, node_modules, .git, lonely and the deepest folder
+    [Fact]
+    public void ADriveWithoutHardLinksHasNoHardLinkFacts()
+    {
+        FsNode root = TestTree.Dir("C:\\");
+        TestTree.File(root, "plain.bin", MB);
+        TestTree.Finish(root);
 
-        Assert.Equal(25, facts.DeepAndLong.MaxDepth);
-        Assert.True(facts.DeepAndLong.LongPaths > 0);
-        Assert.Equal("bottom.txt", facts.DeepAndLong.Longest[0].Name);
+        Assert.Null(ExtraInsights.Compute(root, SizeMeasure.FileSize, null).HardLinks);
+    }
+
+    [Fact]
+    public void SmallAndEmptyCountsTinyFilesSlackAndNearEmptyFolders()
+    {
+        FsNode root = TestTree.Dir("C:\\");
+        FsNode small = TestTree.Dir("small", root);
+        TestTree.File(small, "a.txt", 100, allocated: 4096);
+        TestTree.File(small, "b.txt", 4095, allocated: 4096);
+        TestTree.File(small, "c.bin", 4096, allocated: 4096);     // a full cluster is not tiny and wastes nothing
+        TestTree.File(small, "zero.txt", 0, allocated: 0);
+        TestTree.Dir("empty", root);
+        TestTree.File(TestTree.Dir("lonely", root), "only.dat", 5000, allocated: 8192);
+        TestTree.Dir("inner", TestTree.Dir("nested", root));       // nested holds one folder, which is not "one file"; inner is empty
+        TestTree.Finish(root);
+
+        SmallAndEmptyFacts facts = ExtraInsights.Compute(root, SizeMeasure.FileSize, null).SmallAndEmpty;
+
+        Assert.Equal(3, facts.TinyFiles);                           // a.txt, b.txt and zero.txt are under 4 KB
+        Assert.Equal(100 + 4095, facts.TinyBytes);
+        Assert.Equal(1, facts.ZeroByteFiles);
+        Assert.Equal((4096 - 100) + (4096 - 4095) + (8192 - 5000), facts.SlackBytes);
+        Assert.Equal(2, facts.EmptyFolders);                        // empty and inner
+        Assert.Equal(1, facts.SingleFileFolders);                   // lonely
+    }
+
+    [Fact]
+    public void DeepAndLongFindsTheDeepestFolderAndThePathsOverTheLimit()
+    {
+        // 25 folders one inside the other: ten named with one digit (27 letters), fifteen with two (28).
+        FsNode root = TestTree.Dir("C:\\");
+        FsNode deepest = root;
+        for (int index = 0; index < 25; index++)
+        {
+            deepest = TestTree.Dir("a-rather-long-folder-name-" + index, deepest);
+        }
+        TestTree.File(deepest, "bottom.txt", 1);
+        TestTree.Finish(root);
+
+        DeepAndLongFacts facts = ExtraInsights.Compute(root, SizeMeasure.FileSize, null).DeepAndLong;
+
+        Assert.Equal(25, facts.MaxDepth);
+        Assert.Same(deepest, facts.Deepest);
+        // "C:" and nine folders make 254 characters; the tenth folder's path is 282, so it, the fifteen below it and the file are long.
+        Assert.Equal(17, facts.LongPaths);
+        Assert.Equal(new[] { "bottom.txt", "a-rather-long-folder-name-24", "a-rather-long-folder-name-23", "a-rather-long-folder-name-22", "a-rather-long-folder-name-21" }, facts.Longest.Select(node => node.Name));
+    }
+
+    [Theory]
+    [InlineData(257, 0)]     // C:\ and a 257-letter name is 260 characters: the longest path that is not long
+    [InlineData(258, 1)]
+    public void APathIsLongFromTwoHundredSixtyOneCharacters(int nameLength, int longPaths)
+    {
+        FsNode root = TestTree.Dir("C:\\");
+        TestTree.Dir(new string('n', nameLength), root);
+        TestTree.Finish(root);
+
+        Assert.Equal(longPaths, ExtraInsights.Compute(root, SizeMeasure.FileSize, null).DeepAndLong.LongPaths);
     }
 }

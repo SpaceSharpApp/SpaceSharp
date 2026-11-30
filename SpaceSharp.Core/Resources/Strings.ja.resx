@@ -164,7 +164,7 @@
   <data name="Dialog_SaveScan" xml:space="preserve"><value>スキャンを保存</value></data>
   <data name="Dialog_ScanFailed" xml:space="preserve"><value>スキャンに失敗しました</value></data>
   <data name="Dialog_OutOfMemory32" xml:space="preserve"><value>32 ビット版はスキャンが完了する前にメモリ不足になりました。32 ビットプロセスは PC の RAM 容量に関係なく数 GB しかアドレスできないため、これほど多くのファイルがあるドライブには 64 ビット版（SpaceSharp-win-x64）が必要です。</value></data>
-  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp スキャン (*.sscan)|*.sscan</value></data>
+  <data name="Dialog_ScanFilter" xml:space="preserve"><value>SpaceSharp スキャン (*.sharpmap)|*.sharpmap;*.sscan</value></data>
   <data name="Drive_Free" xml:space="preserve"><value>空き {0}</value></data>
   <data name="Drive_UsedOf" xml:space="preserve"><value>{1} 中 {0} 使用 · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>ローカル ディスク</value></data>
@@ -226,7 +226,6 @@
   <data name="Key_Copy" xml:space="preserve"><value>選択したパスをコピー</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>選択した項目をごみ箱に移動</value></data>
   <data name="Key_Filter" xml:space="preserve"><value>マップをフィルター</value></data>
-  <data name="Key_Grouping" xml:space="preserve"><value>密度を「すべて（グループ化なし）」と元の設定で切り替え</value></data>
   <data name="Key_Inspect" xml:space="preserve"><value>選択範囲の詳細を表示</value></data>
   <data name="Key_NextColor" xml:space="preserve"><value>次の色分けモード</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>保存したスキャンを開く</value></data>
@@ -722,7 +721,7 @@
   <data name="Settings_Treemap" xml:space="preserve"><value>ツリーマップ</value></data>
   <data name="Settings_Treemap_Desc" xml:space="preserve"><value>いずれも必須ではありませんが、マップの見え方が変わります。</value></data>
   <data name="Treemap_Density" xml:space="preserve"><value>密度</value></data>
-  <data name="Treemap_Density_Desc" xml:space="preserve"><value>小さな項目をいくつまで描画してから、1 つの「312 ファイル」ボックスにまとめるか省略するか。「少なめ」は落ち着いた表示、「最大」は最も小さいものだけをまとめ、「すべて」はまとめません。ショートカット：G で「すべて」と元の設定を切り替えます。</value></data>
+  <data name="Treemap_Density_Desc" xml:space="preserve"><value>小さな項目をいくつまで描画してから、1 つの「312 ファイル」ボックスにまとめるか省略するか。「少なめ」は落ち着いた表示、「最大」は最も小さいものだけをまとめます。</value></data>
   <data name="Density_Sparse" xml:space="preserve"><value>少なめ</value></data>
   <data name="Density_Normal" xml:space="preserve"><value>標準</value></data>
   <data name="Density_Dense" xml:space="preserve"><value>多め</value></data>
@@ -748,7 +747,6 @@
   <data name="Treemap_ShowDates" xml:space="preserve"><value>日付を表示</value></data>
   <data name="Treemap_ShowCounts" xml:space="preserve"><value>ファイル数を表示</value></data>
   <data name="Group_FilesCount" xml:space="preserve"><value>{0:N0} ファイル</value></data>
-  <data name="Density_Everything" xml:space="preserve"><value>すべて（グループ化なし）</value></data>
   <data name="Status_Density" xml:space="preserve"><value>密度：{0}</value></data>
   <data name="SettingsTab_General" xml:space="preserve"><value>全般</value></data>
   <data name="SettingsTab_Appearance" xml:space="preserve"><value>外観</value></data>
@@ -979,7 +977,7 @@
   <data name="Palette_NoCustom" xml:space="preserve"><value>カスタムパレットはまだありません。「新しいパレット…」でエディターから作成できます。パレットフォルダーには JSON ファイルも置けます（設定 › 外観）。</value></data>
   <data name="Palette_SwitchesTheme" xml:space="preserve"><value>ここから選ぶと{0}テーマに切り替わります</value></data>
   <data name="Palette_CustomAbout" xml:space="preserve"><value>パレットフォルダーから · {0}</value></data>
-  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>グレーの上の落ち着いた色。既定</value></data>
+  <data name="PaletteAbout_Graphite" xml:space="preserve"><value>グレーの上の落ち着いた色</value></data>
   <data name="PaletteAbout_Ocean" xml:space="preserve"><value>青と青緑</value></data>
   <data name="PaletteAbout_Sunset" xml:space="preserve"><value>赤から金、プラムへ</value></data>
   <data name="PaletteAbout_Forest" xml:space="preserve"><value>緑、苔、樹皮</value></data>
@@ -989,8 +987,8 @@
   <data name="PaletteAbout_Twilight" xml:space="preserve"><value>藍、紫、少しのピンク</value></data>
   <data name="PaletteAbout_Copper" xml:space="preserve"><value>銅、真鍮、オリーブ、錆</value></data>
   <data name="PaletteAbout_Prism" xml:space="preserve"><value>スペクトルを全開で</value></data>
-  <data name="PaletteAbout_Monochrome" xml:space="preserve"><value>グレーにアンバーのアクセント</value></data>
-  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>全色相の淡い色。ライトの既定</value></data>
+  <data name="PaletteAbout_Canyon" xml:space="preserve"><value>赤い岩、セージ、ターコイズ、砂</value></data>
+  <data name="PaletteAbout_Pastel" xml:space="preserve"><value>全色相の淡い色</value></data>
   <data name="PaletteAbout_Paper" xml:space="preserve"><value>紙の上の褪せた色</value></data>
   <data name="PaletteAbout_Candy" xml:space="preserve"><value>甘く明るい</value></data>
   <data name="PaletteAbout_Nordic" xml:space="preserve"><value>Nord の色。霜とオーロラ</value></data>
@@ -1315,6 +1313,12 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Ach_NewestFirst" xml:space="preserve"><value>新しい順</value></data>
   <data name="Ach_StillOut" xml:space="preserve"><value>まだ見つかっていないもの</value></data>
   <data name="Ach_StillOutHint" xml:space="preserve"><value>クリックするとヒントが表示されます。最後の「{0}」を取ると、テーマ「{1}」が使えるようになります。</value></data>
+  <data name="AchGroup_BetweenScans" xml:space="preserve"><value>2 回のスキャンの間</value></data>
+  <data name="AchGroup_Scanning" xml:space="preserve"><value>スキャン</value></data>
+  <data name="AchGroup_Finds" xml:space="preserve"><value>スキャンで見つかるもの</value></data>
+  <data name="AchGroup_CleaningUp" xml:space="preserve"><value>片付け</value></data>
+  <data name="AchGroup_AroundTheApp" xml:space="preserve"><value>アプリのあちこち</value></data>
+  <data name="AchGroup_Last" xml:space="preserve"><value>最後のひとつ</value></data>
   <data name="Ach_NoneYet" xml:space="preserve"><value>まだありません。アプリを使っているうちに出てきます。</value></data>
   <data name="Ach_AllFound" xml:space="preserve"><value>もう見つけるものはありません。</value></data>
   <data name="Ach_HiddenHint" xml:space="preserve"><value>未解除。取り方は、取るまで秘密です。</value></data>
@@ -1518,7 +1522,7 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Scan_Stop" xml:space="preserve"><value>停止</value></data>
   <data name="Scan_StopTip" xml:space="preserve"><value>スキャンを停止してスタートページに戻ります。ここまで読み取った内容は破棄されます (Esc)</value></data>
   <data name="Settings_ScanCard" xml:space="preserve"><value>スキャンカード</value></data>
-  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>スキャン中に進行状況カードを置く位置。カード自体をマップの隅にドラッグすることもできます。</value></data>
+  <data name="Settings_ScanCard_Desc" xml:space="preserve"><value>スキャン中に進行状況カードを置く位置。カード自体をマップの隅や中央にドラッグすることもできます。</value></data>
   <data name="Settings_Minimap" xml:space="preserve"><value>ミニマップ</value></data>
   <data name="Settings_Minimap_Desc" xml:space="preserve"><value>拡大中に表示されます。マップの隅に、スキャン内の大きなフォルダーを簡略に描いた小さな画像と現在位置を示す枠を表示します。クリックまたはドラッグで移動できます。「端のマーカー」は、マップの端に細いバーを 2 本表示するだけで、何も隠しません。画像を右クリックすると隠せます。</value></data>
   <data name="Settings_MinimapLevels" xml:space="preserve"><value>ミニマップの階層</value></data>
@@ -1552,4 +1556,47 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>サポーター</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp は無料で、これからも無料です。次の方々が[サポーター キー](https://spacesharp.app/supporter/)で支援してくださいました:</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp は無料で、これからも無料です。[サポーター キー](https://spacesharp.app/supporter/)は感謝を伝える方法で、ここにお名前が載ります。</value></data>
+  <data name="Tip_LargestHere" xml:space="preserve"><value>ここにある {0:N0} ファイルの中で最大</value></data>
+  <data name="Tip_GrewSince" xml:space="preserve"><value>前回のスキャンから {0} 増加</value></data>
+  <data name="Tip_ShrankSince" xml:space="preserve"><value>前回のスキャンから {0} 減少</value></data>
+  <data name="Tip_UnchangedSince" xml:space="preserve"><value>前回のスキャンから変化なし</value></data>
+  <data name="Tip_HintZoom" xml:space="preserve"><value>ダブルクリックで拡大</value></data>
+  <data name="Tip_HintZoomFolder" xml:space="preserve"><value>ダブルクリックでフォルダーへズーム</value></data>
+  <data name="Tip_HintInspect" xml:space="preserve"><value>{0} で詳細</value></data>
+  <data name="Tip_HintMenu" xml:space="preserve"><value>右クリックでその他の操作</value></data>
+  <data name="Basket_Title" xml:space="preserve"><value>バスケット</value></data>
+  <data name="Basket_Summary" xml:space="preserve"><value>バスケットに {0} 件、{1} を解放</value></data>
+  <data name="Basket_Empty" xml:space="preserve"><value>バスケットは空です。マップからファイルやフォルダーをバスケットにドラッグするか、右クリックして「バスケットに追加」を選びます。ここで決めるまで何も削除されません。</value></data>
+  <data name="Basket_Add" xml:space="preserve"><value>バスケットに追加</value></data>
+  <data name="Basket_EmptyIt" xml:space="preserve"><value>バスケットを空にする</value></data>
+  <data name="Basket_Remove" xml:space="preserve"><value>バスケットから出す</value></data>
+  <data name="Basket_DropHint" xml:space="preserve"><value>バスケットにドロップして集める</value></data>
+  <data name="Basket_ReleaseHint" xml:space="preserve"><value>離すと追加</value></data>
+  <data name="Basket_Carry" xml:space="preserve"><value>{0:N0} 件選択 · {1}</value></data>
+  <data name="Basket_Added" xml:space="preserve"><value>バスケットに追加: {0:N0}</value></data>
+  <data name="Basket_AlreadyIn" xml:space="preserve"><value>すでにバスケットにあります</value></data>
+  <data name="Basket_LeftOut" xml:space="preserve"><value>システムに必要なため除外: {0}</value></data>
+  <data name="Basket_Protected" xml:space="preserve"><value>システムに必要なため削除できません</value></data>
+  <data name="Protect_Refused" xml:space="preserve"><value>システムに必要なため削除しませんでした: {0}</value></data>
+  <data name="Switch_NotScanned" xml:space="preserve"><value>未スキャン</value></data>
+  <data name="Switch_ScanNow" xml:space="preserve"><value>今すぐスキャン</value></data>
+  <data name="Switch_Scans" xml:space="preserve"><value>スキャン</value></data>
+  <data name="Switch_ScannedAgo" xml:space="preserve"><value>{0}にスキャン</value></data>
+  <data name="Switch_Showing" xml:space="preserve"><value>表示中</value></data>
+  <data name="Switch_ScansHint" xml:space="preserve"><value>クリックすると新しいタブで開きます。再スキャンは行いません。</value></data>
+  <data name="Switch_InTab" xml:space="preserve"><value>タブで開いています</value></data>
+  <data name="Tabs_New" xml:space="preserve"><value>新しいタブ</value></data>
+  <data name="Tabs_Close" xml:space="preserve"><value>タブを閉じる</value></data>
+  <data name="Tabs_Limit" xml:space="preserve"><value>{0} 件のスキャンを開いています。これが上限です。別のスキャンを開くには 1 つ閉じてください。</value></data>
+  <data name="Key_NextTab" xml:space="preserve"><value>次のタブ</value></data>
+  <data name="Settings_ScanAnimation" xml:space="preserve"><value>ファイルテーブルのスキャン中に動くボックス</value></data>
+  <data name="Settings_ScanAnimation_Desc" xml:space="preserve"><value>ファイルテーブルの読み取り中は描く地図がないため、代わりにシンプルなボックスが動きます。オフにすると、動かない点線模様の背景を表示します。</value></data>
+  <data name="Settings_VsCode" xml:space="preserve"><value>Visual Studio Code</value></data>
+  <data name="Settings_VsCodeExtension" xml:space="preserve"><value>VS Code で SpaceSharp を使う</value></data>
+  <data name="Settings_VsCodeExtension_Desc" xml:space="preserve"><value>保存したスキャンを VS Code 内に表として表示し、エクスプローラーのフォルダーメニューに「Scan in SpaceSharp」を追加します。拡張機能は SpaceSharp に同梱されており、何もダウンロードしません。</value></data>
+  <data name="VsCode_Install" xml:space="preserve"><value>拡張機能をインストール</value></data>
+  <data name="VsCode_Installed" xml:space="preserve"><value>インストール済み</value></data>
+  <data name="VsCode_NotFound" xml:space="preserve"><value>このコンピューターに Visual Studio Code が見つかりません。インストールするか、「code」コマンドが PATH にあることを確認して、もう一度お試しください。</value></data>
+  <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code が拡張機能をインストールできませんでした。</value></data>
+  <data name="VsCode_InstallAgain" xml:space="preserve"><value>もう一度インストール</value></data>
 </root>

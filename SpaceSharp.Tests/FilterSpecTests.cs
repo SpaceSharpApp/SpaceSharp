@@ -3,6 +3,7 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Tests;
 
+/// <summary>Reading a filter from what the user types, writing it back as text, and keeping typed conditions apart from ones set on the controls.</summary>
 public class FilterSpecTests
 {
     private const long KB = 1024, MB = KB * 1024, GB = MB * 1024;
@@ -190,6 +191,23 @@ public class FilterSpecTests
         spec.Retype(first, FilterSpec.Parse("over 500mb"));
         Assert.Empty(spec.Types);
         Assert.Equal(500 * MB, spec.MinBytes);
+    }
+
+    [Fact]
+    public void RetypingTakesBackEveryKindOfConditionNotOnlyTypeAndSize()
+    {
+        var spec = new FilterSpec();
+        FilterSpec first = FilterSpec.Parse("under 2GB older than 2 years newer than 30 days is:file");
+        spec.Retype(null, first);
+        Assert.Equal((2 * GB, 730, 30, ItemKind.Files), (spec.MaxBytes, spec.OlderThanDays, spec.NewerThanDays, spec.Kind));
+
+        spec.Retype(first, FilterSpec.Parse("report"));
+
+        Assert.Null(spec.MaxBytes);
+        Assert.Null(spec.OlderThanDays);
+        Assert.Null(spec.NewerThanDays);
+        Assert.Equal(ItemKind.Any, spec.Kind);
+        Assert.Equal(new[] { "report" }, spec.Words);
     }
 
     [Fact]

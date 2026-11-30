@@ -280,7 +280,7 @@ if ($doUpload) {
     # version is bumped for the next one. The change is left uncommitted, to go in with the release.
     $readmePath = Join-Path $root "README.md"
     $readme = [System.IO.File]::ReadAllText($readmePath)
-    $withBadge = $readme -replace '<a href="CHANGELOG.md">Version [0-9.]+</a>', "<a href=`"CHANGELOG.md`">Version $version</a>"
+    $withBadge = $readme -replace '<a href="CHANGELOG.md">Version [0-9A-Za-z.\-]+</a>', "<a href=`"CHANGELOG.md`">Version $version</a>"
     if ($withBadge -ne $readme) {
         [System.IO.File]::WriteAllText($readmePath, $withBadge, (New-Object System.Text.UTF8Encoding $false))
         $badgeMoved = $true

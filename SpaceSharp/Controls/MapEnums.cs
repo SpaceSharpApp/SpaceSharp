@@ -59,10 +59,9 @@ public enum MapDensity
     Normal,
     /// <summary>More boxes: a 2 px minimum side and groups only below 40% of the normal area.</summary>
     Dense,
-    /// <summary>Boxes down to 1 px, groups only below 12% of the normal area.</summary>
-    Maximum,
-    /// <summary>No grouping at all; every child with a positive size is laid out, down to 1 px.</summary>
-    Everything
+    /// <summary>Boxes down to 1 px, groups only below 12% of the normal area. The most the map draws: laying out every child of a
+    /// folder with a hundred thousand of them (the "Everything" option, until 3.0) only gave a field of dots.</summary>
+    Maximum
 }
 
 /// <summary>One box of the laid-out map: the node it shows and where it is drawn.</summary>

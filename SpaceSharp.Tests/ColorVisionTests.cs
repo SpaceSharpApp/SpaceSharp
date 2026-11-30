@@ -33,6 +33,58 @@ public class ColorVisionTests
         Assert.Equal(((byte)0xB8, (byte)0x5C, (byte)0x5C), ColorVision.Simulate(0xB8, 0x5C, 0x5C, ColorVisionMode.Off));
     }
 
+    /// <summary>What a viewer with the deficiency sees, for a red, a green and a blue of the Graphite palette.</summary>
+    /// <remarks>
+    /// The expected colors were worked out apart from the app: the published matrices for a full deficiency (Machado, Oliveira
+    /// and Fernandes, 2009) applied to the color in linear light and turned back into sRGB. So this checks the math, not only
+    /// that it has not changed.
+    /// </remarks>
+    /// <param name="color">The color as 0xRRGGBB.</param>
+    /// <param name="mode">The deficiency.</param>
+    /// <param name="seen">What the viewer sees, as 0xRRGGBB.</param>
+    [Theory]
+    [InlineData(0xB85C5C, ColorVisionMode.Protan, 0x716C5B)]
+    [InlineData(0xB85C5C, ColorVisionMode.Deutan, 0x877F5A)]
+    [InlineData(0xB85C5C, ColorVisionMode.Tritan, 0xC84F5D)]
+    [InlineData(0x5E9E6E, ColorVisionMode.Protan, 0x9F946B)]
+    [InlineData(0x5E9E6E, ColorVisionMode.Deutan, 0x958E71)]
+    [InlineData(0x5E9E6E, ColorVisionMode.Tritan, 0x539C91)]
+    [InlineData(0x4F7CAC, ColorVisionMode.Protan, 0x687EAE)]
+    [InlineData(0x4F7CAC, ColorVisionMode.Deutan, 0x5C75AB)]
+    [InlineData(0x4F7CAC, ColorVisionMode.Tritan, 0x18878D)]
+    public void SimulateShowsWhatTheViewerSees(int color, ColorVisionMode mode, int seen)
+    {
+        (byte red, byte green, byte blue) = ColorVision.Simulate((byte)(color >> 16), (byte)(color >> 8), (byte)color, mode);
+
+        Assert.Equal(seen, (red << 16) | (green << 8) | blue);
+    }
+
+    /// <summary>The adjustment moves a color only on the channels the viewer can still tell apart.</summary>
+    /// <remarks>For the two red-green deficiencies red is left as it is and green and blue carry what was lost; for the blue-yellow one blue is left and red and green carry it.</remarks>
+    /// <param name="mode">The deficiency.</param>
+    [Theory]
+    [InlineData(ColorVisionMode.Protan)]
+    [InlineData(ColorVisionMode.Deutan)]
+    [InlineData(ColorVisionMode.Tritan)]
+    public void TheAdjustmentKeepsOneChannelAndMovesTheOthers(ColorVisionMode mode)
+    {
+        foreach ((byte red, byte green, byte blue) in new[] { Graphite[0], Graphite[1], Graphite[2], Graphite[3] })
+        {
+            (byte Red, byte Green, byte Blue) adjusted = ColorVision.Adjust(red, green, blue, mode);
+
+            if (mode == ColorVisionMode.Tritan)
+            {
+                Assert.Equal(blue, adjusted.Blue);
+                Assert.True(adjusted.Red != red || adjusted.Green != green, $"{red:X2}{green:X2}{blue:X2} did not move");
+            }
+            else
+            {
+                Assert.Equal(red, adjusted.Red);
+                Assert.True(adjusted.Green != green || adjusted.Blue != blue, $"{red:X2}{green:X2}{blue:X2} did not move");
+            }
+        }
+    }
+
     [Theory]
     [InlineData(ColorVisionMode.Protan)]
     [InlineData(ColorVisionMode.Deutan)]

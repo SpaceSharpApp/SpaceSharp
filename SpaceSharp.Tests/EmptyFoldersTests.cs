@@ -89,10 +89,20 @@ public class EmptyFoldersTests
         TestTree.Finish(root);
 
         Assert.True(EmptyFolders.IsSafeByDefault(documents, onSystemDrive: true));
-        Assert.False(EmptyFolders.IsSafeByDefault(packages, onSystemDrive: true));
-        Assert.False(EmptyFolders.IsSafeByDefault(profileRoot, onSystemDrive: true));
+        Assert.False(EmptyFolders.IsSafeByDefault(packages, onSystemDrive: true));      // AppData belongs to programs
+        Assert.False(EmptyFolders.IsSafeByDefault(profileRoot, onSystemDrive: true));   // directly in the profile, not in one of the user's folders
         Assert.False(EmptyFolders.IsSafeByDefault(programs, onSystemDrive: true));
-        Assert.False(EmptyFolders.IsSafeByDefault(loose, onSystemDrive: true));
+        Assert.False(EmptyFolders.IsSafeByDefault(loose, onSystemDrive: true));         // anywhere else on the system drive
+    }
+
+    [Fact]
+    public void OnAnotherDriveEverythingOutsideProgramPlacesStartsTicked()
+    {
+        FsNode root = TestTree.Dir(@"D:\");
+        FsNode loose = TestTree.Dir("Empty", TestTree.Dir("Tools", root));
+        FsNode programs = TestTree.Dir("Empty", TestTree.Dir("Some App", TestTree.Dir("Program Files", root)));
+        TestTree.Finish(root);
+
         Assert.True(EmptyFolders.IsSafeByDefault(loose, onSystemDrive: false));
         Assert.False(EmptyFolders.IsSafeByDefault(programs, onSystemDrive: false));
     }
