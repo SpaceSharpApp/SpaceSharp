@@ -22,21 +22,25 @@
   <sub>Every file and folder is a box sized by the space it uses. Sample data.</sub>
 </p>
 
-Your drive is full and you do not know why. SpaceSharp reads it in seconds and draws it as one picture: folders are frames, files are boxes inside them, and the biggest boxes are where the space went. Zoom in, filter in plain words, see what changed since last time, and send what you do not need to the Recycle Bin without leaving the map.
+Your drive is full and you do not know why. SpaceSharp reads it in seconds and draws it as one picture: folders are frames, files are boxes inside them, and the biggest boxes are where the space went. Zoom in, filter in plain words, see what changed since last time, collect what you do not need in a basket, and send it to the Recycle Bin without leaving the map.
 
 One portable `.exe` or a self-updating installer. Free, open source, code-signed, and it sends nothing anywhere.
 
 ## What it does
 
 - **Scans a terabyte in seconds.** The NTFS file table is read directly; a parallel folder walk covers everything else, drawing the map while it runs.
-- **One map, two ways to draw it.** Classic (square boxes and a grid) or Modern (rounded cards with file icons and labels that shrink with the box); Physical sizing by bytes or Uniform, where every file in a folder is drawn the same. Twenty-four palettes, five shading looks, and an editor for your own colors.
+- **One map, two ways to draw it.** Classic (square boxes and a grid) or Modern (rounded cards with file icons and names that wrap to fit their box); Physical sizing by bytes or Uniform, where every file in a folder is drawn the same. Twenty-four palettes, five shading looks, and an editor for your own colors.
 - **Filters in plain words.** `videos over 1GB older than a year` dims everything else and keeps the layout. A drawer writes the same filter from tiles and scales.
+- **Keeps several scans open.** Each scan gets a tab with its own zoom, filter, comparison and view. While a scan is open, the side panel lists your saved scans, and a click opens another drive in a new tab without scanning it again.
+- **Collects before it deletes.** Drag files and folders from the map into the basket, look them over with each item's details, then move them to the Recycle Bin or delete them for good. Nothing happens until you say so.
+- **Will not delete what the system needs.** The Windows folder, the page and boot files, the registry and the folders that hold your programs and profile are refused everywhere something can be deleted. Anything in a program folder always asks first.
 - **Tells you what is safe to clear.** Insights lists the usual suspects with the space they hold, finds empty folders and duplicate files, and every row is a click back to the map.
 - **Lists the scan as a tree.** The Tree view is a table of folders that open in place, each line with its share of the folder it is in, its size, its file and folder counts and when it last changed; any column sorts, and a double-click goes back to the map.
 - **Shows the scan as a report.** Statistics lays out the files by size class, kind and age, the biggest extensions and the largest files and folders, SpaceMonger style; every figure opens the map filtered to it, and with a compared scan every figure carries its change.
-- **Remembers every scan.** Yesterday's map is one click away, and Changes lays two scans side by side, folder by folder.
-- **Cleans up without surprises.** Everything goes to the Recycle Bin and the map updates in place; anything touching Windows, program or app folders always asks first. Delete permanently reaches the folders Explorer cannot open.
+- **Remembers every scan.** Each scan is saved as a `.sharpmap` file, yesterday's map is one click away, and Changes lays two scans side by side, folder by folder.
 - **Exports a table.** Any folder, the largest files, the filter's matches or the changes, as CSV or TSV with the columns you pick, or straight to the clipboard.
+- **Opens in Visual Studio Code.** A bundled extension, installed from Settings, shows a saved scan as a table inside VS Code and adds "Scan in SpaceSharp" to a folder's menu.
+- **Adjusts to how you see.** Text size, a reading font, reduced motion, and a Color vision setting that adapts every palette for red-weak, green-weak or blue-weak vision.
 
 ## A tour
 
@@ -58,7 +62,7 @@ One portable `.exe` or a self-updating installer. Free, open source, code-signed
     <td align="center"><a href="docs/shot-settings.png"><img src="docs/shot-settings.png" alt="Settings, Treemap page"></a><br><sub><b>Settings.</b> Every change shows in the preview as you make it.</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="docs/shot-light.png"><img src="docs/shot-light.png" alt="The light theme, colored by file type"></a><br><sub><b>Light theme.</b> Colored by file type, with the Pastel palette.</sub></td>
+    <td align="center"><a href="docs/shot-light.png"><img src="docs/shot-light.png" alt="The light theme, colored by file type"></a><br><sub><b>Light theme.</b> Colored by file type, with the Earth palette.</sub></td>
     <td align="center"><a href="docs/shot-about.png"><img src="docs/shot-about.png" alt="The About window"></a><br><sub><b>About.</b> Version, update, credits, the keyboard map and the achievements.</sub></td>
   </tr>
 </table>
@@ -89,7 +93,7 @@ scoop install spacesharp/spacesharp
 - **No telemetry, no account, no network use** while scanning, filtering or cleaning. The app reads names, sizes, dates and attributes; it never opens file contents except in the duplicate finder, which you start yourself.
 - **Two requests, both optional:** the update check and What's new read the public release list on GitHub. The portable exe makes neither; the installed app's check can be switched off in Settings.
 - **Signed and checksummed.** Every file in a release is code-signed, so Windows shows a verified publisher, and `SHA256SUMS.txt` lets you check a download.
-- **Deleting is deliberate.** Everything goes to the Recycle Bin by default; anything that touches Windows, program or app folders always asks first, and Delete permanently warns that it cannot be undone.
+- **Deleting is deliberate.** Everything goes to the Recycle Bin by default, what the operating system needs cannot be deleted at all, anything in a program or app folder always asks first, and Delete permanently warns that it cannot be undone.
 
 Found a vulnerability? [SECURITY.md](SECURITY.md) explains private reporting and what the app does with your disk, so you can judge the risk yourself.
 
@@ -117,9 +121,9 @@ English, Norwegian Bokmål, Danish, Swedish, German, Dutch, French, Spanish, Ita
 
 1. **Click a drive.** Windows asks for administrator rights once, for the file table; without them, protected folders are skipped and marked.
 2. **Look at the big boxes.** Double-click to zoom in, Backspace to come back up, right-click for everything about an item.
-3. **Type what you are looking for.** Ctrl+F, then `videos over 1GB older than a year`. Ctrl+A selects the matches, Del sends them to the Recycle Bin.
+3. **Type what you are looking for.** Ctrl+F, then `videos over 1GB older than a year`. Ctrl+A selects the matches, Del sends them to the Recycle Bin, or drag them to the basket to decide later.
 
-Everything else is at [docs.spacesharp.app](https://docs.spacesharp.app/): [getting started](https://docs.spacesharp.app/getting-started), [reading the map](https://docs.spacesharp.app/reading-the-map), [the filter language](https://docs.spacesharp.app/the-filter), [Insights](https://docs.spacesharp.app/insights), [Changes](https://docs.spacesharp.app/changes), [cleaning up](https://docs.spacesharp.app/cleaning-up), [exporting](https://docs.spacesharp.app/exporting), [every setting](https://docs.spacesharp.app/settings-reference), [keyboard shortcuts](https://docs.spacesharp.app/keyboard-shortcuts), [the command line](https://docs.spacesharp.app/command-line), [privacy](https://docs.spacesharp.app/privacy-and-security) and the [FAQ](https://docs.spacesharp.app/faq).
+Everything else is at [docs.spacesharp.app](https://docs.spacesharp.app/): [getting started](https://docs.spacesharp.app/getting-started), [reading the map](https://docs.spacesharp.app/reading-the-map), [the filter language](https://docs.spacesharp.app/the-filter), [Insights](https://docs.spacesharp.app/insights), [Changes](https://docs.spacesharp.app/changes), [the Tree view](https://docs.spacesharp.app/tree), [Statistics](https://docs.spacesharp.app/statistics), [cleaning up](https://docs.spacesharp.app/cleaning-up), [the basket](https://docs.spacesharp.app/basket), [exporting](https://docs.spacesharp.app/exporting), [every setting](https://docs.spacesharp.app/settings-reference), [keyboard shortcuts](https://docs.spacesharp.app/keyboard-shortcuts), [the command line](https://docs.spacesharp.app/command-line), [privacy](https://docs.spacesharp.app/privacy-and-security) and the [FAQ](https://docs.spacesharp.app/faq).
 
 ## Building
 
@@ -130,7 +134,7 @@ dotnet run --project .\SpaceSharp\SpaceSharp.csproj
 dotnet test
 ```
 
-`SpaceSharp` is the app (Avalonia, drawn with Skia); `SpaceSharp.Core` is plain .NET (the tree, the layout, scanning, scan files, strings, settings). `SpaceSharp.Tests` covers what does not need a screen and runs on every push. How it all fits together, and where to add a palette, a file type or a translation, is in [DEVELOPING.md](DEVELOPING.md). The macOS and Linux packages are not published yet; the app builds and runs there from source.
+`SpaceSharp` is the app (Avalonia, drawn with Skia); `SpaceSharp.Core` is plain .NET (the tree, the layout, scanning, scan files, strings, settings). `SpaceSharp.Tests` covers what does not need a screen and runs on every push; [TESTS.md](TESTS.md) says what each test holds. How it all fits together, and where to add a palette, a file type or a translation, is in [DEVELOPING.md](DEVELOPING.md). The macOS and Linux packages are not published yet; the app builds and runs there from source.
 
 ## Known limitations
 
@@ -143,7 +147,7 @@ dotnet test
 
 [Report a bug](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=bug_report.yml) (About › Report a bug fills in your version and system), [suggest a feature](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=feature_request.yml), or read how to [contribute](CONTRIBUTING.md) code, palettes and translations. Accessibility notes are in [ACCESSIBILITY.md](ACCESSIBILITY.md); release notes in [CHANGELOG.md](CHANGELOG.md).
 
-Squarified treemaps by Bruls, Huizing and van Wijk (2000). Inspired by [SpaceMonger](https://www.stardock.com/products/spacemonger/). Built with [Avalonia UI](https://avaloniaui.net) and [SkiaSharp](https://github.com/mono/SkiaSharp) on .NET 10, in the [Inter](https://rsms.me/inter/) typeface, with [Velopack](https://velopack.io) for the installer and updates; icons are [Lucide](https://lucide.dev), the color-blind safe palette is Okabe and Ito's. Licenses for all of it are in [THIRD-PARTY.md](THIRD-PARTY.md).
+Squarified treemaps by Bruls, Huizing and van Wijk (2000). Inspired by [SpaceMonger](https://www.stardock.com/products/spacemonger/). Built with [Avalonia UI](https://avaloniaui.net) and [SkiaSharp](https://github.com/mono/SkiaSharp) on .NET 10, in the [Inter](https://rsms.me/inter/) typeface, with [Atkinson Hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) as the optional reading font and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) for the name, and with [Velopack](https://velopack.io) for the installer and updates; icons are [Lucide](https://lucide.dev). Licenses for all of it are in [THIRD-PARTY.md](THIRD-PARTY.md).
 
 SpaceSharp is free and complete, and stays that way. If you want to say thanks, the [Supporter edition](https://spacesharp.app/supporter/) is a one-time contribution of your choosing: you get a supporter key and, if you like, your name in the credits. It unlocks no feature.
 
