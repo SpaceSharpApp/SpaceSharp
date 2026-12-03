@@ -17,7 +17,7 @@ Everything SpaceSharp shows of itself, in the app, the installer, the README and
 | `docs/header.png` | The README header, 2560 x 720 (shown 800 wide) |
 | `docs/social-preview.png` | GitHub's social preview, 1280 x 640 |
 | `installer/logo.bmp` | The MSI's side picture, 494 x 312: the brand in the left 164 px, the rest white |
-| `installer/banner.bmp` | The MSI's top strip, 494 x 59: the brand at the right edge with the bar on the right, the rest white |
+| `installer/banner.bmp` | The MSI's top strip, 494 x 59: the mark on Graphite in the rightmost 82 px with the bar on the right, the rest white |
 | `.github/branding/ScanFile.svg`, `ScanFile.ico` | The saved-scan document icon (16, 20, 24, 32, 40, 48, 64, 96, 128, 256 px), registered for `.sharpmap` files |
 | `SpaceSharp/Assets/Fonts/BricolageGrotesque-ExtraBold.ttf` | The wordmark's typeface as the app bundles it |
 
@@ -27,10 +27,7 @@ The two installer files must be 24-bit BMP with no alpha and no compression; the
 
 | Use | Color |
 |---|---|
-| Amber: the bar, "Sharp", the mark's left face | `#F5B82E` |
-| The mark's top and right faces | `#FFD166`, `#C98E22` |
-| The mark on a light background: top, left, right | `#F5B82E`, `#DB9E1F`, `#A97615` |
-| The mark's interior: left wall, right wall, floor | `#30363D`, `#161B22`, `#21262D` |
+| Amber: the bar, "Sharp" | `#F5B82E` |
 | Graphite, the page | `#0D1117` |
 | Panel, control, stroke | `#161B22`, `#21262D`, `#30363D` |
 | Text, quiet text | `#E6EDF3`, `#8B949E` |
@@ -53,7 +50,7 @@ These are the only lines a brand surface carries, in this order and with this wo
 
 ## The surface
 
-Every brand surface is drawn the same way: a flat Graphite page (`#0D1117`), one amber bar (`#F5B82E`) along the left edge, the mark, the wordmark, the two lines and the signature map. There are no cards, borders, gradients or faceted backgrounds. The installer banner is the one mirrored surface: its brand block sits at the right edge with the bar on the right, and at 59 px high it carries the mark, the wordmark and the map without the two lines.
+Every brand surface is drawn the same way: a flat Graphite page (`#0D1117`), one amber bar (`#F5B82E`) along the left edge, the mark, the wordmark, the two lines and the signature map. There are no cards, borders or faceted backgrounds, and the page itself is never a gradient; the only gradients on a surface are the ones inside the mark. The installer banner is the one mirrored surface: its brand block sits at the right edge with the bar on the right, and it carries the mark alone. The block is 82 px wide and no wider, because the dialogs write their heading and description over the strip as far as 82% of its width (412 px of 494); anything drawn left of that covers the text. `installer/brand-msi.ps1` refuses to build an MSI with a banner that is not white in its left 412 px.
 
 ## The signature map
 
@@ -80,10 +77,24 @@ One map is used everywhere: 16 boxes on a grid 12 wide and 6 high, stretched to 
 
 ## The mark
 
-The mark is a hexagonal ring seen from above at an angle, with a cube standing on the floor of its well.
+The mark is a hexagonal ring seen from above at an angle, with a cube standing on the floor of its well. It is nine polygons on a 100 x 100 canvas, in three groups (`Ring`, `Well`, `Cube`), and each polygon is filled with one linear gradient of two colors. The light comes from the upper left: a face starts in its lighter color on the side toward the light and ends in the deeper one.
+
+| Face | From | To | On a light background |
+|---|---|---|---|
+| Ring, top | `#FFE08A` | `#FBC64C` | `#FBC64C` to `#F0B020` |
+| Ring, left | `#FBC546` | `#E5A31C` | `#E9AC2A` to `#D09310` |
+| Ring, right | `#D69C2B` | `#AC7614` | `#B7821C` to `#946608` |
+| Well, left wall | `#252B32` | `#3A424B` | the same |
+| Well, floor | `#2B323A` | `#1A1F25` | the same |
+| Well, right wall | `#0F1319` | `#1E242C` | the same |
+| Cube, top | `#FFE9A6` | `#FFCE5C` | `#FCCB58` to `#F2B426` |
+| Cube, left | `#FCCB4E` | `#EAAA20` | `#EBAE2C` to `#D49712` |
+| Cube, right | `#DBA02E` | `#B27C15` | `#BC861E` to `#996A0A` |
+
+The gradients are plain `linearGradient` elements in user space, with no filters, masks or blends, so the file opens and edits in Illustrator as it is.
 
 - Keep clear space of a quarter of the mark's width on every side.
-- Use the full drawing down to 32 px. Below that, use the simplified one from the icon's 16, 20 and 24 px frames: the well as one fill (`#161B22`) and the cube 1.2 times larger.
-- Do not recolor it. On light backgrounds use `mark-light.svg`; where only one color is possible use `mark-mono.svg`.
+- Use the full drawing down to 32 px. Below that, use the simplified one from the icon's 16, 20 and 24 px frames: the well as one fill (`#161B22`) and the cube 1.2 times larger, with the same gradients on the six amber faces.
+- Do not recolor it, and do not flatten it: every face keeps its gradient. On light backgrounds use `mark-light.svg`; where only one color is possible use `mark-mono.svg`.
 - Do not outline it, tilt it, or give it a shadow.
 - Do not set the name in another typeface.

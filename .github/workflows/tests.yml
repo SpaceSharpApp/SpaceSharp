@@ -6,10 +6,10 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', 'docs-src/**', '**.md', 'tools/**']
+    paths-ignore: ['docs/**', '**.md', 'tools/**']
   pull_request:
     branches: [main]
-    paths-ignore: ['docs/**', 'docs-src/**', '**.md', 'tools/**']
+    paths-ignore: ['docs/**', '**.md', 'tools/**']
   workflow_dispatch:
 
 permissions:

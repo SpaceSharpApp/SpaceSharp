@@ -2,6 +2,16 @@
 
 What changed in each SpaceSharp release from 2.9 on, newest first. Releases 2.0.0 through 2.8.0 are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md); the 1.x releases are on the [releases page](https://github.com/SpaceSharpApp/SpaceSharp/releases). A section marked unreleased is what the next version will say; the marker comes off when it ships, since the release script and the in-app What's new read the `## version` heading.
 
+## 3.0.1 (unreleased)
+
+### Changed
+
+The icon has more depth. It is the same hexagon and cube as before, but each face now runs from a lighter tone to a deeper one, as if lit from the upper left, where it used to be one flat color. The change is in the app icon, the saved-scan file icon, the installer and the pictures in the README.
+
+### Fixed
+
+In the MSI installer, the picture across the top of each page reached so far to the left that it covered the end of the text under the heading, such as "Please read the following license agreement carefully." The picture now keeps to the right edge and shows the mark alone, so the text is read in full.
+
 ## 3.0.0
 
 SpaceSharp 3.0 is about cleaning up with more care and working with more than one drive at a time. There is a basket for collecting what you mean to delete, the app now refuses to delete what the system needs, and several scans can be open side by side in tabs.

@@ -1,1 +1,0 @@
-These pages describe SpaceSharp **2.11.1**. Something wrong or missing? [Suggest a correction](Suggest-a-Correction). · [Changelog](https://github.com/SpaceSharpApp/SpaceSharp/blob/main/CHANGELOG.md) · [spacesharp.app](https://spacesharp.app/)

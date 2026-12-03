@@ -3,12 +3,13 @@
 # screen. The scenes are the WikiScenes list in SpaceSharp/MainWindow.Showcase.cs; the README's own scenes are rendered
 # too, since the docs show those pictures as well.
 #
-#   .\tools\screenshots_docs.ps1                          everything into docs-src\images
-#   .\tools\screenshots_docs.ps1 -Out C:\path\to\images   somewhere else
-#   .\tools\screenshots_docs.ps1 wiki-palettes,changes    just those
+#   .\tools\screenshots_docs.ps1 -Out C:\path\to\docs-src\images                         everything
+#   .\tools\screenshots_docs.ps1 wiki-palettes,changes -Out C:\path\to\docs-src\images   just those
+#
+# -Out is the images folder of the docs site's pages, which are kept outside this repository; it has to be given.
 #
 # Windows only (the capture is GDI). Run it on a monitor with room for a 1920 x 1080 window, and at least 1200 px tall for the Inspect scenes, where the window grows around the Inspect window; the screen's scaling decides
-# the pixel size of the PNGs. Afterwards commit docs-src\images.
+# the pixel size of the PNGs.
 #
 # Every scene is posed with the Accessibility settings at their defaults and without a supporter key, whatever this PC's
 # own settings are, so the pictures come out the same for everyone.
@@ -22,7 +23,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 $project = Join-Path $root "SpaceSharp\SpaceSharp.csproj"
-if ($Out -eq "") { $Out = Join-Path $root "docs-src\images" }
+if ($Out -eq "") { throw "Give the docs pages' images folder with -Out; they are kept outside this repository." }
 if (-not (Test-Path $Out)) { New-Item -ItemType Directory -Path $Out | Out-Null }
 
 # the file each scene becomes, as the docs pages reference them (README scenes keep the README's names)
@@ -63,4 +64,4 @@ foreach ($scene in $Scenes) {
     if ($proc) { $proc | Wait-Process -Timeout 60 }
     if (-not (Test-Path $target)) { Write-Warning "  nothing written for $scene" }
 }
-Write-Host "Done. Commit docs-src\images."
+Write-Host "Done. The pictures are in $Out."
