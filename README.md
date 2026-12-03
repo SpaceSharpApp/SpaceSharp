@@ -95,7 +95,7 @@ scoop install spacesharp/spacesharp
 - **Signed and checksummed.** Every file in a release is code-signed, so Windows shows a verified publisher, and `SHA256SUMS.txt` lets you check a download.
 - **Deleting is deliberate.** Everything goes to the Recycle Bin by default, what the operating system needs cannot be deleted at all, anything in a program or app folder always asks first, and Delete permanently warns that it cannot be undone.
 
-Found a vulnerability? [SECURITY.md](SECURITY.md) explains private reporting and what the app does with your disk, so you can judge the risk yourself.
+Found a vulnerability? [SECURITY.md](.github/SECURITY.md) explains private reporting and what the app does with your disk, so you can judge the risk yourself.
 
 ## How it compares
 
@@ -115,7 +115,7 @@ From each tool's own documentation; the fuller table is on [spacesharp.app](http
 
 ## Languages
 
-English, Norwegian Bokmål, Danish, Swedish, German, Dutch, French, Spanish, Italian, Portuguese, Polish, Russian, Ukrainian, Turkish, Japanese, Korean, Chinese (Simplified) and Arabic. English and Norwegian are written by hand; the other sixteen are machine translations marked as such in the app, and corrections from native speakers are welcome ([CONTRIBUTING.md](CONTRIBUTING.md)).
+English, Norwegian Bokmål, Danish, Swedish, German, Dutch, French, Spanish, Italian, Portuguese, Polish, Russian, Ukrainian, Turkish, Japanese, Korean, Chinese (Simplified) and Arabic. English and Norwegian are written by hand; the other sixteen are machine translations marked as such in the app, and corrections from native speakers are welcome ([CONTRIBUTING.md](.github/CONTRIBUTING.md)).
 
 ## The first minute
 
@@ -145,7 +145,7 @@ dotnet test
 
 ## Feedback, credits, license
 
-[Report a bug](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=bug_report.yml) (About › Report a bug fills in your version and system), [suggest a feature](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=feature_request.yml), or read how to [contribute](CONTRIBUTING.md) code, palettes and translations. Accessibility notes are in [ACCESSIBILITY.md](ACCESSIBILITY.md); release notes in [CHANGELOG.md](CHANGELOG.md).
+[Report a bug](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=bug_report.yml) (About › Report a bug fills in your version and system), [suggest a feature](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=feature_request.yml), or read how to [contribute](.github/CONTRIBUTING.md) code, palettes and translations. Accessibility notes are in [ACCESSIBILITY.md](ACCESSIBILITY.md); release notes in [CHANGELOG.md](CHANGELOG.md).
 
 Squarified treemaps by Bruls, Huizing and van Wijk (2000). Inspired by [SpaceMonger](https://www.stardock.com/products/spacemonger/). Built with [Avalonia UI](https://avaloniaui.net) and [SkiaSharp](https://github.com/mono/SkiaSharp) on .NET 10, in the [Inter](https://rsms.me/inter/) typeface, with [Atkinson Hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) as the optional reading font and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) for the name, and with [Velopack](https://velopack.io) for the installer and updates; icons are [Lucide](https://lucide.dev). Licenses for all of it are in [THIRD-PARTY.md](THIRD-PARTY.md).
 
