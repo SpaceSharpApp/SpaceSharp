@@ -11,6 +11,7 @@ installer/*.txt text eol=crlf
 # Text we know about (so a file with an odd byte is never mistaken for binary)
 *.cs text
 *.xaml text
+*.axaml text
 *.resx text
 *.csproj text
 *.pubxml text
@@ -57,13 +58,13 @@ CODEOWNERS text
 *.md diff=markdown
 
 # Hands off in merges: regenerate these instead of resolving them by hand
-SpaceSharp/Themes/Icons.xaml merge=binary
+SpaceSharp/Themes/Icons.axaml merge=binary
 docs/*.png merge=binary
 
-# GitHub language stats: count the app, not the landing page and the asset scripts
+# GitHub language stats: count the app, not the README's pictures and the build tools
 docs/** linguist-documentation
 tools/** linguist-vendored=false linguist-detectable=false
-SpaceSharp/Themes/Icons.xaml linguist-generated
+SpaceSharp/Themes/Icons.axaml linguist-generated
 
 # Brand sources: large binaries that change rarely, kept in LFS so clones stay light
 .github/branding/*.ai filter=lfs diff=lfs merge=lfs -text

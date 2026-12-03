@@ -5,6 +5,8 @@ updates:
     schedule:
       interval: monthly
     groups:
+      avalonia:
+        patterns: ['Avalonia*']
       test-packages:
         patterns: ['xunit*', 'Microsoft.NET.Test.Sdk']
   - package-ecosystem: github-actions

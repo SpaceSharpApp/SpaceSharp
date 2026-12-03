@@ -1,9 +1,6 @@
 # Blank issues stay allowed for questions and anything the two forms don't cover.
 blank_issues_enabled: true
 contact_links:
-  - name: Questions and ideas
-    url: https://github.com/SpaceSharpApp/SpaceSharp/issues/new/choose
-    about: Ask how something works, share a palette you made, or talk through a feature. Use the Feature request form, or a blank issue for anything else.
   - name: Website
     url: https://spacesharp.app/
     about: Downloads, screenshots, and the short answers to the usual questions.

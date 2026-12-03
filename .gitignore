@@ -13,6 +13,7 @@ Releases/
 TestResults/
 
 # Saved scans and exported data, in case they are dropped into the repo folder
+*.sharpmap
 *.sscan
 *.csv
 

@@ -3,14 +3,33 @@ name: Tests
 # Build and test only. This is the only workflow: it never publishes, packs or uploads anything built from SpaceSharp.
 # Releases are built and signed on the developer's PC with installer\release.ps1.
 
+# A change that touches only pictures, tools or Markdown does not run the tests, with two exceptions: TESTS.md is read
+# by TestsDocumentTests, and CHANGELOG.md is embedded in the app. The order matters: a later line overrides an earlier one.
 on:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '**.md', 'tools/**']
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!tools/**'
+      - '!**.md'
+      - 'TESTS.md'
+      - 'CHANGELOG.md'
   pull_request:
     branches: [main]
-    paths-ignore: ['docs/**', '**.md', 'tools/**']
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!tools/**'
+      - '!**.md'
+      - 'TESTS.md'
+      - 'CHANGELOG.md'
   workflow_dispatch:
+
+# A newer push to the same branch or pull request cancels the run it replaces.
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -20,6 +39,7 @@ jobs:
     name: Tests on Windows
     # Windows only until the Mac and Linux packages ship; then this becomes a matrix over the three desktops.
     runs-on: windows-latest
+    timeout-minutes: 20
 
     steps:
       - uses: actions/checkout@v5
