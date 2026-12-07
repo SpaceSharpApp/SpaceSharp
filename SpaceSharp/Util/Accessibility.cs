@@ -125,6 +125,12 @@ internal static class Accessibility
             }
             // Wrapped even at 100%, so a later change only sets the scale and never moves the content while it is in use.
             window.Content = null;
+            // The app's own title bar goes in with the content, so it is scaled with it.
+            if (WindowBar.IsUsed)
+            {
+                content = WindowBar.Wrap(window, content);
+                WindowBar.MakeRoom(window);
+            }
             applied.Host = new LayoutTransformControl { Child = content };
             window.Content = applied.Host;
         }

@@ -252,7 +252,7 @@ public sealed partial class InsightsPage
             return;
         }
         body.Children.Add(new Border { Height = 6 });
-        foreach (DuplicateGroup group in found.Groups.Take(6))
+        foreach (DuplicateGroup group in found.Groups.Take(ListLines))
         {
             var line = new DockPanel { Margin = new Thickness(0, 3, 0, 3) };
             var size = new TextBlock { Text = SizeFormatter.Format(group.Wasted), FontSize = FontSizes.Small, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };

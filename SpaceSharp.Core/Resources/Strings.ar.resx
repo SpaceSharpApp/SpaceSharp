@@ -67,8 +67,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>لديك أحدث إصدار</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>فشل التحديث</value></data>
   <data name="About_Version" xml:space="preserve"><value>الإصدار {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>تعذرت قراءة {0:N0} من المجلدات المحمية، لذا تنقص الخريطة محتوياتها.</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>تعذرت قراءة مجلد محمي واحد، لذا تنقص الخريطة محتوياته.</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>قبل {0} أيام</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>قبل {0} ساعات</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>قبل ساعة</value></data>
@@ -171,30 +169,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} مستخدم من {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>قرص محلي</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} من {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>شهر</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>سنة</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>سنتان</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 أشهر</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 سنوات</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 أشهر</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>أي حجم</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>أي وقت</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>الملفات والمجلدات</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>الملفات فقط</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>المجلدات فقط</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>أكبر من</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} ملف · {1} مطابق</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} ملف · {1}: {2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>الاسم</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>جزء من الاسم، أو نمط مثل *.iso</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>لا يوجد عامل تصفية: كل شيء معروض</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>لم يُعدَّل منذ</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>لا شيء مطابق: {0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>لا شيء مطابق</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>عوامل تصفية سريعة</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>إظهار</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>أصغر من</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>حجم كل ملف</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>آخر تغيير</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>من {0} إلى {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>أكثر من {0}</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>أقل من {0}</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>منذ {0} إلى {1}</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>منذ أكثر من {0}</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>خلال آخر {0}</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>إظهار {0} أنواع أخرى</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>إظهار أنواع أقل</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>الأكبر أولاً</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>اسحب مقبضًا لتحديد النطاق. بلوحة المفاتيح، يحرك السهمان الأيسر والأيمن المقبض الأدنى، ومع Shift المقبض الأعلى.</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ تعذرت قراءة بعض المحتوى</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> ({0} حجم الملف)</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} ملف</value></data>
@@ -232,7 +232,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>وضع الألوان التالي</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>فتح فحص محفوظ</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>التحريك أثناء التكبير</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>لوحة أكبر الملفات والمجلدات والأنواع</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>لوحة الأقراص والملاحظات</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>الإنجازات</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>إظهار المساحة الحرة أو إخفاؤها</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>نمط الخريطة الكلاسيكي أو الحديث</value></data>
@@ -287,11 +287,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Del</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>العمق</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>تجاهل</value></data>
   <data name="Main_Done" xml:space="preserve"><value>تم</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>نقر مزدوج</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>الأقراص</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>لوحة الأقراص وأكبر العناصر (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>لوحة الأقراص والملاحظات (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc يلغي أيضًا</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>كل ما لا يطابق يُعتَّم على الخريطة.</value></data>
@@ -307,6 +306,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>فحص</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>تثبيت وإعادة التشغيل</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>أكبر العناصر</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>ما تعرفه عن {0}</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>احتفاظ</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>يمكن حذفه</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>اسأل أولًا</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>اكتب ملاحظة على العنصر المحدد</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>حدّد مجلدًا أو ملفًا على الخريطة أولًا، ثم اكتب الملاحظة.</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · دُوّنت {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>غير موجود في هذا الفحص</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>ملاحظة على {0}</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>ما هذا، وهل يمكن حذفه؟</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>حفظ الملاحظة</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>ملاحظة…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>هذا معلَّم للاحتفاظ</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>على {0} ملاحظة تقول احتفاظ: "{1}" هل تريد حذفه على أي حال؟</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} معلَّم للاحتفاظ. هل تريد حذفه على أي حال؟</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>احذف على أي حال</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>ما الذي يجب أن يحدث له</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>السبب</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>يسأل مرتين قبل حذفه.</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>يمكن حذفه بأمان عندما تحتاج إلى المساحة.</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>تحقق منه أو اسأل أحدًا قبل حذفه.</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} من {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>تظهر في اللوحة الجانبية ويوضع لها علامة على الخريطة.</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>إزالة الملاحظة</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>ارسم خريطة قرص كامل في ثوانٍ</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>نقل إلى سلة المحذوفات</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>بلا تصفية</value></data>
@@ -318,7 +345,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>إعادة الفحص (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>إعادة فحص هذا المجلد</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>إغلاق الفحص</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>إعادة التشغيل كمسؤول</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>حفظ الفحص باسم…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>فحص مجلد</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>حدد كل ملف مطابق (Ctrl+A)، ثم Del لنقلها إلى سلة المحذوفات</value></data>
@@ -328,7 +354,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>إظهار في مستكشف الملفات</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>إظهار هذا النوع من الملفات فقط</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>إظهار الخريطة كاملة (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>يستطيع SpaceSharp قراءة جدول ملفات القرص مباشرة بدلًا من المرور على كل مجلد. يتطلب ذلك صلاحيات المسؤول، لذا يجب إعادة تشغيل التطبيق مرة واحدة. تُفحص المجلدات وأنظمة الملفات الأخرى بالطريقة العادية في كل الأحوال.</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>إيقاف المقارنة</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>السمة</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>المجلد الأعلى</value></data>
@@ -575,7 +600,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>استخدام أي لوحة ألوان في كلتا السمتين</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>إيقاف: اختيار لوحة مصممة للسمة الأخرى ينتقل إلى تلك السمة، فتجلب اللوحة الفاتحة السمة الفاتحة معها. تشغيل: تُستخدم اللوحة كما هي، لوحات فاتحة على السمة الداكنة ولوحات داكنة على الفاتحة.</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>فحص NTFS السريع</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>يقرأ جدول ملفات القرص مباشرة، فتُرسم خريطة القرص كاملًا في ثوانٍ بدلًا من دقائق. يطلب Windows إذن المسؤول مرة لكل فحص؛ أما التطبيق نفسه فيبقى كما هو. إن رفضت، يُجرى الفحص العادي ولا يُسأل مجددًا حتى يُعاد تشغيل SpaceSharp. أنظمة الملفات الأخرى والمجلدات المفردة تُفحص دائمًا بالطريقة العادية.</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>يقرأ جدول ملفات القرص مباشرةً، فيُرسم القرص كاملًا في ثوانٍ بدلًا من دقائق. أوقفه للمرور على المجلدات بدلًا من ذلك، وهو أبطأ لكنه يعمل بالطريقة نفسها على كل قرص. أنظمة الملفات الأخرى والمجلدات المفردة تستخدم الفحص العادي دائمًا.</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>عدّ الروابط الصلبة مرة واحدة</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>يقرأ عدد الروابط لكل ملف بحيث تُحسب البيانات ذات الأسماء المتعددة، مثل مجلد WinSxS في Windows، مرة واحدة. أبطأ على الأقراص الكبيرة.</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>تفاصيل عند التمرير</value></data>
@@ -645,6 +670,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}: {2:N0} ملف · {3}. F5 يعيد الفحص.</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>فُتح الفحص من</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>جارٍ فتح الفحص…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>جارٍ فتح {0}</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · فُحص {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} من {1:N0} ملف</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>بقي نحو {0:N0} ث</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>لا يُعاد فحص شيء. هذا يقرأ الخريطة المحفوظة.</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>انقر نقطة ممتلئة للمقارنة مع ذلك الفحص</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>جارٍ قراءة الفحص من {0}…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>أُجري الفحص السابق بطريقة مختلفة ({0} مقابل {1})، لذا لا تتم المقارنة. سيُقارَن الفحص التالي من النوع نفسه.</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>أُلغيت إعادة الفحص</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>أُعيد فحص {0} · {1:N0} ملف · {2}</value></data>
@@ -710,8 +742,7 @@
   <data name="Update_Title" xml:space="preserve"><value>يتوفر تحديث</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>يستغرق التثبيت نحو دقيقة ويعيد تشغيل SpaceSharp. تبقى إعداداتك وفحوصاتك المحفوظة.</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>ما الجديد</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>لديك {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} جاهز</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>الإصدار {0} جاهز</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>ذكّرني لاحقًا</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>ما الجديد في {0}</value></data>
   <data name="Update_Later" xml:space="preserve"><value>لاحقًا</value></data>
@@ -785,7 +816,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>تُفتح الفحوصات المحفوظة فورًا وتُقارن بالفحص الجديد.</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>فحص مجلد</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>فتح فحص محفوظ…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>أقراص كاملة في ثوانٍ بصلاحيات المسؤول.</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>{0} تم فحصها</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>{0} مستخدمة</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>من {0} على الأقراص المفحوصة</value></data>
@@ -817,7 +847,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>فحص {0} الآن</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>عمليات فحص</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>محركات أقراص كاملة في ثوانٍ</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>بصلاحيات المسؤول يقرأ SpaceSharp جدول ملفات NTFS بدلًا من المرور على كل مجلد.</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>الاحتفاظ بالفحوصات المحفوظة لمدة</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>تُحذف الحفظات التلقائية الأقدم من هذا عند بدء SpaceSharp. الفحوصات التي حفظتها كملفات بنفسك لا تُمس أبدًا.</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>الفحوص المحفوظة</value></data>
@@ -1014,7 +1043,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · الأكبر: {0} ({1})</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>{0} في أماكن يكون تفريغها آمنًا عادةً. لا يُحذف شيء حتى تقرر أنت.</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>لا شيء واضح للتفريغ.</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>لا Windows.old، ولا ذاكرات تخزين مؤقت كبيرة، ولا سلة محذوفات أو تنزيلات مرت عليها سنة. «أكبر العناصر» في اللوحة الجانبية هو المكان التالي للبحث.</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>لا Windows.old، ولا ذاكرات تخزين مؤقت كبيرة، ولا سلة محذوفات أو تنزيلات مرت عليها سنة.</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>أيضًا: {0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} لم يُمَس منذ أكثر من سنة. مرر فوق شهر لرؤيته على الخريطة، وانقر للتصفية.</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}: {1} في {2:N0} ملف</value></data>
@@ -1056,35 +1085,13 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Panel_BandTip" xml:space="preserve"><value>تصفية الخريطة إلى الملفات التي تغيرت آخر مرة {0}</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>إظهار عامل التصفية أو إخفاؤه (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>تصفية · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>النوع</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>الحجم</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>العمر</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>إظهار</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>جرّب</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>أي</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>أكبر من {0}</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>أصغر من {0}</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>لم يُمَس منذ {0}</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>خلال {0}</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>ملفات</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>مجلدات</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>الحصة من الفحص</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>الكل</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>شهر</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 أشهر</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 أشهر</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>سنة</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>سنتان</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 سنوات</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>{0} مختارة · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>لا شيء مختار: كل الأنواع</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>من {0} تم فحصها</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>مسح الكل</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>تخطيط عامل التصفية</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>درج فوق جانب الخريطة بعناصر تحكم كاملة (الافتراضي)، أو شريط تحت المسار بكبسولة لكل شرط. Ctrl+F يفتح أيًا منهما.</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>شريط تحت المسار</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>درج فوق الخريطة</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>اسم أو نمط، مثل *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>الخريطة</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>خريطة الفحص (B يبدّل بين العروض)</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>الشجرة</value></data>
@@ -1093,6 +1100,8 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Tree_ColShare" xml:space="preserve"><value>الحصة من المجلد الأصل</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>فتح المستوى الأول</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>يفتح مجلدات المستوى الأول. تُفتح المجلدات الأعمق واحدًا تلو الآخر</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>انقر للفرز. اسحب لنقل العمود، أو اسحب حافته لتغيير عرضه</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>إعادة تعيين الأعمدة</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>إغلاق الكل</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>{0:N0} مجلد · {1:N0} ملف · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>الرؤى</value></data>
@@ -1100,18 +1109,13 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Insights_Title" xml:space="preserve"><value>الرؤى</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>جارٍ الفحص… يظهر الملخص عند اكتماله.</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>تم فحص</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} ملف · {1:N0} مجلد · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>من جدول الملفات</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>المرور على المجلدات</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>متاح على {0}</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{0} من {1}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} مستخدم · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>المساحة المتاحة</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} أماكن · {1} محدد</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>لم يُمَس منذ سنة</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>{0} من الفحص · {1:N0} ملف</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>منذ آخر فحص</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · {1:N0} ملف جديد</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>لا يوجد فحص سابق</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>افحص مجددًا في يوم آخر لترى ما تغير</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0} تمثل {1} من الفحص، معظمها تحت {2}. ثم {3} بنسبة {4}.</value></data>
@@ -1124,9 +1128,7 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Insights_After" xml:space="preserve"><value>بعد</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} ممتلئ · {1} متاح</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>الجزء الكهرماني من الشريط العلوي هو ما تشغله الأماكن المحددة الآن؛ الشريط السفلي هو القرص بعد إزالتها.</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} لم يُمَس منذ أكثر من سنة · انقر شهرًا أو شريحة للتصفية</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>الأكبر، لم يُمَس منذ سنة أو أكثر</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>في أي مكان من الفحص</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>افحص هذا القرص مجددًا في يوم آخر وستعرض هذه البطاقة ما كبُر وصغُر وظهر بين الفحصين. يمكن أيضًا مقارنة فحص محفوظ من «ملف الفحص › مقارنة مع فحص محفوظ».</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>كبُر</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>صغُر</value></data>
@@ -1287,7 +1289,6 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Insights_Chars" xml:space="preserve"><value>{0:N0} حرفًا</value></data>
   <data name="Insights_CompareSaved" xml:space="preserve"><value>قارن مع فحص محفوظ…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} ملفات جديدة</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>يتم استلام الشجرة من مساعد المسؤول</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>هذا الإصدار</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>المساعدة والملاحظات</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>المشروع</value></data>
@@ -1295,10 +1296,6 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="About_BuildInstalled" xml:space="preserve"><value>مثبّت</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp مبني على عمل مفتوح</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>شكرًا للأشخاص الذين يقفون خلفه.</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>الخريطة</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>التخطيط هو خريطة الشجرة المربّعة من [Bruls وHuizing وvan Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf)، المنشورة عام 2000. فكرة عرض القرص كخريطة مأخوذة من [SpaceMonger](https://www.stardock.com/products/spacemonger/) لـ Sean Werkema، وخرائط الشجرة نفسها من Ben Shneiderman (1991).</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>البرمجيات</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>مكتوب بلغة C# على [.NET 10](https://dotnet.microsoft.com). الواجهة هي [Avalonia UI](https://avaloniaui.net)، مرسومة بواسطة [SkiaSharp](https://github.com/mono/SkiaSharp)، بخط [Inter](https://rsms.me/inter/) لـ Rasmus Andersson. الأيقونات من [Lucide](https://lucide.dev)، استمرارًا لـ Feather لـ Cole Bemis. برنامج التثبيت والتحديثات على Windows من [Velopack](https://velopack.io) لـ Caelan Sayler. جميعها بترخيص MIT، باستثناء Lucide (ISC) وInter (SIL Open Font License).</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>اللغات</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>الترجمة النرويجية من المؤلف نفسه؛ أما الترجمات الـ16 الأخرى فهي آلية ولا تزال بانتظار مراجعة متحدث أصلي. إذا بدا شيء خاطئًا بلغتك، [أخبرنا على GitHub](https://github.com/SpaceSharpApp/SpaceSharp/issues).</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>نصوص التراخيص كاملة</value></data>
@@ -1368,6 +1365,26 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Ach_Collector_Name" xml:space="preserve"><value>جامع</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>فُتحت كل الإنجازات الأخرى. لم يبقَ ما يُعثر عليه، وهذا هو مغزى التطبيق.</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>أُجريا بطريقتين مختلفتين ({0} مقابل {1}): تشمل الفروق ملفات لا تراها إلا طريقة واحدة.</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>الملخص</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>كل التغييرات</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} أكثر امتلاءً بمقدار {1} مقارنةً بـ {2}.</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} أقل امتلاءً بمقدار {1} مقارنةً بـ {2}.</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} بالحجم نفسه كما كان {1}.</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>دخل {0} وخرج {1}. الملفات التي لم تتغير: {2:N0}.</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>أين ذهبت المساحة</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>ما الذي خرج</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>لم يكبر شيء.</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>لم يخرج شيء.</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>و{0} أخرى في تغييرات أصغر.</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>{0:N0} جديد</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>{0:N0} كبر</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>{0:N0} اختفى</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>{0:N0} صغر</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>ملف جديد</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>كان {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>المساحة المستخدمة، فحصًا بعد فحص</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>يمتلئ هذا مع كل فحص. يوجد فحص واحد حتى الآن.</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>بهذه الوتيرة يمتلئ {0} خلال نحو {1:N0} يومًا.</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>داخل مجلد برنامج: {0:N0} منها، في Windows أو Program Files أو ProgramData أو AppData أو مجلد لعبة أو بناء. أي برنامج يحتاج إليها سيتوقف عن العمل حتى تُستعاد من سلة المحذوفات.</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>داخل مجلد برنامج: {0:N0} منها، في Windows أو Program Files أو ProgramData أو AppData أو مجلد لعبة أو بناء. أي برنامج يحتاج إليها سيتوقف عن العمل، ولا توجد سلة محذوفات لاستعادتها منها.</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>داخل مجلد برنامج: {0:N0} من النسخ المحددة، في Windows أو Program Files أو ProgramData أو AppData أو مجلد لعبة أو بناء. أي برنامج يحتاج إلى نسخته سيتوقف عن العمل. أبقِ عليها وحدد النسخ الموجودة في أماكن أخرى.</value></data>
@@ -1471,10 +1488,6 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Stats_Cleanup" xml:space="preserve"><value>المؤقتة وذاكرة التخزين</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>ما تحويه قائمة التنظيف في الرؤى</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>أكبر الملفات والمجلدات في النطاق. انقر على أحدها لعرضه على الخريطة.</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>ابحث لمعرفة تكلفة النسخ</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>قابل لإعادة الإنشاء</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>لم يُعثر على مشاريع</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules و‎.git ومخرجات البناء</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} ملف بحجم صفر</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>أنواع الملفات وأعمارها وأكبر الملفات والمجلدات موجودة في الإحصاءات.</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>فتح الإحصاءات</value></data>
@@ -1557,6 +1570,27 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>الداعمون</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp مجاني وسيبقى مجانيًا. ساهم هؤلاء الأشخاص عبر [مفتاح داعم](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp مجاني وسيبقى مجانيًا. [مفتاح الداعم](https://spacesharp.app/supporter/) طريقة لقول شكرًا، ويضع اسمك هنا.</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>مبني باستخدام</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>الخطوط</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>الفكرة</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>بيئة التشغيل التي يعمل عليها التطبيق</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>النوافذ والأزرار وكل ما تنقر عليه</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>يرسم الخريطة</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>برنامج التثبيت والتحديثات</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>الأيقونات</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>خط الواجهة</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>خط القراءة الاختياري، ضمن الإعدادات</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>يكتب اسم SpaceSharp</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>خرائط الشجرة</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>خرائط الشجرة المربّعة</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>تسلسل هرمي مرسوم كمربعات متداخلة</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>التخطيط الذي يبقي المربعات قريبة من الشكل المربع</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>قرص معروض كخريطة</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft، اعتمادًا على Skia من Google</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>مساهمو Lucide، استنادًا إلى Feather من Cole Bemis</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>تصغير</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>تكبير</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>استعادة</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>الأكبر بين {0:N0} ملف هنا</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>كبُر بمقدار {0} منذ آخر فحص</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>صغُر بمقدار {0} منذ آخر فحص</value></data>
@@ -1600,4 +1634,6 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="VsCode_NotFound" xml:space="preserve"><value>لم يُعثر على Visual Studio Code على هذا الحاسوب. ثبّته، أو تأكد من أن أمره «code» موجود في PATH، ثم حاول مجددًا.</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>تعذّر على Visual Studio Code تثبيت الإضافة.</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>تثبيت مرة أخرى</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>الإصدار {0} مثبت</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>التحديث إلى {0}</value></data>
 </root>

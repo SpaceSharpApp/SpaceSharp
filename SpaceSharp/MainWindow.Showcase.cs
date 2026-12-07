@@ -22,7 +22,7 @@ public partial class MainWindow
     public static readonly string[] WikiScenes =
     {
         "wiki-colorby-top", "wiki-colorby-type", "wiki-shading-sheen", "wiki-shading-edges", "wiki-shading-pillow", "wiki-shading-layers",
-        "wiki-shading-sidelight", "wiki-shading-off", "wiki-zoomed", "wiki-free-space", "wiki-physical", "wiki-classic", "wiki-rail", "wiki-filtered", "wiki-palette-picker",
+        "wiki-shading-sidelight", "wiki-shading-off", "wiki-zoomed", "wiki-free-space", "wiki-physical", "wiki-classic", "wiki-filtered", "wiki-palette-picker",
         "wiki-shortcuts", "wiki-changes-everything", "wiki-inspect-selection", "wiki-palettes", "wiki-palette-editor",
         "wiki-settings-general", "wiki-settings-behavior", "wiki-settings-appearance", "wiki-settings-text", "wiki-settings-map", "wiki-settings-scanning", "wiki-rtl",
         "wiki-achievements", "wiki-achievement-toast", "wiki-empty-folders", "wiki-duplicates", "wiki-export", "statistics", "tree",
@@ -143,7 +143,6 @@ public partial class MainWindow
         switch (scene)
         {
             case "drawer":
-                _settings.FilterLayout = "Drawer";
                 FilterBox.Text = "over 1GB";
                 ShowFilterFace();
                 break;
@@ -161,8 +160,8 @@ public partial class MainWindow
             case "changes":
                 ShowView(MainView.Changes);
                 await Settle();
-                // The biggest mover open, so the table shows a folder's inside too.
-                ChangesView.OpenFirstFolders(1);
+                // The summary, which is what the view opens with.
+                ChangesView.ShowSummary();
                 break;
             case "light":
                 _settings.Theme = "Light";
@@ -244,11 +243,6 @@ public partial class MainWindow
                 {
                     Treemap.FocusOn(dataFolder, animate: false);
                 }
-                break;
-            case "wiki-rail":
-                _settings.FilterLayout = "Rail";
-                ApplyFilterLayout();
-                FilterBox.Text = "videos over 500MB";
                 break;
             case "wiki-filtered":
                 FilterBox.Text = "older than 2 years is:file";
@@ -460,8 +454,6 @@ public partial class MainWindow
         DismissToast();
         FilterBox.Text = string.Empty;
         FilterDrawer.IsVisible = false;
-        _settings.FilterLayout = "Drawer";
-        ApplyFilterLayout();
         if (_settings.Theme != "Dark")
         {
             _settings.Theme = "Dark";
@@ -486,8 +478,7 @@ public partial class MainWindow
         _settings.Brightness = shadingDefaults.Brightness;
         _settings.LightX = shadingDefaults.LightX;
         _settings.LightY = shadingDefaults.LightY;
-        _listKind = TopListKind.Files;
-        MarkListKind();
+        _noteFilter = null;
         ApplySettings();
         ShowView(MainView.Map);
         Treemap.ClearSelection();

@@ -31,8 +31,13 @@ public sealed partial class ChangesPage
         FsNode root = Root!;
         SizeMeasure measure = Host.Measure;
         bool isComparing = ComparedScan is not null && root.HasBaseline;
-        _changesTable.IsVisible = isComparing;
+        _changesTable.IsVisible = isComparing && !_summaryMode;
+        _summaryView.IsVisible = isComparing && _summaryMode;
         _changesEmpty.IsVisible = !isComparing;
+        _tableTools.IsVisible = !_summaryMode;
+        _changesShowButton.IsVisible = !_summaryMode;
+        _summaryButton.Classes.Set("active", _summaryMode);
+        _everyButton.Classes.Set("active", !_summaryMode);
         if (!isComparing)
         {
             BuildChangesEmpty();
@@ -53,6 +58,10 @@ public sealed partial class ChangesPage
         _changesShrank.Text = Strings.Format("Changes_ShrankTotal", SizeFormatter.Format(totals.Shrank), totals.GoneFiles);
         _changesGrew.Text = Strings.Format("Changes_GrewTotal", SizeFormatter.Format(totals.Grew), totals.NewFiles);
         _changesBar.Child = TotalsBar(totals);
+        if (_summaryMode)
+        {
+            RefreshSummary(root, measure);
+        }
 
         string currentSignature = Host.CurrentSignature();
         bool madeDifferently = ComparedScan is not null && !MainWindow.Comparable(ComparedScan.Method, currentSignature);
@@ -227,10 +236,11 @@ public sealed partial class ChangesPage
         return (changed, unchanged);
     }
 
-    /// <summary>Drops the cached counts and the rows after a new scan or comparison; the next refresh rebuilds them.</summary>
+    /// <summary>Drops the cached counts, the summary and the rows after a new scan or comparison; the next refresh rebuilds them.</summary>
     internal void DropRows()
     {
         _changeCounts = null;
+        _summaryFor = null;
         _changeRows.Clear();
     }
 
@@ -285,6 +295,19 @@ public sealed partial class ChangesPage
                 previousItem.Click += (_, _) => Host.CompareWithFile(previousScanPath);
                 menu.Items.Add(previousItem);
             }
+        }
+
+        // The older scans still kept of this drive, newest first.
+        foreach (KeptScan kept in Host.KeptScans.Where(scan => !scan.Path.EndsWith(".prev" + ScanFile.Extension, StringComparison.OrdinalIgnoreCase)).Take(10))
+        {
+            if (ComparedScan is not null && Math.Abs((kept.ScannedUtc - ComparedScan.ScannedUtc).TotalSeconds) < 1.5)
+            {
+                continue;
+            }
+            string keptPath = kept.Path;
+            var keptItem = new MenuItem { Header = kept.ScannedUtc.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture) };
+            keptItem.Click += (_, _) => Host.CompareWithFile(keptPath);
+            menu.Items.Add(keptItem);
         }
 
         var pickSavedItem = new MenuItem { Header = Strings.Get("Main_CompareWithASaved") };

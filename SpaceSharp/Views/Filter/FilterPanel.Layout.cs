@@ -11,49 +11,26 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Views;
 
-/// <summary>The filter panel: which face shows, and where.</summary>
+/// <summary>The filter panel: when the drawer shows.</summary>
 internal sealed partial class FilterPanel
 {
-    /// <summary>Shows the rail or the drawer per the settings, building it on first use.</summary>
+    /// <summary>Builds the drawer on first use and brings it up to date.</summary>
     internal void ApplyLayout()
     {
-        if (DrawerLayout)
+        if (_drawerContent.Children.Count == 0)
         {
-            _rail.IsVisible = false;
-            if (_drawerContent.Children.Count == 0)
-            {
-                BuildDrawer();
-            }
-        }
-        else
-        {
-            _drawer.IsVisible = false;
-            _drawerParked = false;
-            if (_railContent.Children.Count == 0)
-            {
-                BuildRail();
-            }
-            _rail.IsVisible = AppSettings.Current.ShowFilterRail && Host.MapShowing;
+            BuildDrawer();
         }
         Sync();
     }
 
     /// <summary>
-    /// The filter works on the map, so its drawer or rail shows only there: leaving the map puts it away,
+    /// The filter works on the map, so its drawer shows only there: leaving the map puts it away,
     /// and coming back brings it out again if it was open. The filter itself stays applied either way.
     /// </summary>
     internal void KeepWithMap()
     {
         bool onMap = Host.MapShowing;
-        if (!DrawerLayout)
-        {
-            if (_railContent.Children.Count > 0)
-            {
-                _rail.IsVisible = onMap && AppSettings.Current.ShowFilterRail;
-            }
-            return;
-        }
-
         if (!onMap && _drawer.IsVisible)
         {
             _drawerParked = true;
@@ -67,7 +44,7 @@ internal sealed partial class FilterPanel
         }
     }
 
-    /// <summary>The Filter button: opens or closes the active face, going to the map first when another view is showing.</summary>
+    /// <summary>The Filter button: opens or closes the drawer, going to the map first when another view is showing.</summary>
     internal void Toggle()
     {
         if (!Host.MapShowing)
@@ -77,71 +54,38 @@ internal sealed partial class FilterPanel
             ShowFace();
             return;
         }
-        if (DrawerLayout)
+        bool opensDrawer = !_drawer.IsVisible;
+        _drawer.IsVisible = opensDrawer;
+        if (opensDrawer)
         {
-            bool opensDrawer = !_drawer.IsVisible;
-            _drawer.IsVisible = opensDrawer;
-            if (opensDrawer)
-            {
-                Sync();
-                _drawerName?.Focus();
-            }
-        }
-        else
-        {
-            AppSettings.Current.ShowFilterRail = !AppSettings.Current.ShowFilterRail;
-            _rail.IsVisible = AppSettings.Current.ShowFilterRail;
-            if (AppSettings.Current.ShowFilterRail)
-            {
-                _railName?.Focus();
-            }
+            _drawerName?.Focus();
         }
         Sync();
     }
 
-    /// <summary>Opens the active filter face and focuses its name box.</summary>
+    /// <summary>Opens the drawer and puts the cursor in its name box.</summary>
     internal void Focus()
     {
         if (!Host.MapShowing)
         {
             Host.ShowMap();
         }
-        if (DrawerLayout)
-        {
-            _drawer.IsVisible = true;
-            Sync();
-            _drawerName?.Focus();
-            _drawerName?.SelectAll();
-        }
-        else
-        {
-            if (!AppSettings.Current.ShowFilterRail)
-            {
-                AppSettings.Current.ShowFilterRail = true;
-                _rail.IsVisible = true;
-            }
-            _railName?.Focus();
-            _railName?.SelectAll();
-        }
+        _drawer.IsVisible = true;
+        Sync();
+        _drawerName?.Focus();
+        _drawerName?.SelectAll();
     }
 
-    /// <summary>Makes the active filter face visible without moving focus: the drawer directly, the rail through its toggle.</summary>
+    /// <summary>Opens the drawer without moving the focus.</summary>
     internal void ShowFace()
     {
-        if (DrawerLayout)
+        if (!Host.MapShowing)
         {
-            if (!Host.MapShowing)
-            {
-                _drawerParked = true;   // it comes out when the map does
-                return;
-            }
-            _drawer.IsVisible = true;
-            Sync();
+            _drawerParked = true;   // it comes out when the map does
+            return;
         }
-        else if (!AppSettings.Current.ShowFilterRail)
-        {
-            Toggle();
-        }
+        _drawer.IsVisible = true;
+        Sync();
     }
 
     /// <summary>Closes the drawer and hands the keyboard back to the map.</summary>
@@ -151,6 +95,6 @@ internal sealed partial class FilterPanel
         Host.FocusMap();
     }
 
-    /// <summary>True when a filter name box has keyboard focus.</summary>
-    internal bool HasFocus => _railName is { IsFocused: true } || _drawerName is { IsFocused: true };
+    /// <summary>True when the drawer's name box has keyboard focus.</summary>
+    internal bool HasFocus => _drawerName is { IsFocused: true };
 }

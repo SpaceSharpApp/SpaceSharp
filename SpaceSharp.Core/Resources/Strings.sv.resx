@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>Du har den senaste versionen</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>Uppdateringen misslyckades</value></data>
   <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>{0:N0} skyddade mappar kunde inte läsas, så deras innehåll saknas på kartan.</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>1 skyddad mapp kunde inte läsas, så dess innehåll saknas på kartan.</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>för {0} dagar sedan</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>för {0} timmar sedan</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>för en timme sedan</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} använt av {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Lokal disk</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} av {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 månad</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 år</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 år</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 månader</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 år</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 månader</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>Alla storlekar</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>När som helst</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>Filer och mappar</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>Endast filer</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>Endast mappar</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>Större än</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} filer · {1} matchar</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} filer · {1}: {2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>Namn</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>En del av namnet, eller ett mönster som *.iso</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>Inget filter: allt visas</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>Inte ändrad på</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>Inget matchar: {0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>Inget matchar</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>Snabbfilter</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>Visa</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>Mindre än</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>Typ</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>Storlek på varje fil</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>Senast ändrad</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>{0} till {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>Över {0}</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>Under {0}</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>{0} till {1} sedan</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>Mer än {0} sedan</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>Inom de senaste {0}</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>Visa {0} typer till</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>Visa färre typer</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>största först</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>Dra i ett handtag för att ange intervallet. Med tangentbordet flyttar Vänster och Höger det nedre handtaget, och Skift tillsammans med dem det övre.</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ visst innehåll kunde inte läsas</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> ({0} filstorlek)</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} filer</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>Nästa färgläge</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Öppna en sparad skanning</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>Panorera när du är inzoomad</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>Panelen med största filer, mappar och typer</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>Panelen med enheter och anteckningar</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>Prestationer</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>Visa eller dölj ledigt utrymme</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>Kartstil Klassisk eller Modern</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Delete</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>Djup</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>Stäng</value></data>
   <data name="Main_Done" xml:space="preserve"><value>Klar</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>Dubbelklick</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>Enheter</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Panelen med enheter och största objekt (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Panelen med enheter och anteckningar (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Retur</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc avbryter också</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>Allt som inte matchar tonas ned på kartan.</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>Granska</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>Installera och starta om</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>Största objekt</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Anteckningar</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>Vad du vet om {0}</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>Alla</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>Behåll</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>Kan tas bort</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>Fråga först</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Skriv en anteckning om det markerade objektet</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>Markera först en mapp eller fil på kartan och skriv sedan anteckningen.</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · antecknat {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>Finns inte i den här skanningen</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>Redigera</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>Anteckning om {0}</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>Vad är det här, och kan det tas bort?</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>Spara anteckning</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>Anteckning…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>Det här är märkt Behåll</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>{0} har en anteckning som säger Behåll: "{1}" Vill du ta bort ändå?</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} är märkt Behåll. Vill du ta bort ändå?</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>Ta bort ändå</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>Vad som ska hända med det</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>Varför</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>Frågar två gånger innan det tas bort.</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>Kan tryggt tas bort när du behöver utrymmet.</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>Undersök det, eller fråga någon, innan det tas bort.</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} av {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>Visas i sidopanelen och markeras på kartan.</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>Ta bort anteckning</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>Kartlägg en hel enhet på några sekunder</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>Flytta till Papperskorgen</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>Inget filter</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>Skanna om (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>Skanna om den här mappen</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>Stäng skanningen</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>Starta om som administratör</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>Spara skanning som…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>Skanna mapp</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>Markera alla matchande filer (Ctrl+A) och tryck sedan på Delete för att flytta dem till Papperskorgen</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>Visa i Utforskaren</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>Visa bara den här filtypen</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>Visa hela kartan (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>SpaceSharp kan läsa enhetens filtabell direkt i stället för att gå igenom varje mapp. Det kräver administratörsbehörighet, så appen måste startas om en gång. Mappar och andra filsystem skannas på vanligt sätt oavsett.</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>Sluta jämföra</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>Tema</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>Toppmapp</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>Använd vilken palett som helst i båda temana</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>Av: väljer du en palett gjord för det andra temat byts det till det temat, så en ljus palett tar med sig det ljusa temat. På: paletten används som den är, ljusa paletter i mörkt tema och mörka paletter i ljust.</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>Snabb NTFS-skanning</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Läser enhetens filtabell direkt, så att en hel enhet kartläggs på sekunder i stället för minuter. Windows ber om administratörsbehörighet en gång per skanning; själva appen förblir som den är. Säger du nej körs den vanliga skanningen, och du tillfrågas inte igen förrän SpaceSharp startas om. Andra filsystem och enskilda mappar använder alltid den vanliga skanningen.</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Läser enhetens filtabell direkt, så en hel enhet kartläggs på sekunder i stället för minuter. Stäng av det för att gå igenom mapparna i stället, vilket är långsammare men fungerar likadant på alla enheter. Andra filsystem och enskilda mappar använder alltid den vanliga sökningen.</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>Räkna hårda länkar en gång</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>Läser varje fils antal länkar så att data med flera namn, som Windows WinSxS-mapp, räknas en gång. Långsammare på stora enheter.</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>Information vid hovring</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}: {2:N0} filer · {3}. F5 skannar om.</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>Öppnade skanningen från</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>Öppnar skanningen…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>Öppnar {0}</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · skannad {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} av {1:N0} filer</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>Ungefär {0:N0} s kvar</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>Inget skannas om. Detta läser den sparade kartan.</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>Klicka på en fylld prick för att jämföra med den skanningen</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>Läser skanningen från {0}…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>Den förra skanningen gjordes på ett annat sätt ({0} mot {1}), så den jämförs inte. Nästa skanning av samma slag kommer att jämföras.</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>Omskanningen avbröts</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>Skannade om {0} · {1:N0} filer · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>Uppdatering tillgänglig</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>Installationen tar ungefär en minut och startar om SpaceSharp. Dina inställningar och sparade skanningar behålls.</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>Nyheter</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>Du har {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} är redo</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Version {0} är klar</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>Påminn mig senare</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>Nyheter i {0}</value></data>
   <data name="Update_Later" xml:space="preserve"><value>Senare</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>Sparade skanningar öppnas direkt och jämförs med den nya.</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>Skanna en mapp</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>Öppna en sparad skanning…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>Hela enheter på sekunder med administratörsbehörighet.</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>{0} skannat</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>{0} använt</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>av {0} på de skannade enheterna</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>Skanna {0} nu</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>skanningar</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>Hela enheter på några sekunder</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>Med administratörsrättigheter läser SpaceSharp NTFS-filtabellen i stället för att gå igenom varje mapp.</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>Behåll sparade skanningar i</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>Automatiskt sparade skanningar äldre än detta tas bort när SpaceSharp startar. Skanningar du själv har sparat som filer rörs aldrig.</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>Sparade skanningar</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · största: {0} ({1})</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>{0} på platser som vanligtvis är säkra att tömma. Inget tas bort förrän du säger till.</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>Inget uppenbart att rensa.</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Ingen Windows.old, inga stora cacheminnen, ingen Papperskorg eller Hämtade filer som samlat damm i ett år. Största objekt till vänster är nästa ställe att leta på.</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Ingen Windows.old, inga stora cacheminnen, ingen Papperskorg eller Hämtade filer som samlat damm i ett år.</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>Även: {0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} har inte rörts på över ett år. Hovra över en månad för att se den på kartan, klicka för att filtrera.</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}: {1} i {2:N0} filer</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Panel_BandTip" xml:space="preserve"><value>Filtrera kartan till filer senast ändrade {0}</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>Visa eller dölj filtret (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>Filter · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>Typ</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>Storlek</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>Ålder</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>Visa</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>Prova</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>alla</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>över {0}</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>under {0}</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>orörda {0}</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>inom {0}</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>filer</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>mappar</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>andel av skanningen</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>Alla</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1 mån</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 mån</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 mån</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1 år</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2 år</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 år</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>{0} valda · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>Inget valt: alla typer</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>av {0} skannat</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>Rensa alla</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>Filterlayout</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>En panel över kartans högra del med alla reglage (standard), eller en rad under sökvägen med en knapp per villkor. Ctrl+F öppnar båda.</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>Rad under sökvägen</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>Panel över kartan</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>Namn eller mönster, t.ex. *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>Karta</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>Kartan över skanningen (B växlar mellan vyerna)</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>Träd</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Tree_ColShare" xml:space="preserve"><value>Andel av överordnad mapp</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>Öppna första nivån</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>Öppnar mapparna på första nivån. Djupare mappar öppnas en i taget</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>Klicka för att sortera. Dra för att flytta kolumnen, eller dra i kanten för att ändra bredden</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>Återställ kolumner</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>Stäng alla</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>{0:N0} mappar · {1:N0} filer · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>Insikter</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Insights_Title" xml:space="preserve"><value>Insikter</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>Skannar… sammanfattningen visas när den är klar.</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>Skannat</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} filer · {1:N0} mappar · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>från filtabellen</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>mappgenomgång</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>Ledigt på {0}</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{0} av {1}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} använt · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>Ledigt utrymme</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} platser · {1} markerade</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>Orört i ett år</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>{0} av skanningen · {1:N0} filer</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>Sedan förra skanningen</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · {1:N0} nya filer</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>Ingen tidigare skanning</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>Skanna igen en annan dag för att se vad som ändrats</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0} utgör {1} av skanningen, mest under {2}. Sedan {3} på {4}.</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Insights_After" xml:space="preserve"><value>Efter</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} fullt · {1} ledigt</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>Den bärnstensfärgade delen av den övre stapeln är vad de förbockade platserna tar nu; den nedre stapeln är enheten utan dem.</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} orört i över ett år · klicka på en månad eller ett band för att filtrera</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>Största, orörda i ett år eller mer</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>var som helst i skanningen</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>Skanna den här enheten igen en annan dag så visar det här kortet vad som växte, krympte och tillkom däremellan. En sparad skanning kan också jämföras via Skanningsfil › Jämför med en sparad skanning.</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>Växte</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>Krympte</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Insights_CompareSaved" xml:space="preserve"><value>Jämför med en sparad skanning…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} nya filer</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>tar emot trädet från administratörshjälparen</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>Den här versionen</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>Hjälp och feedback</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>Projekt</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="About_BuildInstalled" xml:space="preserve"><value>Installerad</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp bygger på öppet arbete</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Tack till människorna bakom det.</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>Kartan</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>Layouten är den kvadrerade trädkartan från [Bruls, Huizing och van Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf), publicerad 2000. Idén att visa en disk som en karta kommer från [SpaceMonger](https://www.stardock.com/products/spacemonger/) av Sean Werkema, och trädkartor i sig från Ben Shneiderman (1991).</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>Programvara</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>Skrivet i C# på [.NET 10](https://dotnet.microsoft.com). Gränssnittet är [Avalonia UI](https://avaloniaui.net), ritat med [SkiaSharp](https://github.com/mono/SkiaSharp), i typsnittet [Inter](https://rsms.me/inter/) av Rasmus Andersson. Ikonerna kommer från [Lucide](https://lucide.dev), en fortsättning på Feather av Cole Bemis. Installationsprogrammet och uppdateringarna på Windows kommer från [Velopack](https://velopack.io) av Caelan Sayler. Allt är MIT-licensierat utom Lucide (ISC) och Inter (SIL Open Font License).</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>Språk</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>Norska är författarens egen; de 16 andra översättningarna är maskingjorda och väntar fortfarande på granskning av någon med språket som modersmål. Om något låter fel på ditt språk, [säg till på GitHub](https://github.com/SpaceSharpApp/SpaceSharp/issues).</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>Fullständiga licenstexter</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Ach_Collector_Name" xml:space="preserve"><value>Komplettist</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>Låste upp alla andra prestationer. Det finns inget mer att hitta, vilket är hela poängen med appen.</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>Gjorda på olika sätt ({0} mot {1}): skillnaderna omfattar filer som bara en metod ser.</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>Översikt</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>Alla ändringar</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} är {1} fullare än {2}.</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} är {1} tommare än {2}.</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} har samma storlek som {1}.</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>{0} kom in och {1} försvann. Oförändrade filer: {2:N0}.</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>Vart utrymmet tog vägen</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>Vad som försvann</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>Inget växte.</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>Inget försvann.</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>Och {0} till i mindre ändringar.</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>{0:N0} nya</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>{0:N0} växte</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>{0:N0} borta</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>{0:N0} krympte</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>Ny fil</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>Var {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>Använt utrymme, skanning för skanning</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>Detta fylls på allteftersom du skannar. Det finns en skanning hittills.</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>I den här takten är {0} full om ungefär {1:N0} dagar.</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>I en programmapp: {0:N0} av dem, i Windows, Program Files, ProgramData, AppData eller en spel- eller byggmapp. Ett program som behöver dem slutar fungera tills de läggs tillbaka från papperskorgen.</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>I en programmapp: {0:N0} av dem, i Windows, Program Files, ProgramData, AppData eller en spel- eller byggmapp. Ett program som behöver dem slutar fungera, och det finns ingen papperskorg att hämta dem från.</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>I en programmapp: {0:N0} av de markerade kopiorna, i Windows, Program Files, ProgramData, AppData eller en spel- eller byggmapp. Ett program som behöver sin kopia slutar fungera. Behåll dem och markera kopiorna på andra ställen.</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Stats_Cleanup" xml:space="preserve"><value>Temporära filer och cache</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>det som rensningslistan i Insikter innehåller</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>De största filerna och mapparna i området. Klicka på en för att se den på kartan.</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>sök för att se vad kopiorna kostar</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>Kan byggas om</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>inga projekt hittades</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules, .git och byggresultat</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} filer på noll byte</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>Filtyper, filålder och de största filerna och mapparna finns i Statistik.</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>Öppna Statistik</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Supportrar</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp är gratis och förblir gratis. De här personerna har bidragit med en [supporternyckel](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp är gratis och förblir gratis. En [supporternyckel](https://spacesharp.app/supporter/) är ett sätt att säga tack, och den lägger till ditt namn här.</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>Byggt med</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>Typsnitt</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>Idén</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>Körmiljön som appen körs på</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>Fönstren, knapparna och allt du klickar på</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>Ritar kartan</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>Installationen och uppdateringarna</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>Ikonerna</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>Typsnittet i gränssnittet</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>Det valfria lästypsnittet, under Inställningar</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>Sätter namnet SpaceSharp</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>Trädkartor</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>Kvadrerade trädkartor</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>En hierarki ritad som rutor i rutor</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>Layouten som håller rutorna nära kvadratiska</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>En disk visad som en karta</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft, på Skia från Google</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>Lucide-bidragsgivarna, efter Feather av Cole Bemis</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Minimera</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Maximera</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>Återställ</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>Störst av {0:N0} filer här</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>Växte {0} sedan förra skanningen</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>Krympte {0} sedan förra skanningen</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code hittades inte på den här datorn. Installera det, eller se till att kommandot ”code” finns i PATH, och försök igen.</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code kunde inte installera tillägget.</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Installera igen</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>Version {0} är installerad</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>Uppdatera till {0}</value></data>
 </root>

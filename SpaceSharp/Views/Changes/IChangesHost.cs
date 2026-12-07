@@ -39,6 +39,15 @@ internal interface IChangesHost
     /// <summary>The older scan the tree is compared with; null without one.</summary>
     ScanFileInfo? ComparedScan { get; }
 
+    /// <summary>How full the scanned drive or folder was at each scan made of it, oldest first; empty when none is kept.</summary>
+    IReadOnlyList<ScanPoint> History { get; }
+
+    /// <summary>The older scans of this drive or folder that are still kept whole, newest first, for comparing with from the timeline.</summary>
+    IReadOnlyList<KeptScan> KeptScans { get; }
+
+    /// <summary>When the scan on screen was made.</summary>
+    DateTime ScannedUtc { get; }
+
     /// <summary>File size or size on disk, as the map is set.</summary>
     SizeMeasure Measure { get; }
 
@@ -61,6 +70,11 @@ internal interface IChangesHost
     /// <summary>Compares with a scan file.</summary>
     /// <param name="scanFilePath">The file.</param>
     void CompareWithFile(string scanFilePath);
+
+    /// <summary>Compares with a scan file, for a caller that shows it is busy meanwhile.</summary>
+    /// <param name="scanFilePath">The file.</param>
+    /// <returns>Completes when the comparison is on screen, or was given up or failed.</returns>
+    Task CompareWithFileAsync(string scanFilePath);
 
     /// <summary>Ends the comparison.</summary>
     void StopComparing();

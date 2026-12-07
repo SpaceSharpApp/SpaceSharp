@@ -2,7 +2,7 @@
   "name": "spacesharp",
   "displayName": "SpaceSharp",
   "description": "Read SpaceSharp saved scans inside the editor, and scan a folder in SpaceSharp from the Explorer.",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "publisher": "ClearanceClarence",
   "license": "MIT",
   "icon": "icon.png",

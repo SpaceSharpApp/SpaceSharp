@@ -16,6 +16,7 @@ FILES = [
     ("package.json", "extension/package.json"),
     ("extension.js", "extension/extension.js"),
     ("scanfile.js", "extension/scanfile.js"),
+    ("notes.js", "extension/notes.js"),
     ("viewer.js", "extension/viewer.js"),
     ("viewer.css", "extension/viewer.css"),
     ("README.md", "extension/README.md"),

@@ -35,11 +35,11 @@ ICONS = {
     "Folder": "folder", "File": "file-text", "Selection": "square-check-big",
     # menu
     "Open": "file-output", "Properties": "file-sliders", "Copy": "copy", "Export": "file-output",
-    "Delete": "trash-2", "Reset": "rotate-ccw", "Add": "plus",
+    "Delete": "trash-2", "Reset": "rotate-ccw", "Add": "plus", "More": "ellipsis",
     # inspect
     "Warning": "triangle-alert", "Share": "chart-pie", "Composition": "layers", "Age": "clock-3",
     # about, update
-    "Sync": "refresh-ccw", "Notes": "file-text", "Keyboard": "keyboard", "Mouse": "mouse", "Bug": "bug", "Idea": "lightbulb",
+    "Sync": "refresh-ccw", "Notes": "file-text", "Note": "sticky-note", "Keyboard": "keyboard", "Mouse": "mouse", "Bug": "bug", "Idea": "lightbulb",
     "Globe": "globe", "Book": "book-open", "Heart": "heart", "External": "external-link", "ArrowRight": "arrow-right",
     # dialogs and control chrome
     "Question": "circle-help", "Error": "circle-x", "Search": "search", "Check": "check",

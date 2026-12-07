@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <sub><a href="CHANGELOG.md">Version 3.0.0</a> · MIT license · Windows 10 and 11 · 18 languages · No telemetry</sub>
+  <sub><a href="CHANGELOG.md">Version 3.1.0</a> · MIT license · Windows 10 and 11 · 18 languages · No telemetry</sub>
 </p>
 
 <p align="center">
@@ -35,9 +35,9 @@ One portable `.exe` or a self-updating installer. Free, open source, code-signed
 - **Collects before it deletes.** Drag files and folders from the map into the basket, look them over with each item's details, then move them to the Recycle Bin or delete them for good. Nothing happens until you say so.
 - **Will not delete what the system needs.** The Windows folder, the page and boot files, the registry and the folders that hold your programs and profile are refused everywhere something can be deleted. Anything in a program folder always asks first.
 - **Tells you what is safe to clear.** Insights lists the usual suspects with the space they hold, finds empty folders and duplicate files, and every row is a click back to the map.
-- **Lists the scan as a tree.** The Tree view is a table of folders that open in place, each line with its share of the folder it is in, its size, its file and folder counts and when it last changed; any column sorts, and a double-click goes back to the map.
+- **Lists the scan as a tree.** The Tree view is a table of folders that open in place, each line with its share of the folder it is in, its size, its file and folder counts and when it last changed; any column sorts, resizes and moves, a right-click has the same menu as the map, and a double-click goes back to the map.
 - **Shows the scan as a report.** Statistics lays out the files by size class, kind and age, the biggest extensions and the largest files and folders, SpaceMonger style; every figure opens the map filtered to it, and with a compared scan every figure carries its change.
-- **Remembers every scan.** Each scan is saved as a `.sharpmap` file, yesterday's map is one click away, and Changes lays two scans side by side, folder by folder.
+- **Remembers every scan.** Each scan is saved as a `.sharpmap` file, yesterday's map is one click away, and Changes says in one sentence how much fuller the drive got, names the folders responsible, and draws every scan on a timeline.
 - **Exports a table.** Any folder, the largest files, the filter's matches or the changes, as CSV or TSV with the columns you pick, or straight to the clipboard.
 - **Opens in Visual Studio Code.** A bundled extension, installed from Settings, shows a saved scan as a table inside VS Code and adds "Scan in SpaceSharp" to a folder's menu.
 - **Adjusts to how you see.** Text size, a reading font, reduced motion, and a Color vision setting that adapts every palette for red-weak, green-weak or blue-weak vision.
@@ -51,7 +51,7 @@ One portable `.exe` or a self-updating installer. Free, open source, code-signed
   </tr>
   <tr>
     <td align="center"><a href="docs/shot-filter.png"><img src="docs/shot-filter.png" alt="The filter drawer"></a><br><sub><b>Filter.</b> Pick types, set size and age, and the map dims to the matches.</sub></td>
-    <td align="center"><a href="docs/shot-changes.png"><img src="docs/shot-changes.png" alt="The Changes view"></a><br><sub><b>Changes.</b> Then, now and the difference, folder by folder.</sub></td>
+    <td align="center"><a href="docs/shot-changes.png"><img src="docs/shot-changes.png" alt="The Changes view"></a><br><sub><b>Changes.</b> How much fuller, where it went and what left.</sub></td>
   </tr>
   <tr>
     <td align="center"><a href="docs/shot-inspect.png"><img src="docs/shot-inspect.png" alt="The Inspect window"></a><br><sub><b>Inspect.</b> Where the space is, by type and by age.</sub></td>
@@ -86,7 +86,7 @@ scoop install spacesharp/spacesharp
 
 32-bit Windows gets the same three with **x86** in the name. SmartScreen may ask for **More info › Run anyway** while a new certificate earns its reputation.
 
-**Requirements:** Windows 10 or 11, 64-bit or 32-bit (Windows on ARM runs the x64 build through emulation). Nothing else to install: the .NET runtime ships inside every download. Administrator rights are asked for once, for the fast drive scan; without them the scan still runs and marks what it could not read.
+**Requirements:** Windows 10 or 11, 64-bit or 32-bit (Windows on ARM runs the x64 build through emulation). Nothing else to install: the .NET runtime ships inside every download. SpaceSharp starts as administrator, so Windows asks for permission as it opens; that is what lets it read a drive's file table. Say no and it still starts, and reads drives folder by folder.
 
 ## Privacy and security
 
@@ -119,7 +119,7 @@ English, Norwegian Bokmål, Danish, Swedish, German, Dutch, French, Spanish, Ita
 
 ## The first minute
 
-1. **Click a drive.** Windows asks for administrator rights once, for the file table; without them, protected folders are skipped and marked.
+1. **Click a drive.** An NTFS drive is read from its file table in seconds; anything else is walked folder by folder.
 2. **Look at the big boxes.** Double-click to zoom in, Backspace to come back up, right-click for everything about an item.
 3. **Type what you are looking for.** Ctrl+F, then `videos over 1GB older than a year`. Ctrl+A selects the matches, Del sends them to the Recycle Bin, or drag them to the basket to decide later.
 
@@ -127,7 +127,7 @@ Everything else is at [docs.spacesharp.app](https://docs.spacesharp.app/): [gett
 
 ## Building
 
-The [.NET 10 SDK](https://dotnet.microsoft.com/download) on Windows, macOS or Linux:
+The [.NET 11 SDK](https://dotnet.microsoft.com/download) on Windows, macOS or Linux:
 
 ```powershell
 dotnet run --project .\SpaceSharp\SpaceSharp.csproj
@@ -147,7 +147,7 @@ dotnet test
 
 [Report a bug](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=bug_report.yml) (About › Report a bug fills in your version and system), [suggest a feature](https://github.com/SpaceSharpApp/SpaceSharp/issues/new?template=feature_request.yml), or read how to [contribute](.github/CONTRIBUTING.md) code, palettes and translations. Accessibility notes are in [ACCESSIBILITY.md](ACCESSIBILITY.md); release notes in [CHANGELOG.md](CHANGELOG.md).
 
-Squarified treemaps by Bruls, Huizing and van Wijk (2000). Inspired by [SpaceMonger](https://www.stardock.com/products/spacemonger/). Built with [Avalonia UI](https://avaloniaui.net) and [SkiaSharp](https://github.com/mono/SkiaSharp) on .NET 10, in the [Inter](https://rsms.me/inter/) typeface, with [Atkinson Hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) as the optional reading font and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) for the name, and with [Velopack](https://velopack.io) for the installer and updates; icons are [Lucide](https://lucide.dev). Licenses for all of it are in [THIRD-PARTY.md](THIRD-PARTY.md).
+Squarified treemaps by Bruls, Huizing and van Wijk (2000). Inspired by [SpaceMonger](https://www.stardock.com/products/spacemonger/). Built with [Avalonia UI](https://avaloniaui.net) and [SkiaSharp](https://github.com/mono/SkiaSharp) on .NET 11, in the [Inter](https://rsms.me/inter/) typeface, with [Atkinson Hyperlegible](https://github.com/googlefonts/atkinson-hyperlegible) as the optional reading font and [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) for the name, and with [Velopack](https://velopack.io) for the installer and updates; icons are [Lucide](https://lucide.dev). Licenses for all of it are in [THIRD-PARTY.md](THIRD-PARTY.md).
 
 SpaceSharp is free and complete, and stays that way. If you want to say thanks, the [Supporter edition](https://spacesharp.app/supporter/) is a one-time contribution of your choosing: you get a supporter key and, if you like, your name in the credits. It unlocks no feature.
 

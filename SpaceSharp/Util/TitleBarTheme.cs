@@ -40,6 +40,8 @@ internal static class TitleBarTheme
             return;
         }
 
+        // The caption is the app's own (WindowBar); what is set below still colors the border Windows keeps around the window.
+        WindowBar.Prepare(window);
         window.Opened += (_, _) => Apply(window);
         window.ActualThemeVariantChanged += (_, _) => Apply(window);
     }

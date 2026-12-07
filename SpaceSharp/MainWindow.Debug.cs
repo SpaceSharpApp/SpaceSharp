@@ -75,7 +75,7 @@ public partial class MainWindow
     /// <summary>The scenes the audit walks: every screen and dialog that has words in it. The menu is a popup the audit cannot see; the palette sheet is a picture.</summary>
     private static readonly string[] AuditScenes =
     {
-        "start", "none", "wiki-colorby-type", "wiki-zoomed", "insights", "changes", "wiki-changes-everything", "drawer", "wiki-rail", "wiki-filtered",
+        "start", "none", "wiki-colorby-type", "wiki-zoomed", "insights", "changes", "wiki-changes-everything", "drawer", "wiki-filtered",
         "inspect", "wiki-inspect-selection", "settings", "wiki-settings-general", "wiki-settings-behavior", "wiki-settings-appearance",
         "wiki-settings-text", "wiki-settings-map", "wiki-settings-scanning", "wiki-shortcuts", "wiki-achievements", "wiki-empty-folders", "wiki-duplicates", "about", "update", "wiki-palette-editor", "light", "tabs", "wiki-tabs-folder"
     };

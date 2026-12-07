@@ -22,7 +22,7 @@ public static class CrashLog
     }
 
     /// <summary>One line with the version, runtime and OS.</summary>
-    /// <returns>"SpaceSharp 2.5.1 · .NET 10.0.x · Microsoft Windows 10.0.x (x64)" and the like, dot-separated.</returns>
+    /// <returns>"SpaceSharp 2.5.1 · .NET 11.0.x · Microsoft Windows 10.0.x (x64)" and the like, dot-separated.</returns>
     public static string SystemLine() =>
         $"SpaceSharp {AppInfo.Version} · {RuntimeInformation.FrameworkDescription} · {RuntimeInformation.OSDescription} ({RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant()})";
 

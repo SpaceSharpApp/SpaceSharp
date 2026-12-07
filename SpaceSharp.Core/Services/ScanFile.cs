@@ -28,9 +28,9 @@ public sealed record ScanFileInfo(string RootPath, DateTime ScannedUtc, string M
 /// <param name="Allocated">Its size on disk in bytes.</param>
 public sealed record ScanTopItem(string Name, bool IsDirectory, long Size, long Allocated);
 
-/// <summary>The automatic saves of one scan root: the current save and, when kept, the previous one.</summary>
+/// <summary>The automatic saves of one scan root: the current save, the previous one, and the older ones kept for the timeline.</summary>
 /// <param name="RootPath">The scanned drive root or folder.</param>
-/// <param name="ScannedUtc">When each save was scanned, newest first; one or two entries.</param>
+/// <param name="ScannedUtc">When each save was scanned, newest first: the current one, the previous one, and the older ones kept for the timeline.</param>
 /// <param name="Bytes">What the saves take on disk together.</param>
 public sealed record SavedScanGroup(string RootPath, List<DateTime> ScannedUtc, long Bytes);
 
@@ -204,6 +204,8 @@ public static class ScanFile
         {
             // An unreadable scans folder has nothing to prune.
         }
+        DropOrphanHistories();
+        ScanArchive.Prune(Folder, cutoff);
 
         return removed;
     }
@@ -227,6 +229,10 @@ public static class ScanFile
                     scannedUtc.Add(previous.ScannedUtc);
                 }
             }
+            // The older scans kept for the timeline belong to the same group.
+            List<KeptScan> older = ScanArchive.For(save.Path);
+            scannedUtc.AddRange(older.Select(scan => scan.ScannedUtc));
+            bytes += ScanArchive.BytesFor(save.Path);
             groups.Add(new SavedScanGroup(save.RootPath, scannedUtc, bytes));
         }
         return groups;
@@ -247,7 +253,26 @@ public static class ScanFile
         }
     }
 
-    /// <summary>Deletes every automatic save, ".prev" copies included.</summary>
+    /// <summary>Deletes the histories whose save is gone, so a drive that is no longer kept leaves no trace of how full it was.</summary>
+    private static void DropOrphanHistories()
+    {
+        try
+        {
+            foreach (string history in Directory.EnumerateFiles(Folder, "*" + ScanHistory.Extension).ToList())
+            {
+                if (!File.Exists(Path.ChangeExtension(history, Extension)))
+                {
+                    File.Delete(history);
+                }
+            }
+        }
+        catch (Exception ex) when (ex.IsFileSystemFailure())
+        {
+            // Left for the next prune.
+        }
+    }
+
+    /// <summary>Deletes every automatic save, with the ".prev" copies, the older scans and the histories.</summary>
     /// <returns>How many files were deleted and how many bytes they took; locked files are left and not counted.</returns>
     public static (int Files, long Bytes) DeleteAll()
     {
@@ -256,7 +281,8 @@ public static class ScanFile
         try
         {
             // ToList so deleting does not disturb the enumeration.
-            foreach (string file in Directory.EnumerateFiles(Folder, "*" + Extension).ToList())
+            // The histories go with the saves: they say how full each drive was, scan by scan.
+            foreach (string file in Directory.EnumerateFiles(Folder, "*" + Extension).Concat(Directory.EnumerateFiles(Folder, "*" + ScanHistory.Extension)).ToList())
             {
                 long length = FileLength(file);
                 try
@@ -275,8 +301,9 @@ public static class ScanFile
         {
             // An unreadable scans folder has nothing to delete.
         }
+        (int olderFiles, long olderBytes) = ScanArchive.DeleteAll(Folder);
 
-        return (removed, bytes);
+        return (removed + olderFiles, bytes + olderBytes);
     }
 
     /// <summary>The ".prev" copy that belongs to a save: the scan before it, kept as the comparison baseline.</summary>
@@ -285,7 +312,7 @@ public static class ScanFile
     public static string PreviousOf(string savePath) =>
         Path.ChangeExtension(savePath, ".prev" + (savePath.EndsWith(LegacyExtension, StringComparison.OrdinalIgnoreCase) ? LegacyExtension : Extension));
 
-    /// <summary>Deletes one save and the ".prev" copy that belongs to it.</summary>
+    /// <summary>Deletes one save, the ".prev" copy that belongs to it, the older scans kept of it, and the history of the same drive.</summary>
     /// <param name="savePath">The save's path; anything that is not a scan file is refused.</param>
     /// <returns>How many files were deleted, how many bytes they took, and how many were in use and left.</returns>
     public static (int Files, long Bytes, int Left) Delete(string savePath)
@@ -298,7 +325,8 @@ public static class ScanFile
             return (removed, bytes, left);
         }
 
-        foreach (string file in new[] { savePath, PreviousOf(savePath) })
+        // The history of the same drive goes with its save.
+        foreach (string file in new[] { savePath, PreviousOf(savePath), Path.ChangeExtension(savePath, ScanHistory.Extension) })
         {
             if (!File.Exists(file))
             {
@@ -317,8 +345,9 @@ public static class ScanFile
                 left++;
             }
         }
+        (int olderFiles, long olderBytes) = ScanArchive.DeleteFor(savePath);
 
-        return (removed, bytes, left);
+        return (removed + olderFiles, bytes + olderBytes, left);
     }
 
     /// <summary>What deleting a save would take off the disk.</summary>
@@ -328,7 +357,7 @@ public static class ScanFile
     {
         string previous = PreviousOf(savePath);
         bool hasPrevious = File.Exists(previous);
-        long bytes = FileLength(savePath) + (hasPrevious ? FileLength(previous) : 0);
+        long bytes = FileLength(savePath) + (hasPrevious ? FileLength(previous) : 0) + ScanArchive.BytesFor(savePath);
         return (bytes, hasPrevious ? Peek(previous)?.ScannedUtc : null);
     }
 
@@ -460,19 +489,34 @@ public static class ScanFile
     /// <summary>Loads a saved scan from disk.</summary>
     /// <param name="path">The saved scan; I/O errors propagate.</param>
     /// <param name="addFreeSpace">True appends a free-space node sized from the header when the saved scan was of a drive; false leaves the tree as scanned, which comparison needs.</param>
+    /// <param name="onFiles">Told how many files have been read so far, every few thousand and at the end, on the reading thread; null for no reports.</param>
+    /// <param name="cancel">Stops the read; an <see cref="OperationCanceledException"/> is thrown at the next report.</param>
     /// <returns>The rebuilt tree with every folder finished, and the header; throws InvalidDataException for a file that is not a scan or is from a newer version.</returns>
-    public static (FsNode Root, ScanFileInfo Info) Load(string path, bool addFreeSpace = true)
+    public static (FsNode Root, ScanFileInfo Info) Load(string path, bool addFreeSpace = true, Action<int>? onFiles = null, CancellationToken cancel = default)
     {
         using FileStream file = File.OpenRead(path);
-        return Read(file, path, addFreeSpace);
+        return Read(file, path, addFreeSpace, onFiles, cancel);
+    }
+
+    /// <summary>How many files are read between two progress reports.</summary>
+    private const int ReportEvery = 4096;
+
+    /// <summary>What a read carries along: the count so far, who to tell, and whether to stop.</summary>
+    private sealed class ReadState
+    {
+        public int Files;
+        public Action<int>? OnFiles;
+        public CancellationToken Cancel;
     }
 
     /// <summary>Reads a tree in the scan-file format from any stream.</summary>
     /// <param name="stream">Gzip data as written by <see cref="Write"/>; left open afterwards.</param>
     /// <param name="path">Recorded in the returned header as the file's location; not opened.</param>
     /// <param name="addFreeSpace">True appends a free-space node when the header's free bytes are positive.</param>
+    /// <param name="onFiles">Told how many files have been read so far, every few thousand and at the end; null for no reports.</param>
+    /// <param name="cancel">Stops the read; an <see cref="OperationCanceledException"/> is thrown at the next report.</param>
     /// <returns>The rebuilt tree and its header; throws InvalidDataException when the magic number or format version does not match.</returns>
-    public static (FsNode Root, ScanFileInfo Info) Read(Stream stream, string path, bool addFreeSpace = true)
+    public static (FsNode Root, ScanFileInfo Info) Read(Stream stream, string path, bool addFreeSpace = true, Action<int>? onFiles = null, CancellationToken cancel = default)
     {
         using var gzip = new GZipStream(stream, CompressionMode.Decompress, leaveOpen: true);
         using var reader = new BinaryReader(gzip, Encoding.UTF8, leaveOpen: true);
@@ -489,7 +533,9 @@ public static class ScanFile
 
         ScanFileInfo info = ReadHeader(reader, version, path);
         var root = new FsNode(info.RootPath, NodeKind.Directory, null);
-        ReadChildren(reader, root);
+        var state = new ReadState { OnFiles = onFiles, Cancel = cancel };
+        ReadChildren(reader, root, state);
+        onFiles?.Invoke(state.Files);
         root.FinishDirectory();
         if (addFreeSpace && info.FreeBytes > 0)
         {
@@ -531,7 +577,8 @@ public static class ScanFile
     /// <summary>Reads records into a folder until its end marker, recursing into subfolders and finishing each.</summary>
     /// <param name="reader">The gzip-backed reader positioned at the folder's first child record.</param>
     /// <param name="folder">The folder node the records belong to; its children are added in file order.</param>
-    private static void ReadChildren(BinaryReader reader, FsNode folder)
+    /// <param name="state">The read's count and its listener.</param>
+    private static void ReadChildren(BinaryReader reader, FsNode folder, ReadState state)
     {
         while (true)
         {
@@ -550,7 +597,7 @@ public static class ScanFile
                     AccessDenied = reader.ReadBoolean()
                 };
                 folder.Children.Add(directory);
-                ReadChildren(reader, directory);
+                ReadChildren(reader, directory, state);
                 directory.FinishDirectory();
             }
             else
@@ -569,6 +616,11 @@ public static class ScanFile
                     FileCount = 1,
                     LastWriteUtc = new DateTime(lastWriteTicks, DateTimeKind.Utc)
                 });
+                if (++state.Files % ReportEvery == 0)
+                {
+                    state.Cancel.ThrowIfCancellationRequested();
+                    state.OnFiles?.Invoke(state.Files);
+                }
             }
         }
     }

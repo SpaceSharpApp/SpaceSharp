@@ -120,11 +120,36 @@ public partial class MainWindow
         else
         {
             AddTipFacts(TipLines, node, measure);
+            AddTipNote(TipLines, node);
         }
         ShowTipHints(node);
 
         HoverTip.IsVisible = true;
         PlaceTooltip();
+    }
+
+    /// <summary>Adds the note the user wrote on an item: the note icon and the tag in the tag's color, then the words.</summary>
+    /// <param name="lines">The panel the line is added to.</param>
+    /// <param name="node">The node the card is about; nothing is added when it has no note.</param>
+    private void AddTipNote(Panel lines, FsNode node)
+    {
+        if (Notes.For(node.FullPath) is not { } note)
+        {
+            return;
+        }
+        var brush = new SolidColorBrush(TreemapControl.NoteColor(note.Tag));
+        string tag = Strings.Get(note.Tag switch
+        {
+            NoteTag.Keep => "Notes_Keep",
+            NoteTag.CanGo => "Notes_CanGo",
+            _ => "Notes_AskFirst"
+        });
+        if (note.Text.Length == 0)
+        {
+            TipLine(lines, TipGlyph("Note", brush), RichText.Colored(tag, brush));
+            return;
+        }
+        TipLine(lines, TipGlyph("Note", brush), RichText.Colored(tag, brush), RichText.Plain("  " + note.Text));
     }
 
     /// <summary>The icon beside the name: an amber folder, or a dim glyph for a file, a group of files or free space.</summary>

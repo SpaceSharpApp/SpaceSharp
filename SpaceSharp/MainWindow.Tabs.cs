@@ -98,7 +98,6 @@ public partial class MainWindow
     {
         _tab = tab;
         Treemap.ClearSelection();
-        AccessBar.IsVisible = false;
         if (tab.Root is not { } root)
         {
             // An empty tab is the start screen.

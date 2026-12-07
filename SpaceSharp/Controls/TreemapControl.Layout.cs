@@ -15,8 +15,9 @@ public sealed partial class TreemapControl
     private readonly Dictionary<FsNode, CachedChildLayout> _layoutCache = new();
 
     /// <summary>A folder's squarified children, stored once and stretched to the folder's box at any zoom.</summary>
-    /// <param name="Cutoff">How many children were laid out individually before grouping; -1 marks a group whose members are all too small
-    /// to show, so nothing is laid out.</param>
+    /// <param name="Cutoff">How many children the grouping rules asked to lay out individually; -1 marks a group whose members are all
+    /// too small to show, so nothing is laid out. Folding a thin strip of leftovers into the group can leave fewer with a box of
+    /// their own than this says.</param>
     /// <param name="Children">The nodes laid out, largest first, with the group node (if any) in its place by size; may differ from the
     /// folder's own children.</param>
     /// <param name="Normalized">One rectangle per entry of <paramref name="Children"/>, in 0..1 coordinates of the folder's content box;
@@ -291,6 +292,14 @@ public sealed partial class TreemapControl
                 // level on rounding luck.
                 double pixelsPerByte = content.Width * content.Height / Math.Max(1, folder.SizeFor(_measure));
                 cutoff = Grouping.Cutoff(allChildren, _measure, pixelsPerByte, Math.Max(VisibleArea, GroupMemberArea));
+
+                // A group that is itself a thin strip stays closed until there is room to read what is in it; opened, it would
+                // only be the slivers it was made to replace.
+                double thin = Math.Min(content.Width, content.Height);
+                if (thin < ThinGroupSide && Math.Max(content.Width, content.Height) >= thin * 3)
+                {
+                    cutoff = 0;
+                }
             }
             else
             {
@@ -336,37 +345,57 @@ public sealed partial class TreemapControl
             return cached;
         }
 
-        IReadOnlyList<FsNode> children = allChildren;
-        FsNode? group = null;
-        bool groupMatched = false;
-        if (cutoff < allChildren.Count)
+        // Leftovers the layout squeezes into one thin strip are folded into the group and laid out again, until no such strip is
+        // left; each round groups more, so it ends. A group's own members are already leftovers and are left as they fall.
+        var folded = new HashSet<FsNode>(ReferenceEqualityComparer.Instance);
+        IReadOnlyList<FsNode> children;
+        FsNode? group;
+        bool groupMatched;
+        Dictionary<FsNode, Rect> placed;
+        while (true)
         {
-            IReadOnlyList<FsNode>? grouped =
-                GroupSmallChildren(folder, allChildren, cutoff, out group, out groupMatched);
-            if (grouped is not null)
+            children = allChildren;
+            group = null;
+            groupMatched = false;
+            if (cutoff < allChildren.Count || folded.Count > 0)
             {
-                children = grouped;
+                IReadOnlyList<FsNode>? grouped =
+                    GroupSmallChildren(folder, allChildren, cutoff, folded, out group, out groupMatched);
+                if (grouped is not null)
+                {
+                    children = grouped;
+                }
+            }
+
+            // Squarify reports the rectangles in child order.
+            var contentBox = new LayoutRect(0, 0, content.Width, content.Height);
+            Func<FsNode, double> weight = Weights(children);
+            IReadOnlyList<FsNode> ordered = children;
+            if (_layout == MapLayout.Uniform)
+            {
+                // Equal files sort among the folders by their shared weight; the order stays stable within each kind.
+                ordered = children.OrderByDescending(weight).ToList();
+            }
+            var boxes = new Dictionary<FsNode, LayoutRect>(ReferenceEqualityComparer.Instance);
+            Squarify.Layout(ordered, contentBox, weight, (laid, box) => boxes[laid] = box, OrientationBias);
+
+            // Stored relative to the content box.
+            placed = new Dictionary<FsNode, Rect>(ReferenceEqualityComparer.Instance);
+            foreach (KeyValuePair<FsNode, LayoutRect> entry in boxes)
+            {
+                LayoutRect laidBox = entry.Value;
+                placed[entry.Key] = new Rect(laidBox.X / content.Width, laidBox.Y / content.Height,
+                    laidBox.Width / content.Width, laidBox.Height / content.Height);
+            }
+
+            if (folder.IsGroup || !FoldThinTail(ordered, boxes, group, folded))
+            {
+                break;
             }
         }
 
-        // Squarify reports the rectangles in child order; store them relative to the content box.
-        var normalized = new Rect[children.Count];
-        var contentBox = new LayoutRect(0, 0, content.Width, content.Height);
-        Func<FsNode, double> weight = Weights(children);
-        IReadOnlyList<FsNode> ordered = children;
-        if (_layout == MapLayout.Uniform)
-        {
-            // Equal files sort among the folders by their shared weight; the order stays stable within each kind.
-            ordered = children.OrderByDescending(weight).ToList();
-        }
-        var placed = new Dictionary<FsNode, Rect>(ReferenceEqualityComparer.Instance);
-        Squarify.Layout(ordered, contentBox, weight, (node, rect) =>
-        {
-            placed[node] = new Rect(rect.X / content.Width, rect.Y / content.Height,
-                rect.Width / content.Width, rect.Height / content.Height);
-        }, OrientationBias);
-
         // Children squarify did not place (zero size, or no room left) get an empty rectangle.
+        var normalized = new Rect[children.Count];
         for (int i = 0; i < children.Count; i++)
         {
             normalized[i] = placed.TryGetValue(children[i], out Rect rect) ? rect : Rects.Empty;
@@ -375,6 +404,50 @@ public sealed partial class TreemapControl
         cached = new CachedChildLayout(cutoff, children, normalized, group, groupMatched, aspect);
         _layoutCache[folder] = cached;
         return cached;
+    }
+
+    /// <summary>The narrowest a group's box may be, in pixels on screen, and still open when it is at least three times as long.</summary>
+    private const double ThinGroupSide = 96;
+
+    /// <summary>Looks for a thin strip of leftovers in a finished layout and marks what is in it to be grouped.</summary>
+    /// <param name="ordered">The nodes in the order they were laid out, largest share first, with the group (if any) among them.</param>
+    /// <param name="boxes">The rectangle squarify gave each of them, in pixels of the content box; a node without one got no box.</param>
+    /// <param name="group">The group standing in for the small children, or null.</param>
+    /// <param name="folded">The children grouped because they sat in such a strip; the strip's children are added.</param>
+    /// <returns>True when children were added to <paramref name="folded"/>, so the folder should be laid out again; false when there is
+    /// no strip to fold, or it holds free space or a part still being read, which are never grouped.</returns>
+    private static bool FoldThinTail(IReadOnlyList<FsNode> ordered, Dictionary<FsNode, LayoutRect> boxes, FsNode? group, HashSet<FsNode> folded)
+    {
+        var rects = new LayoutRect[ordered.Count];
+        for (int i = 0; i < ordered.Count; i++)
+        {
+            rects[i] = boxes.TryGetValue(ordered[i], out LayoutRect rect) ? rect : LayoutRect.Empty;
+        }
+
+        int start = Grouping.ThinTail(rects);
+        if (start < 0)
+        {
+            return false;
+        }
+
+        for (int i = start; i < ordered.Count; i++)
+        {
+            if (ordered[i].IsFreeSpace || StillReading(ordered[i]))
+            {
+                return false;
+            }
+        }
+
+        bool added = false;
+        for (int i = start; i < ordered.Count; i++)
+        {
+            // Only a child that has a box is in the strip; one without a size stays out of the group, as it always has.
+            if (!ReferenceEquals(ordered[i], group) && boxes.ContainsKey(ordered[i]))
+            {
+                added |= folded.Add(ordered[i]);
+            }
+        }
+        return added;
     }
 
     /// <summary>What decides each child's share of the area: its size, or in the Uniform layout its size for a folder and, for every file
@@ -429,10 +502,11 @@ public sealed partial class TreemapControl
         return Grouping.Cutoff(children, _measure, ReferenceArea / whole, GroupBelowArea);
     }
 
-    /// <summary>Replaces children from <paramref name="cutoff"/> on with one group node.</summary>
+    /// <summary>Replaces children from <paramref name="cutoff"/> on, and any child in <paramref name="folded"/>, with one group node.</summary>
     /// <param name="folder">The container being laid out; a group's members hang off the real folder above it so their paths stay right.</param>
     /// <param name="children">All children, largest first; the ones before <paramref name="cutoff"/> are kept as they are.</param>
-    /// <param name="cutoff">Index of the first child to group, 0 to Count - 1.</param>
+    /// <param name="cutoff">Index of the first child to group, 0 to Count.</param>
+    /// <param name="folded">Children before <paramref name="cutoff"/> that are grouped as well; may be empty.</param>
     /// <param name="group">The new group node, named "n files", "n folders" or "n items", sized as the sum of its members; null when no
     /// group was made.</param>
     /// <param name="groupMatched">True when a grouped child is in the current filter's matches, so the group box is not dimmed.</param>
@@ -442,6 +516,7 @@ public sealed partial class TreemapControl
         FsNode folder,
         IReadOnlyList<FsNode> children,
         int cutoff,
+        HashSet<FsNode> folded,
         out FsNode? group,
         out bool groupMatched)
     {
@@ -453,10 +528,10 @@ public sealed partial class TreemapControl
         int groupFileCount = 0;
         int memberCount = 0;
         int folderCount = 0;
-        for (int i = cutoff; i < children.Count; i++)
+        for (int i = 0; i < children.Count; i++)
         {
             FsNode child = children[i];
-            if (child.SizeFor(_measure) <= 0)
+            if ((i < cutoff && !folded.Contains(child)) || child.SizeFor(_measure) <= 0)
             {
                 continue;
             }
@@ -480,10 +555,11 @@ public sealed partial class TreemapControl
         string kind = folderCount == 0
             ? Strings.Get("Group_Files")
             : folderCount == memberCount ? Strings.Get("Group_Folders") : Strings.Get("Group_Items");
-        var members = new List<FsNode>(children.Count - cutoff);
-        for (int i = cutoff; i < children.Count; i++)
+        // In the folder's own order, so a group's members stay largest first.
+        var members = new List<FsNode>(memberCount);
+        for (int i = 0; i < children.Count; i++)
         {
-            if (children[i].SizeFor(_measure) > 0)
+            if ((i >= cutoff || folded.Contains(children[i])) && children[i].SizeFor(_measure) > 0)
             {
                 members.Add(children[i]);
             }
@@ -501,9 +577,9 @@ public sealed partial class TreemapControl
 
         if (_filterMatches is not null)
         {
-            for (int i = cutoff; i < children.Count; i++)
+            for (int i = 0; i < children.Count; i++)
             {
-                if (_filterMatches.Contains(children[i]))
+                if ((i >= cutoff || folded.Contains(children[i])) && _filterMatches.Contains(children[i]))
                 {
                     groupMatched = true;
                     break;
@@ -515,7 +591,10 @@ public sealed partial class TreemapControl
         var withGroup = new List<FsNode>(cutoff + 1);
         for (int i = 0; i < cutoff; i++)
         {
-            withGroup.Add(children[i]);
+            if (!folded.Contains(children[i]))
+            {
+                withGroup.Add(children[i]);
+            }
         }
         withGroup.Add(group);
         withGroup.Sort((left, right) => right.SizeFor(_measure).CompareTo(left.SizeFor(_measure)));

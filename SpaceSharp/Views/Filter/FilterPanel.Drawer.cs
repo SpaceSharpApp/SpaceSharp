@@ -12,39 +12,64 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Views;
 
-/// <summary>The filter panel: the drawer over the map.</summary>
+/// <summary>The filter panel: the drawer over the map. It shows the shape of the scan before anything is filtered: a small
+/// chart of its bytes by file size and one by file age, each with a range to pick on it, and the file types as a list, largest
+/// first, with a bar for each.</summary>
 internal sealed partial class FilterPanel
 {
-    /// <summary>Builds the drawer once: name box, type section, three scales, Show tiles, quick filters, and the footer's info and Select button.</summary>
+    /// <summary>How many types the list shows before "Show more"; a ticked type further down is shown as well.</summary>
+    private const int TypesShown = 8;
+    private const double TileGap = 4;
+    /// <summary>The widest size a row shows, to reserve room for: three digits, two decimals and the unit.</summary>
+    private const string WidestSizeText = "999.99 GB";
+
+    /// <summary>Builds the drawer once: name box, the size and age charts, the type list, the Show tiles, the quick filters, and
+    /// the footer's info and Select button.</summary>
     private void BuildDrawer()
     {
         StackPanel body = _drawerContent;
 
-        body.Children.Add(PanelHeading(Strings.Get("Filter_Name")));
         _drawerName = NameBox(Strings.Get("Filter_NamePlaceholder"), 30);
-        _drawerName.Margin = new Thickness(0, 6, 0, 10);
+        _drawerName.Margin = new Thickness(0, 0, 0, 14);
         body.Children.Add(_drawerName);
+
+        // Words under the size chart at every other edge, which is what fits; the age chart has room for all of its edges.
+        var sizeLabels = new List<(int Place, string Text)>();
+        for (int i = 0; i < FileSpreads.SizeEdges.Count; i += 2)
+        {
+            sizeLabels.Add((i + 1, SizeFormatter.Format(FileSpreads.SizeEdges[i])));
+        }
+        (_sizeBars, _sizeValue) = Chart(body, Strings.Get("Filter_SizeOfFile"), FileSpreads.SizeEdges.Count + 1, sizeLabels, (low, high) =>
+        {
+            (long? atLeast, long? below) = FileSpreads.Bounds(FileSpreads.SizeEdges, low, high);
+            WriteSpec(edited =>
+            {
+                edited.MinBytes = atLeast;
+                edited.MaxBytes = below;
+            });
+        });
+        var ageLabels = AgeLabels.Select((label, index) => (index + 1, label)).ToList();
+        (_ageBars, _ageValue) = Chart(body, Strings.Get("Filter_LastChanged"), FileSpreads.AgeEdges.Count + 1, ageLabels, (low, high) =>
+        {
+            (int? atLeast, int? below) = FileSpreads.Bounds(FileSpreads.AgeEdges, low, high);
+            WriteSpec(edited =>
+            {
+                edited.OlderThanDays = atLeast;
+                edited.NewerThanDays = below;
+            });
+        });
 
         BuildDrawerTypeSection(body);
 
-        (_drawerMin, _drawerMinValue) = Scale(body, Strings.Get("Filter_LargerThan"), SizeTicks.Select(tick => tick.Label), spanToEnd: true,
-            pickedIndex => WriteSpec(edited => edited.MinBytes = SizeTicks[pickedIndex].Bytes > 0 ? SizeTicks[pickedIndex].Bytes : null));
-        (_drawerMax, _drawerMaxValue) = Scale(body, Strings.Get("Filter_SmallerThan"), SizeTicks.Select(tick => tick.Label), spanToEnd: false,
-            pickedIndex => WriteSpec(edited => edited.MaxBytes = SizeTicks[pickedIndex].Bytes > 0 ? SizeTicks[pickedIndex].Bytes : null));
-        (_drawerAge, _drawerAgeValue) = Scale(body, Strings.Get("Filter_NotModifiedFor"), AgeTicks.Select(tick => tick.Label), spanToEnd: true,
-            pickedIndex => WriteSpec(edited => edited.OlderThanDays = AgeTicks[pickedIndex].Days > 0 ? AgeTicks[pickedIndex].Days : null));
-
         body.Children.Add(PanelHeading(Strings.Get("Filter_Show")));
         body.Children.Add(BuildDrawerKindTiles());
-
-        body.Children.Add(PanelHeading(Strings.Get("Filter_QuickFilters")));
-        body.Children.Add(BuildDrawerPresetTiles());
+        body.Children.Add(BuildPresetButton());
 
         _drawerInfo = new TextBlock
         {
             VerticalAlignment = VerticalAlignment.Center,
             FontWeight = FontWeight.SemiBold,
-            TextTrimming = TextTrimming.CharacterEllipsis,
+            TextWrapping = TextWrapping.Wrap,
             Classes = { "accent" }
         };
         _drawerSelect = new Button { Classes = { "primary" }, Content = Strings.Get("Main_SelectMatches"), Height = 30, IsEnabled = false };
@@ -54,86 +79,64 @@ internal sealed partial class FilterPanel
         _drawerFooter.Children.Add(_drawerInfo);
     }
 
-    /// <summary>The Type section: heading, the stacked share bar with its caption line, and one toggle tile per file type.</summary>
+    /// <summary>Adds a heading with a readout on the right, and under it a chart with a range to pick.</summary>
+    /// <param name="body">The panel the heading row and the chart are appended to.</param>
+    /// <param name="heading">The section heading.</param>
+    /// <param name="classes">How many bars the chart has.</param>
+    /// <param name="labels">The words under the chart, each at a place.</param>
+    /// <param name="onRange">Receives the two handles' places when the user moves one; not called when <see cref="SyncDrawer"/> moves them.</param>
+    /// <returns>The chart and its readout.</returns>
+    private (RangeBars Bars, TextBlock Value) Chart(Panel body, string heading, int classes, IReadOnlyList<(int Place, string Text)> labels, Action<int, int> onRange)
+    {
+        var valueText = new TextBlock { FontSize = FontSizes.Small, VerticalAlignment = VerticalAlignment.Bottom, Classes = { "dim" } };
+        body.Children.Add(HeadingRow(heading, valueText));
+
+        var bars = new RangeBars { BarCount = classes, Labels = labels, Margin = new Thickness(0, 8, 0, 14) };
+        bars.SetRange(0, classes);
+        bars.RangeChanged += (low, high) =>
+        {
+            if (!_syncingFilterUi)
+            {
+                onRange(low, high);
+            }
+        };
+        ToolTip.SetTip(bars, Strings.Get("Filter_RangeTip"));
+        body.Children.Add(bars);
+
+        return (bars, valueText);
+    }
+
+    /// <summary>The Type section: the heading, one row per file type, and the button that shows the rest of them.</summary>
     /// <param name="body">The drawer's content panel; the section's controls are appended to it in order.</param>
     private void BuildDrawerTypeSection(StackPanel body)
     {
-        var shareCaption = new TextBlock
-        {
-            Text = Strings.Get("Drawer_ShareOfScan"),
-            FontSize = FontSizes.Small,
-            VerticalAlignment = VerticalAlignment.Bottom,
-            Classes = { "dim" }
-        };
-        body.Children.Add(HeadingRow(Strings.Get("Filter_Type"), shareCaption));
+        var order = new TextBlock { Text = Strings.Get("Filter_LargestFirst"), FontSize = FontSizes.Small, VerticalAlignment = VerticalAlignment.Bottom, Classes = { "dim" } };
+        body.Children.Add(HeadingRow(Strings.Get("Filter_Type"), order));
 
-        _drawerStack = new Grid { Height = 10 };
-        _drawerStackBox = new Border
-        {
-            Child = _drawerStack,
-            Height = 10,
-            CornerRadius = new CornerRadius(3),
-            ClipToBounds = true,
-            Margin = new Thickness(0, 8, 0, 0),
-            Classes = { "track" }
-        };
-        body.Children.Add(_drawerStackBox);
-
-        _drawerStackLine = new DockPanel { Margin = new Thickness(0, 5, 0, 0) };
-        _drawerOfScan = new TextBlock { FontSize = FontSizes.Detail, Margin = new Thickness(12, 0, 0, 0), Classes = { "dim" } };
-        DockPanel.SetDock(_drawerOfScan, Dock.Right);
-        _drawerStackLine.Children.Add(_drawerOfScan);
-        _drawerPicked = new TextBlock { FontSize = FontSizes.Detail, TextWrapping = TextWrapping.Wrap, Classes = { "dim" } };
-        _drawerStackLine.Children.Add(_drawerPicked);
-        body.Children.Add(_drawerStackLine);
-
-        body.Children.Add(BuildDrawerTypeTiles());
-    }
-
-    /// <summary>The drawer's width in MainWindow.axaml, less its side margins: the room the tiles share.</summary>
-    private const double DrawerInnerWidth = 376;
-    private const double TileGap = 4;
-    /// <summary>The widest size a tile shows, to reserve room for: three digits, two decimals and the unit.</summary>
-    private const string WidestSizeText = "999.99 GB";
-
-    /// <summary>The type tiles, every one on a single line and all the same size: two to a row when every name fits half the width
-    /// beside its size, as in English, and one to a row in a language where any name does not. Nothing wraps and nothing is cut.</summary>
-    /// <returns>The grid of tiles.</returns>
-    private Grid BuildDrawerTypeTiles()
-    {
         FileCategory[] categories = Enum.GetValues<FileCategory>();
-        // What a tile holds beside its name and size: border, padding, the swatch with its margin, and the size's margin.
-        const double tileChrome = 2 + 18 + 9 + 7 + 8;
-        double halfWidth = (DrawerInnerWidth - TileGap) / 2;
-        double sizeWidth = TextWidth(WidestSizeText, FontSizes.Detail);
-        bool twoColumns = categories.All(category => TextWidth(Strings.Category(category), TileFontSize) + sizeWidth + tileChrome <= halfWidth);
-        int columns = twoColumns ? 2 : 1;
+        // One width for every name and one for every size, so the bars between them line up and nothing is cut.
+        double nameWidth = categories.Max(category => TextWidth(Strings.Category(category), FontSizes.Body)) + 2;
+        double sizeWidth = TextWidth(WidestSizeText, FontSizes.Detail) + 2;
+        _typeList = new StackPanel { Margin = new Thickness(0, 6, 0, 0) };
+        foreach (FileCategory category in categories)
+        {
+            _typeList.Children.Add(BuildDrawerTypeRow(category, nameWidth, sizeWidth));
+        }
+        body.Children.Add(_typeList);
 
-        var tiles = new Grid { ColumnSpacing = TileGap, RowSpacing = TileGap, Margin = new Thickness(0, 8, 0, 10) };
-        for (int column = 0; column < columns; column++)
+        _typesMore = new Button { Classes = { "link" }, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 12) };
+        _typesMore.Click += (_, _) =>
         {
-            tiles.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-        }
-        for (int row = 0; row < (categories.Length + columns - 1) / columns; row++)
-        {
-            tiles.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        }
-        for (int i = 0; i < categories.Length; i++)
-        {
-            ToggleButton tile = BuildDrawerTypeTile(categories[i]);
-            Grid.SetRow(tile, i / columns);
-            Grid.SetColumn(tile, i % columns);
-            tiles.Children.Add(tile);
-        }
-        return tiles;
+            _typesExpanded = !_typesExpanded;
+            Sync();
+        };
+        body.Children.Add(_typesMore);
     }
-
-    /// <summary>The tile style's font size, in Styles.axaml.</summary>
-    private const double TileFontSize = 12.5;
 
     /// <summary>How wide a text is in the drawer's font, on one line.</summary>
     /// <param name="text">The text.</param>
     /// <param name="fontSize">The size it is shown at.</param>
+    /// <returns>The width in pixels.</returns>
     private double TextWidth(string text, double fontSize)
     {
         var probe = new TextBlock { Text = text, FontSize = fontSize, FontFamily = TextElement.GetFontFamily(_drawerContent) };
@@ -141,45 +144,44 @@ internal sealed partial class FilterPanel
         return probe.DesiredSize.Width;
     }
 
-    /// <summary>One file-type tile: swatch, name and size; registered in <see cref="_drawerTypes"/> so sync can update it.</summary>
-    /// <param name="category">The file type the tile toggles in the spec.</param>
-    /// <returns>The tile; its size text starts empty and is filled by <see cref="SyncDrawer"/>.</returns>
-    private ToggleButton BuildDrawerTypeTile(FileCategory category)
+    /// <summary>One file type's row: a tick box whose label is the name, a bar for the type's share of the largest type, and
+    /// its size. The whole row ticks the box. Registered in <see cref="_drawerTypes"/> so sync can update it.</summary>
+    /// <param name="category">The file type the row toggles in the spec.</param>
+    /// <param name="nameWidth">The width every name gets.</param>
+    /// <param name="sizeWidth">The width every size gets.</param>
+    /// <returns>The row; its bar and size are filled by <see cref="SyncDrawer"/>.</returns>
+    private CheckBox BuildDrawerTypeRow(FileCategory category, double nameWidth, double sizeWidth)
     {
-        var content = new DockPanel();
-        var sizeText = new TextBlock
-        {
-            FontSize = FontSizes.Detail,
-            Margin = new Thickness(8, 0, 0, 0),
-            VerticalAlignment = VerticalAlignment.Center,
-            Classes = { "dim" }
-        };
-        DockPanel.SetDock(sizeText, Dock.Right);
-        content.Children.Add(sizeText);
-        var swatch = new Border
-        {
-            Width = 9,
-            Height = 9,
-            CornerRadius = new CornerRadius(2),
-            Background = CategoryBrush(category),
-            Margin = new Thickness(0, 0, 7, 0),
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        content.Children.Add(swatch);
-        content.Children.Add(new TextBlock { Text = Strings.Category(category), VerticalAlignment = VerticalAlignment.Center });
+        var name = new TextBlock { Text = Strings.Category(category), FontSize = FontSizes.Body, Width = nameWidth, VerticalAlignment = VerticalAlignment.Center };
+        var bar = new Border { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 10, 0) };
+        var sizeText = new TextBlock { FontSize = FontSizes.Detail, Width = sizeWidth, TextAlignment = TextAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Classes = { "dim" } };
 
-        var tile = new ToggleButton { Content = content, Classes = { "tile" }, Padding = new Thickness(9, 5) };
-        FileCategory capturedCategory = category;
-        tile.IsCheckedChanged += (_, _) =>
+        var line = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto") };
+        line.Children.Add(name);
+        Grid.SetColumn(bar, 1);
+        line.Children.Add(bar);
+        Grid.SetColumn(sizeText, 2);
+        line.Children.Add(sizeText);
+
+        var row = new CheckBox
         {
-            // Sync sets IsChecked itself; only a user toggle writes the spec.
+            Content = line,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+            MinHeight = 28,
+            Padding = new Thickness(8, 0, 0, 0)
+        };
+        FileCategory capturedCategory = category;
+        row.IsCheckedChanged += (_, _) =>
+        {
+            // Sync sets IsChecked itself; only a user's tick writes the spec.
             if (_syncingFilterUi)
             {
                 return;
             }
             WriteSpec(edited =>
             {
-                if (tile.IsChecked == true)
+                if (row.IsChecked == true)
                 {
                     edited.Types.Add(capturedCategory);
                 }
@@ -189,9 +191,9 @@ internal sealed partial class FilterPanel
                 }
             });
         };
-        _drawerTypes[category] = (tile, swatch, sizeText);
+        _drawerTypes[category] = (row, bar, sizeText);
 
-        return tile;
+        return row;
     }
 
     /// <summary>The Show tiles: "files and folders" across the top row, "files only" and "folders only" under it.</summary>
@@ -238,30 +240,29 @@ internal sealed partial class FilterPanel
         return kinds;
     }
 
-    /// <summary>The quick-filter tiles; each one replaces the filter text and springs back unchecked.</summary>
-    /// <returns>A wrap panel with one tile per entry of <see cref="Presets"/>, the filter syntax as its tooltip.</returns>
-    private WrapPanel BuildDrawerPresetTiles()
+    /// <summary>The quick filters, behind one button: each entry replaces the filter text.</summary>
+    /// <returns>The button; its menu has one entry per item of <see cref="Presets"/>, with the filter's own words beside the name.</returns>
+    private Button BuildPresetButton()
     {
-        var presets = new WrapPanel { ItemSpacing = TileGap, LineSpacing = TileGap, Margin = new Thickness(0, 6, 0, 0) };
-        foreach ((string? label, string? filterText) in Presets)
+        var menu = new MenuFlyout { Placement = PlacementMode.TopEdgeAlignedLeft };
+        foreach ((string label, string filterText) in Presets)
         {
-            var tile = new ToggleButton
-            {
-                Content = TileText("Filter", label),
-                Classes = { "tile" },
-                HorizontalAlignment = HorizontalAlignment.Left
-            };
-            ToolTip.SetTip(tile, filterText);
+            var item = new MenuItem { Header = label };
+            ToolTip.SetTip(item, filterText);
             string capturedFilterText = filterText;
-            tile.Click += (sender, _) =>
-            {
-                ((ToggleButton)sender!).IsChecked = false;
-                _box.Text = capturedFilterText;
-            };
-            presets.Children.Add(tile);
+            item.Click += (_, _) => _box.Text = capturedFilterText;
+            menu.Items.Add(item);
         }
 
-        return presets;
+        return new Button
+        {
+            Content = Icons.WithText("Filter", Strings.Get("Filter_QuickFilters"), 13),
+            Classes = { "tool" },
+            Height = 30,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Margin = new Thickness(0, 2, 0, 0),
+            Flyout = menu
+        };
     }
 
     /// <summary>A tile's content: an icon followed by wrapping text.</summary>
@@ -290,38 +291,5 @@ internal sealed partial class FilterPanel
         row.Children.Add(right);
         row.Children.Add(PanelHeading(heading));
         return row;
-    }
-
-    /// <summary>Adds a heading with a value readout on the right and a click-a-tick scale under it.</summary>
-    /// <param name="body">The panel the heading row and the scale are appended to.</param>
-    /// <param name="heading">The section heading text.</param>
-    /// <param name="labels">One label per tick, left to right; tick 0 is the "any" position.</param>
-    /// <param name="spanToEnd">True lights the scale from the selected tick to the right end (a lower bound); false lights from the left end to the tick (an upper bound).</param>
-    /// <param name="onPick">Receives the index of the tick nearest to a click, on the UI thread; it is not called when <see cref="SyncDrawer"/> moves the scale.</param>
-    /// <returns>The scale and its readout, for <see cref="SetScale"/> to update.</returns>
-    private (TickScale Scale, TextBlock Value) Scale(Panel body, string heading, IEnumerable<string> labels, bool spanToEnd, Action<int> onPick)
-    {
-        var valueText = new TextBlock { FontSize = FontSizes.Small, VerticalAlignment = VerticalAlignment.Bottom, Classes = { "dim" } };
-        body.Children.Add(HeadingRow(heading, valueText));
-
-        var scale = new TickScale { Labels = labels.ToList(), SpanToEnd = spanToEnd, Margin = new Thickness(0, 2, 0, 8) };
-        scale.Picked += onPick;
-        body.Children.Add(scale);
-
-        return (scale, valueText);
-    }
-
-    /// <summary>Moves a scale to a tick and colors its readout accent when a value is set, dim when it is "any".</summary>
-    /// <param name="scale">The scale to move; moving it does not raise its Picked event.</param>
-    /// <param name="valueText">The readout next to the scale's heading.</param>
-    /// <param name="tickIndex">The tick to select; -1 (no tick matches the bound) leaves nothing lit.</param>
-    /// <param name="text">The readout text, such as "1 GB" or "Any size".</param>
-    /// <param name="isSet">True when the spec has this bound; picks the accent color over the dim one.</param>
-    private static void SetScale(TickScale scale, TextBlock valueText, int tickIndex, string text, bool isSet)
-    {
-        scale.Selected = tickIndex;
-        valueText.Text = text;
-        valueText.Classes.Set("accent", isSet);
-        valueText.Classes.Set("dim", !isSet);
     }
 }

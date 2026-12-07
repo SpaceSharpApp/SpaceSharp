@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>Güncelsiniz</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>Güncelleştirme başarısız</value></data>
   <data name="About_Version" xml:space="preserve"><value>Sürüm {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>{0:N0} korumalı klasör okunamadı, bu yüzden haritada içerikleri eksik.</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>1 korumalı klasör okunamadı, bu yüzden haritada içeriği eksik.</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>{0} gün önce</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>{0} saat önce</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>bir saat önce</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{1} alanın {0} kadarı kullanılıyor · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Yerel Disk</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} / {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 ay</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 yıl</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 yıl</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 ay</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 yıl</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 ay</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>Herhangi bir boyut</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>Herhangi bir zaman</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>Dosyalar ve klasörler</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>Yalnızca dosyalar</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>Yalnızca klasörler</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>Şundan büyük</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} dosya · {1} eşleşme</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} dosya · {1}: {2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>Ad</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>Adın bir parçası veya *.iso gibi bir desen</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>Filtre yok: her şey gösteriliyor</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>Şu süredir değiştirilmemiş</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>Eşleşen yok: {0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>Eşleşen yok</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>Hızlı filtreler</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>Göster</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>Şundan küçük</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>Tür</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>Her dosyanın boyutu</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>Son değişiklik</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>{0} ile {1} arası</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>{0} üzeri</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>{0} altı</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>{0} ile {1} önce</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>{0} süreden daha önce</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>Son {0} içinde</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>{0} tür daha göster</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>Daha az tür göster</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>en büyükler önce</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>Aralığı ayarlamak için bir tutamacı sürükleyin. Klavyede Sol ve Sağ alt tutamacı, Shift ile birlikte üst tutamacı hareket ettirir.</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ bazı içerikler okunamadı</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> ({0} dosya boyutu)</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} dosya</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>Sonraki renk modu</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Kaydedilmiş bir tarama aç</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>Yakınlaştırılmışken kaydır</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>En büyük dosyalar, klasörler ve türler paneli</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>Sürücüler ve notlar paneli</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>Başarımlar</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>Boş alanı göster veya gizle</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>Klasik veya Modern harita stili</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Del</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>Derinlik</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>Kapat</value></data>
   <data name="Main_Done" xml:space="preserve"><value>Bitti</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>Çift tıklama</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>Sürücüler</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Sürücüler ve en büyük öğeler paneli (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Sürücüler ve notlar paneli (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc de iptal eder</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>Eşleşmeyen her şey haritada soluklaştırılır.</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>İncele</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>Yükle ve yeniden başlat</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>En büyük öğeler</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Notlar</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>{0} hakkında bildikleriniz</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>Sakla</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>Silinebilir</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>Önce sor</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Seçili öğeye not yaz</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>Önce haritada bir klasör veya dosya seçin, sonra notu yazın.</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · not tarihi {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>Bu taramada yok</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>{0} için not</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>Bu nedir ve silinebilir mi?</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>Notu kaydet</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>Not…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>Bu, Sakla olarak işaretli</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>{0} için Sakla notu var: "{1}" Yine de silinsin mi?</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} Sakla olarak işaretli. Yine de silinsin mi?</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>Yine de sil</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>Buna ne olmalı</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>Neden</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>Silinmeden önce iki kez sorar.</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>Yere ihtiyacınız olduğunda güvenle kaldırılabilir.</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>Kaldırmadan önce inceleyin veya birine sorun.</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>Yan panelde gösterilir ve haritada işaretlenir.</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>Notu kaldır</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>Bir sürücünün tamamını saniyeler içinde haritalayın</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>Geri Dönüşüm Kutusu'na taşı</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>Filtre yok</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>Yeniden tara (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>Bu klasörü yeniden tara</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>Taramayı kapat</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>Yönetici olarak yeniden başlat</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>Taramayı farklı kaydet…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>Klasörü tara</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>Eşleşen her dosyayı seçin (Ctrl+A), sonra Geri Dönüşüm Kutusu'na taşımak için Del tuşuna basın</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>Dosya Gezgini'nde göster</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>Yalnızca bu dosya türünü göster</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>Haritanın tamamını göster (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>SpaceSharp, her klasörü tek tek dolaşmak yerine sürücünün dosya tablosunu doğrudan okuyabilir. Bunun için yönetici hakları gerekir; bu yüzden uygulamanın bir kez yeniden başlatılması gerekir. Klasörler ve diğer dosya sistemleri her durumda normal yolla taranır.</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>Karşılaştırmayı durdur</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>Tema</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>Üst klasör</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>Her iki temada da herhangi bir paleti kullan</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>Kapalı: diğer tema için yapılmış bir paleti seçmek o temaya geçirir, yani açık bir palet açık temayı da getirir. Açık: palet olduğu gibi kullanılır, koyu temada açık paletler ve açık temada koyu paletler.</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>Hızlı NTFS taraması</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Sürücünün dosya tablosunu doğrudan okur; böylece bir sürücünün tamamı dakikalar yerine saniyeler içinde haritalanır. Windows her tarama için bir kez yönetici izni ister; uygulamanın kendisi olduğu gibi kalır. Hayır derseniz normal tarama çalışır ve SpaceSharp yeniden başlatılana kadar bir daha sorulmaz. Diğer dosya sistemleri ve tek klasörler her zaman normal taramayı kullanır.</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Sürücünün dosya tablosunu doğrudan okur; böylece bütün bir sürücü dakikalar yerine saniyeler içinde haritalanır. Bunun yerine klasörleri tek tek gezmek için kapatın; bu daha yavaştır ama her sürücüde aynı şekilde çalışır. Diğer dosya sistemleri ve tek klasörler her zaman normal taramayı kullanır.</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>Sabit bağlantıları bir kez say</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>Her dosyanın bağlantı sayısını okur; böylece Windows'un WinSxS klasörü gibi birden çok adı olan veriler bir kez sayılır. Büyük sürücülerde daha yavaştır.</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>Üzerine gelince ayrıntılar</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}: {2:N0} dosya · {3}. F5 yeniden tarar.</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>Açılan tarama:</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>Tarama açılıyor…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>{0} açılıyor</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · tarandı: {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} / {1:N0} dosya</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>Yaklaşık {0:N0} sn kaldı</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>Hiçbir şey yeniden taranmıyor. Kaydedilen harita okunuyor.</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>O taramayla karşılaştırmak için dolu bir noktaya tıklayın</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>{0} tarihli tarama okunuyor…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>Önceki tarama farklı bir yöntemle yapılmış ({0} ve {1}); bu yüzden karşılaştırılmıyor. Aynı türdeki bir sonraki tarama karşılaştırılacak.</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>Yeniden tarama iptal edildi</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>{0} yeniden tarandı · {1:N0} dosya · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>Güncelleştirme var</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>Yükleme yaklaşık bir dakika sürer ve SpaceSharp'ı yeniden başlatır. Ayarlarınız ve kaydedilmiş taramalarınız korunur.</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>Yenilikler</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>Sizdeki sürüm: {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} hazır</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Sürüm {0} hazır</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>Daha sonra anımsat</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>{0} sürümündeki yenilikler</value></data>
   <data name="Update_Later" xml:space="preserve"><value>Daha sonra</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>Kaydedilmiş taramalar anında açılır ve yeni taramayla karşılaştırılır.</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>Klasör tara</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>Kaydedilmiş bir tarama aç…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>Yönetici haklarıyla sürücülerin tamamı saniyeler içinde.</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>{0} tarandı</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>{0} kullanılıyor</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>taranan sürücülerdeki {0} içinden</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>{0} sürücüsünü şimdi tara</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>tarama</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>Sürücülerin tamamı saniyeler içinde</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>Yönetici haklarıyla SpaceSharp her klasörü dolaşmak yerine NTFS dosya tablosunu okur.</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>Kaydedilmiş taramaları saklama süresi</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>Bundan daha eski otomatik kayıtlar SpaceSharp başlarken silinir. Kendiniz dosya olarak kaydettiğiniz taramalara hiç dokunulmaz.</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>Kayıtlı taramalar</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · en büyüğü: {0} ({1})</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>Genellikle güvenle boşaltılabilen yerlerde {0}. Siz onaylamadan hiçbir şey silinmez.</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>Temizlenecek belirgin bir şey yok.</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Windows.old yok, kayda değer önbellek yok, bir yıldır tozlanan Geri Dönüşüm Kutusu ya da İndirilenler yok. Bakılacak sonraki yer, soldaki en büyük öğeler.</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Windows.old yok, kayda değer önbellek yok, bir yıldır tozlanan Geri Dönüşüm Kutusu ya da İndirilenler yok.</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>Ayrıca: {0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} bir yıldan uzun süredir dokunulmamış. Haritada görmek için bir ayın üzerine gelin, filtrelemek için tıklayın.</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}: {2:N0} dosyada {1}</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Panel_BandTip" xml:space="preserve"><value>Haritayı son değişikliği {0} olan dosyalara göre filtrele</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>Filtreyi göster veya gizle (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>Filtre · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>Tür</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>Boyut</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>Yaş</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>Göster</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>Dene</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>herhangi</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>{0} üzeri</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>{0} altı</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>{0} dokunulmamış</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>son {0}</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>dosyalar</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>klasörler</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>taramadaki payı</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>Tümü</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1 ay</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 ay</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 ay</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1 yıl</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2 yıl</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 yıl</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>{0} seçildi · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>Seçim yok: tüm türler</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>taranan {0} içinden</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>Tümünü temizle</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>Filtre düzeni</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>Haritanın sağında tüm denetimleri içeren bir çekmece (varsayılan) ya da yolun altında her koşul için bir hap bulunan bir şerit. Ctrl+F ikisini de açar.</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>Yolun altında şerit</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>Haritanın üzerinde çekmece</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>Ad veya desen, örn. *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>Harita</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>Taramanın haritası (B görünümler arasında geçer)</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>Ağaç</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Tree_ColShare" xml:space="preserve"><value>Üst klasördeki pay</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>İlk düzeyi aç</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>İlk düzeydeki klasörleri açar. Daha derindeki klasörler tek tek açılır</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>Sıralamak için tıklayın. Sütunu taşımak için sürükleyin veya genişliğini değiştirmek için kenarını sürükleyin</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>Sütunları sıfırla</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>Tümünü kapat</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>{0:N0} klasör · {1:N0} dosya · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>Öngörüler</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Insights_Title" xml:space="preserve"><value>Öngörüler</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>Taranıyor… özet, tarama bitince görünür.</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>Tarandı</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} dosya · {1:N0} klasör · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>dosya tablosundan</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>klasör dolaşma</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>{0} üzerinde boş</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{1} içinde {0}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} kullanılıyor · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>Boş alan</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} yer · {1} işaretli</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>Bir yıldır dokunulmamış</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>taramanın {0} kadarı · {1:N0} dosya</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>Son taramadan bu yana</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · {1:N0} yeni dosya</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>Önceki tarama yok</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>Neyin değiştiğini görmek için başka bir gün yeniden tarayın</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0}, taramanın {1} kadarı, çoğunlukla {2} altında. Sonra {3}, {4} ile.</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Insights_After" xml:space="preserve"><value>Sonra</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} dolu · {1} boş</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>Üst çubuğun kehribar rengi kısmı işaretli yerlerin şu an kapladığı alandır; alt çubuk onlar silindikten sonraki sürücüdür.</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} bir yıldan uzun süredir dokunulmamış · filtrelemek için bir aya veya banda tıklayın</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>En büyükler, bir yıl veya daha uzun süredir dokunulmamış</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>taramanın herhangi bir yerinde</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>Bu sürücüyü başka bir gün yeniden tarayın; bu kart arada neyin büyüdüğünü, küçüldüğünü ve ortaya çıktığını gösterir. Kaydedilmiş bir tarama da Tarama dosyası › Kaydedilmiş bir taramayla karşılaştır üzerinden karşılaştırılabilir.</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>Büyüdü</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>Küçüldü</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Insights_CompareSaved" xml:space="preserve"><value>Kaydedilmiş bir taramayla karşılaştır…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} yeni dosya</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>ağaç yönetici yardımcısından alınıyor</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>Bu sürüm</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>Yardım ve geri bildirim</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>Proje</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="About_BuildInstalled" xml:space="preserve"><value>Yüklü</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp açık çalışmaların üzerine kuruludur</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Arkasındaki insanlara teşekkürler.</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>Harita</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>Yerleşim, [Bruls, Huizing ve van Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf) tarafından 2000'de yayımlanan squarified treemap'tir. Bir diski harita olarak gösterme fikri Sean Werkema'nın [SpaceMonger](https://www.stardock.com/products/spacemonger/) programından, treemap'in kendisi ise Ben Shneiderman'dan (1991) gelir.</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>Yazılım</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>[.NET 10](https://dotnet.microsoft.com) üzerinde C# ile yazıldı. Arayüz [Avalonia UI](https://avaloniaui.net), çizim [SkiaSharp](https://github.com/mono/SkiaSharp) ile, yazı tipi Rasmus Andersson'un [Inter](https://rsms.me/inter/) fontudur. Simgeler, Cole Bemis'in Feather'ını sürdüren [Lucide](https://lucide.dev)'dan gelir. Windows yükleyicisi ve güncellemeler Caelan Sayler'ın [Velopack](https://velopack.io) aracından gelir. Lucide (ISC) ve Inter (SIL Open Font License) dışında hepsi MIT lisanslıdır.</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>Diller</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>Norveççe yazarın kendi çevirisidir; diğer 16 çeviri makine çevirisidir ve hâlâ ana dili konuşan birinin incelemesini beklemektedir. Kendi dilinizde yanlış görünen bir şey varsa [GitHub'da bildirin](https://github.com/SpaceSharpApp/SpaceSharp/issues).</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>Tam lisans metinleri</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Ach_Collector_Name" xml:space="preserve"><value>Koleksiyoncu</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>Diğer tüm başarımlar açıldı. Bulunacak bir şey kalmadı; uygulamanın amacı da bu.</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>Farklı yapılmış ({0} ile {1}): farklar yalnızca bir yöntemin gördüğü dosyaları içerir.</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>Özet</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>Tüm değişiklikler</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0}, {2} durumuna göre {1} daha dolu.</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0}, {2} durumuna göre {1} daha boş.</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0}, {1} ile aynı boyutta.</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>{0} geldi, {1} gitti. Değişmeyen dosyalar: {2:N0}.</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>Alan nereye gitti</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>Neler gitti</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>Hiçbir şey büyümedi.</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>Hiçbir şey gitmedi.</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>Ve daha küçük değişikliklerde {0} daha.</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>{0:N0} yeni</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>{0:N0} büyüdü</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>{0:N0} gitti</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>{0:N0} küçüldü</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>Yeni dosya</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>Önceki boyut {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>Kullanılan alan, tarama tarama</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>Bu, tarama yaptıkça dolar. Şimdilik bir tarama var.</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>Bu hızla {0} yaklaşık {1:N0} günde dolar.</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>Program klasöründe: {0:N0} tanesi, Windows, Program Files, ProgramData, AppData ya da bir oyun veya derleme klasörünün içinde. Bunlara ihtiyaç duyan bir program, Geri Dönüşüm Kutusu'ndan geri alınana kadar çalışmaz.</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>Program klasöründe: {0:N0} tanesi, Windows, Program Files, ProgramData, AppData ya da bir oyun veya derleme klasörünün içinde. Bunlara ihtiyaç duyan bir program çalışmaz hale gelir ve geri alınabilecekleri bir Geri Dönüşüm Kutusu yoktur.</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>Program klasöründe: işaretli kopyalardan {0:N0} tanesi, Windows, Program Files, ProgramData, AppData ya da bir oyun veya derleme klasörünün içinde. Kendi kopyasına ihtiyaç duyan bir program çalışmaz hale gelir. Bunları bırakıp başka yerlerdeki kopyaları işaretleyin.</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Stats_Cleanup" xml:space="preserve"><value>Geçici ve önbellek</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>Öngörüler'deki temizlik listesinin içerdiği</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>Kapsamdaki en büyük dosya ve klasörler. Haritada görmek için birine tıklayın.</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>kopyaların ne kadar yer kapladığını görmek için arayın</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>Yeniden oluşturulabilir</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>proje bulunamadı</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules, .git ve derleme çıktısı</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} sıfır baytlık dosya</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>Dosya türleri, dosya yaşları ve en büyük dosya ve klasörler İstatistikler'de.</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>İstatistikler'i aç</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Destekçiler</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp ücretsizdir ve ücretsiz kalacaktır. Bu kişiler bir [destekçi anahtarı](https://spacesharp.app/supporter/) alarak katkıda bulundu:</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp ücretsizdir ve ücretsiz kalacaktır. [Destekçi anahtarı](https://spacesharp.app/supporter/) teşekkür etmenin bir yoludur ve adınızı buraya ekler.</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>Bunlarla yapıldı</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>Yazı tipleri</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>Fikir</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>Uygulamanın üzerinde çalıştığı çalışma zamanı</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>Pencereler, düğmeler ve tıkladığınız her şey</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>Haritayı çizer</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>Yükleyici ve güncellemeler</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>Simgeler</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>Arayüzün yazı tipi</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>Ayarlar altındaki isteğe bağlı okuma yazı tipi</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>SpaceSharp adını dizer</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>Ağaç haritaları</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>Karelenmiş ağaç haritaları</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>İç içe kutular olarak çizilen bir hiyerarşi</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>Kutuları kareye yakın tutan yerleşim</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>Harita olarak gösterilen bir disk</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft, Google'ın Skia'sı üzerinde</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>Lucide katkıcıları, Cole Bemis'in Feather'ından yola çıkarak</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Simge durumuna küçült</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Ekranı kapla</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>Önceki boyut</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>Buradaki {0:N0} dosyanın en büyüğü</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>Son taramadan bu yana {0} büyüdü</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>Son taramadan bu yana {0} küçüldü</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="VsCode_NotFound" xml:space="preserve"><value>Bu bilgisayarda Visual Studio Code bulunamadı. Yükleyin veya "code" komutunun PATH içinde olduğundan emin olun ve yeniden deneyin.</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code uzantıyı yükleyemedi.</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Yeniden yükle</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>{0} sürümü yüklü</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>{0} sürümüne güncelle</value></data>
 </root>

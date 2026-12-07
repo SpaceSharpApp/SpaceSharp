@@ -78,9 +78,9 @@ body:
     id: scan-method
     attributes:
       label: Scan method
-      description: The status bar and the scanning card say which one ran. The file table needs administrator rights and an NTFS drive.
+      description: The status bar and the scanning card say which one ran. The file table needs an NTFS drive and the yes to the administrator prompt at startup.
       options:
-        - File table (fast scan, as administrator)
+        - File table (fast scan)
         - Folder walk
         - A saved scan opened from the start screen
         - Not sure

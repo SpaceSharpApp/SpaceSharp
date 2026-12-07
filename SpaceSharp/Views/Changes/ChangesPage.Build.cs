@@ -53,6 +53,7 @@ public sealed partial class ChangesPage
         };
 
         var body = new Grid();
+        body.Children.Add(BuildSummary());
         body.Children.Add(_changesTable);
         body.Children.Add(_changesEmpty);
         dock.Children.Add(body);
@@ -118,7 +119,7 @@ public sealed partial class ChangesPage
         return titleRow;
     }
 
-    /// <summary>The changed/all segment, the size threshold, and the export and show-on-map buttons.</summary>
+    /// <summary>The summary/every-change choice, the table's changed/all segment and size threshold, and the export and show-on-map buttons.</summary>
     /// <returns>The row; it also assigns the segment buttons, <c>_changesThreshold</c> and <c>_changesShowButton</c>.</returns>
     private DockPanel BuildChangesToolRow()
     {
@@ -149,7 +150,14 @@ public sealed partial class ChangesPage
         };
         ToolTip.SetTip(_changesThreshold, Strings.Get("Changes_ThresholdTip"));
         left.Children.Add(_changesThreshold);
-        tools.Children.Add(left);
+
+        // The view comes first: the summary, or the table these filters belong to.
+        left.Margin = new Thickness(14, 0, 0, 0);
+        _tableTools = left;
+        var leftSide = new StackPanel { Orientation = Orientation.Horizontal };
+        leftSide.Children.Add(BuildViewButtons());
+        leftSide.Children.Add(left);
+        tools.Children.Add(leftSide);
 
         var right = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
         var exportButton = new Button { Content = Icons.WithText("Export", Strings.Get("Menu_Export"), 14), Classes = { "tool" }, Height = 28 };

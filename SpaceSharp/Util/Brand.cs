@@ -1,4 +1,6 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
 using Avalonia.Media;
 
 namespace SpaceSharp.Util;
@@ -22,5 +24,19 @@ public static class Brand
         }
         name.FontFamily = new FontFamily(WordmarkFamily);
         name.FontWeight = FontWeight.ExtraBold;
+    }
+
+    /// <summary>Writes the product's name as the wordmark: "Space" in the text color and "Sharp" in the brand's amber, in the
+    /// wordmark's typeface.</summary>
+    /// <param name="name">The text block that shows the name; its text is replaced.</param>
+    /// <param name="theme">An element of the window the name is in, for the amber that reads on its theme.</param>
+    public static void SetWordmark(TextBlock name, StyledElement theme)
+    {
+        var sharp = new Run("Sharp");
+        sharp.Bind(TextElement.ForegroundProperty, theme.GetResourceObservable("Link"));
+        name.Inlines!.Clear();
+        name.Inlines.Add(new Run("Space"));
+        name.Inlines.Add(sharp);
+        SetWordmarkFont(name);
     }
 }

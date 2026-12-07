@@ -29,6 +29,9 @@ internal interface IFilterHost
     /// <summary>The per-type totals of the scan; null without a finished scan.</summary>
     List<TypeShare>? TypeShares { get; }
 
+    /// <summary>The size files are measured by: file size or size on disk.</summary>
+    SizeMeasure Measure { get; }
+
     /// <summary>What the filter matched the last time it was applied; null when no filter is set.</summary>
     FilterResult? FilterResult { get; }
 

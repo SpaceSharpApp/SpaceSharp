@@ -15,9 +15,10 @@ using static SpaceSharp.Views.ViewParts;
 namespace SpaceSharp.Views;
 
 /// <summary>
-/// The Insights view: what can be done about the scan. Headline tiles, then one row per subject: what is safe
-/// to clear, duplicates, games, media, developer leftovers, downloads, hard links, small and empty items, and
-/// the changes since the compared scan. The figures are cached per scan and measure, and other views read them.
+/// The Insights view: what can be done about the scan, one topic at a time. The topics are listed down the left,
+/// each with its one number: what is safe to clear, what is untouched, duplicates, developer leftovers, downloads,
+/// games, media, small and empty items, deep paths, hard links and the changes since the compared scan. The right
+/// side shows the topic that is open, in full. The figures are cached per scan and measure, and other views read them.
 /// </summary>
 public sealed partial class InsightsPage : UserControl
 {
@@ -61,6 +62,8 @@ public sealed partial class InsightsPage : UserControl
     private DateTime _insightsNow;
     private long[]? _bandSums;
     private int[]? _bandFiles;
+    /// <summary>The largest files untouched for a year or more, for the Untouched topic.</summary>
+    private List<FsNode>? _oldest;
     private readonly HashSet<string> _checkedCleanup = new();
 
     /// <summary>Drops every cached Insights computation; the next refresh recomputes from the tree.</summary>
@@ -70,6 +73,7 @@ public sealed partial class InsightsPage : UserControl
         _cleanup = null;
         _bandSums = null;
         _bandFiles = null;
+        _oldest = null;
         _extra = null;
         _insightsRoot = null;
         _host?.FiguresDropped();
@@ -125,9 +129,8 @@ public sealed partial class InsightsPage : UserControl
             ComputeAgeBands(Root, measure);
         }
 
-        _tiles = BuildTiles();
         _rows = BuildRows();
-        _rowsBox = null;
+        _shell = null;
         ArrangeInsights();
     }
 

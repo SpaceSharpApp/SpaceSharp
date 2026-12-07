@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>У вас последняя версия</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>Не удалось обновить</value></data>
   <data name="About_Version" xml:space="preserve"><value>Версия {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>Не удалось прочитать защищённые папки ({0:N0}), поэтому их содержимое на карте отсутствует.</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>Не удалось прочитать 1 защищённую папку, поэтому её содержимое на карте отсутствует.</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>{0} дн. назад</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>{0} ч назад</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>час назад</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} занято из {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Локальный диск</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} из {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 месяц</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 год</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 года</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 месяца</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 лет</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 месяцев</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>Любой размер</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>Любое время</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>Файлы и папки</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>Только файлы</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>Только папки</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>Больше чем</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>файлов: {0:N0} · {1} совпадает</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>файлов: {0:N0} · {1}: {2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>Имя</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>Часть имени или шаблон вроде *.iso</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>Без фильтра: показано всё</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>Не изменялись</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>Ничего не найдено: {0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>Ничего не найдено</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>Быстрые фильтры</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>Показать</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>Меньше чем</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>Тип</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>Размер каждого файла</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>Последнее изменение</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>От {0} до {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>Больше {0}</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>Меньше {0}</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>От {0} до {1} назад</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>Больше {0} назад</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>За последние {0}</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>Показать ещё {0} типов</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>Показать меньше типов</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>сначала самые большие</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>Перетащите ручку, чтобы задать диапазон. С клавиатуры стрелки влево и вправо двигают нижнюю ручку, а с Shift верхнюю.</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ часть содержимого не удалось прочитать</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> ({0} размер файла)</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    файлов: {0:N0}</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>Следующий режим цвета</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Открыть сохранённое сканирование</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>Прокрутка при увеличении</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>Панель крупнейших файлов, папок и типов</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>Панель дисков и заметок</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>Достижения</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>Показать или скрыть свободное место</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>Стиль карты: классический или современный</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Del</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>Глубина</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>Скрыть</value></data>
   <data name="Main_Done" xml:space="preserve"><value>Готово</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>Двойной щелчок</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>Диски</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Панель дисков и крупнейших элементов (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Панель дисков и заметок (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc тоже отменяет</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>Всё, что не подходит, затемняется на карте.</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>Обзор</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>Установить и перезапустить</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>Крупнейшие элементы</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Заметки</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>Что вы знаете о {0}</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>Все</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>Оставить</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>Можно удалить</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>Сначала спросить</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Написать заметку о выбранном элементе</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>Сначала выберите папку или файл на карте, затем напишите заметку.</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · записано {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>Нет в этом сканировании</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>Убрать</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>Заметка о {0}</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>Что это и можно ли это удалить?</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>Сохранить заметку</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>Заметка…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>Это помечено «Оставить»</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>У {0} есть заметка «Оставить»: "{1}" Всё равно удалить?</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} помечено «Оставить». Всё равно удалить?</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>Всё равно удалить</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>Что с этим делать</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>Почему</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>Спрашивает дважды перед удалением.</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>Можно безопасно удалить, когда понадобится место.</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>Разберитесь или спросите кого-нибудь, прежде чем удалять.</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} из {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>Показывается в боковой панели и отмечается на карте.</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>Удалить заметку</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>Карта всего диска за секунды</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>Переместить в корзину</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>Без фильтра</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>Сканировать заново (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>Сканировать эту папку заново</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>Закрыть сканирование</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>Перезапустить от имени администратора</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>Сохранить сканирование как…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>Сканировать папку</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>Выбрать все подходящие файлы (Ctrl+A), затем Del, чтобы отправить их в корзину</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>Показать в Проводнике</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>Показать только этот тип файлов</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>Показать всю карту (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>SpaceSharp может читать таблицу файлов диска напрямую, не обходя каждую папку. Для этого нужны права администратора, поэтому приложение придётся один раз перезапустить. Папки и другие файловые системы в любом случае сканируются обычным способом.</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>Прекратить сравнение</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>Тема</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>Верхняя папка</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>Использовать любую палитру в обеих темах</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>Выключено: выбор палитры для другой темы переключает на эту тему, так что светлая палитра приносит светлую тему. Включено: палитра используется как есть, светлые палитры в тёмной теме и тёмные в светлой.</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>Быстрое сканирование NTFS</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Читает таблицу файлов диска напрямую, так что весь диск отображается за секунды, а не минуты. Windows запрашивает разрешение администратора один раз на сканирование; само приложение остаётся как есть. Откажитесь — и запустится обычное сканирование, а до перезапуска SpaceSharp вопрос не повторится. Другие файловые системы и отдельные папки всегда сканируются обычным способом.</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Читает таблицу файлов диска напрямую, поэтому весь диск отображается за секунды, а не за минуты. Отключите, чтобы вместо этого обходить папки: это медленнее, но работает одинаково на любом диске. Другие файловые системы и отдельные папки всегда сканируются обычным способом.</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>Считать жёсткие ссылки один раз</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>Читает число ссылок каждого файла, чтобы данные с несколькими именами, например папка WinSxS в Windows, учитывались один раз. Медленнее на больших дисках.</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>Сведения при наведении</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}: файлов {2:N0} · {3}. F5 сканирует заново.</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>Открыто сканирование от</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>Открытие сканирования…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>Открывается {0}</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · сканирование: {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} из {1:N0} файлов</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>Осталось около {0:N0} с</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>Повторного сканирования нет. Читается сохранённая карта.</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>Щёлкните закрашенную точку, чтобы сравнить с этим сканированием</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>Чтение сканирования от {0}…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>Предыдущее сканирование выполнено иначе ({0} и {1}), поэтому не сравнивается. Следующее сканирование того же вида будет сравнено.</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>Повторное сканирование отменено</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>Заново просканировано {0} · файлов {1:N0} · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>Доступно обновление</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>Установка занимает около минуты и перезапускает SpaceSharp. Параметры и сохранённые сканирования сохраняются.</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>Что нового</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>У вас {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} готова</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Версия {0} готова</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>Напомнить позже</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>Что нового в {0}</value></data>
   <data name="Update_Later" xml:space="preserve"><value>Позже</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>Сохранённые сканирования открываются мгновенно и сравниваются с новым.</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>Сканировать папку</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>Открыть сохранённое сканирование…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>Целые диски за секунды с правами администратора.</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>Проверено {0}</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>Занято {0}</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>из {0} на проверенных дисках</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>Сканировать {0} сейчас</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>сканирований</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>Целые диски за секунды</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>С правами администратора SpaceSharp читает таблицу файлов NTFS вместо обхода каждой папки.</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>Хранить сохранённые сканирования</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>Автоматические сохранения старше этого срока удаляются при запуске SpaceSharp. Сканирования, которые вы сохранили в файлы сами, не трогаются.</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>Сохранённые сканирования</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · крупнейший: {0} ({1})</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>{0} в местах, которые обычно можно безопасно очистить. Ничего не удаляется без вашего подтверждения.</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>Очевидного для очистки нет.</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Нет Windows.old, крупных кэшей, корзины или Загрузок с годовой пылью. Следующее место для поиска — крупнейшие элементы слева.</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Нет Windows.old, крупных кэшей, корзины или Загрузок с годовой пылью.</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>Также: {0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} не тронуто больше года. Наведите на месяц, чтобы увидеть его на карте, щёлкните, чтобы отфильтровать.</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}: {1} в файлах: {2:N0}</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Panel_BandTip" xml:space="preserve"><value>Отфильтровать карту по файлам, изменённым {0}</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>Показать или скрыть фильтр (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>Фильтр · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>Тип</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>Размер</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>Возраст</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>Показать</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>Попробовать</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>любой</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>больше {0}</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>меньше {0}</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>не тронуто {0}</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>за {0}</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>файлы</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>папки</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>доля сканирования</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>Любой</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1 мес</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 мес</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 мес</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1 год</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2 года</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 лет</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>Выбрано: {0} · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>Ничего не выбрано: все типы</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>из {0} проверено</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>Сбросить всё</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>Вид фильтра</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>Панель справа поверх карты с полными элементами управления (по умолчанию) или строка под путём с одной кнопкой на условие. Ctrl+F открывает любой из них.</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>Строка под путём</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>Панель поверх карты</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>Имя или шаблон, например *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>Карта</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>Карта сканирования (B переключает виды)</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>Дерево</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Tree_ColShare" xml:space="preserve"><value>Доля в родительской папке</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>Открыть первый уровень</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>Открывает папки первого уровня. Более глубокие папки открываются по одной</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>Щёлкните, чтобы отсортировать. Перетащите, чтобы переместить столбец, или перетащите его край, чтобы изменить ширину</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>Сбросить столбцы</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>Закрыть все</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>Папок: {0:N0} · файлов: {1:N0} · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>Обзор</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Insights_Title" xml:space="preserve"><value>Обзор</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>Сканирование… итоги появятся по завершении.</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>Просканировано</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>файлов: {0:N0} · папок: {1:N0} · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>из таблицы файлов</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>обход папок</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>Свободно на {0}</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{0} из {1}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} занято · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>Свободное место</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>мест: {0} · отмечено {1}</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>Не тронуто год</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>{0} сканирования · файлов: {1:N0}</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>С прошлого сканирования</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · новых файлов: {1:N0}</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>Нет предыдущего сканирования</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>Просканируйте снова в другой день, чтобы увидеть изменения</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0} составляют {1} сканирования, в основном в {2}. Затем {3} с {4}.</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Insights_After" xml:space="preserve"><value>После</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} занято · {1} свободно</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>Янтарная часть верхней полосы показывает, сколько сейчас занимают отмеченные места; нижняя полоса показывает диск без них.</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} не тронуто больше года · щёлкните месяц или полосу, чтобы отфильтровать</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>Крупнейшие, не тронутые год и больше</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>по всему сканированию</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>Просканируйте этот диск снова в другой день, и эта карточка покажет, что выросло, уменьшилось и появилось за это время. Сохранённое сканирование также можно сравнить через Файл сканирования › Сравнить с сохранённым сканированием.</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>Выросло</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>Уменьшилось</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Insights_CompareSaved" xml:space="preserve"><value>Сравнить с сохраненным сканированием…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} новых файлов</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>получение дерева от помощника администратора</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>Эта версия</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>Помощь и отзывы</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>Проект</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="About_BuildInstalled" xml:space="preserve"><value>Установлено</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp построен на открытой работе</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Спасибо людям, которые за ней стоят.</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>Карта</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>Раскладка — это squarified treemap из работы [Брулса, Хёйзинга и ван Вейка](https://www.win.tue.nl/~vanwijk/stm.pdf), опубликованной в 2000 году. Идея показывать диск как карту взята из [SpaceMonger](https://www.stardock.com/products/spacemonger/) Шона Веркемы, а сами treemap — у Бена Шнейдермана (1991).</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>Программное обеспечение</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>Написан на C# для [.NET 10](https://dotnet.microsoft.com). Интерфейс — [Avalonia UI](https://avaloniaui.net), отрисовка через [SkiaSharp](https://github.com/mono/SkiaSharp), шрифт [Inter](https://rsms.me/inter/) Расмуса Андерссона. Значки из [Lucide](https://lucide.dev), продолжения Feather Коула Бемиса. Установщик и обновления в Windows — [Velopack](https://velopack.io) Кейлана Сейлера. Всё под лицензией MIT, кроме Lucide (ISC) и Inter (SIL Open Font License).</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>Языки</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>Норвежский перевод сделан автором; остальные 16 переводов машинные и ещё ждут проверки носителем языка. Если что-то звучит неправильно на вашем языке, [напишите на GitHub](https://github.com/SpaceSharpApp/SpaceSharp/issues).</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>Полные тексты лицензий</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Ach_Collector_Name" xml:space="preserve"><value>Коллекционер</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>Открыты все остальные достижения. Искать больше нечего, в чем и смысл приложения.</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>Выполнены по-разному ({0} и {1}): различия включают файлы, которые видит только один метод.</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>Сводка</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>Все изменения</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} заполнен на {1} больше, чем {2}.</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} заполнен на {1} меньше, чем {2}.</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} того же размера, что и {1}.</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>Прибавилось {0}, убавилось {1}. Файлов без изменений: {2:N0}.</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>Куда ушло место</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>Что исчезло</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>Ничего не выросло.</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>Ничего не исчезло.</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>И ещё {0} в более мелких изменениях.</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>Новых: {0:N0}</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>Выросло: {0:N0}</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>Исчезло: {0:N0}</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>Уменьшилось: {0:N0}</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>Новый файл</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>Было {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>Занятое место, от сканирования к сканированию</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>Это заполняется по мере сканирований. Пока есть одно сканирование.</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>При таком темпе {0} заполнится примерно через {1:N0} дн.</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>В папке программы: {0:N0} из них, в Windows, Program Files, ProgramData, AppData или в папке игры или сборки. Программа, которой они нужны, перестанет работать, пока их не восстановить из корзины.</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>В папке программы: {0:N0} из них, в Windows, Program Files, ProgramData, AppData или в папке игры или сборки. Программа, которой они нужны, перестанет работать, и корзины, из которой их можно вернуть, не будет.</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>В папке программы: {0:N0} из отмеченных копий, в Windows, Program Files, ProgramData, AppData или в папке игры или сборки. Программа, которой нужна её копия, перестанет работать. Оставьте их и отметьте копии в других местах.</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Stats_Cleanup" xml:space="preserve"><value>Временные файлы и кэш</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>то, что содержит список очистки в Обзоре</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>Самые большие файлы и папки в области. Щелкните, чтобы увидеть на карте.</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>выполните поиск, чтобы узнать, сколько занимают копии</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>Можно восстановить</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>проекты не найдены</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules, .git и результаты сборки</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} файлов нулевого размера</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>Типы файлов, возраст файлов и самые большие файлы и папки находятся в разделе «Статистика».</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>Открыть статистику</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Поддержавшие</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp бесплатен и останется бесплатным. Эти люди помогли, купив [ключ поддержки](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp бесплатен и останется бесплатным. [Ключ поддержки](https://spacesharp.app/supporter/) — это способ сказать спасибо, и ваше имя появится здесь.</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>Сделано с помощью</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>Шрифты</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>Идея</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>Среда выполнения, в которой работает приложение</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>Окна, кнопки и всё, на что вы нажимаете</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>Рисует карту</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>Установщик и обновления</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>Значки</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>Шрифт интерфейса</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>Необязательный шрифт для чтения, в Настройках</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>Набирает название SpaceSharp</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>Древовидные карты</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>Squarified treemap</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>Иерархия, нарисованная вложенными прямоугольниками</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>Раскладка, при которой прямоугольники близки к квадратам</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>Диск, показанный как карта</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft, на основе Skia от Google</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>Участники Lucide, по мотивам Feather Коула Бемиса</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Свернуть</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Развернуть</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>Восстановить</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>Самый большой из файлов здесь ({0:N0})</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>Выросло на {0} с прошлого сканирования</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>Уменьшилось на {0} с прошлого сканирования</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys и swapfile.sys — виртуальная память. Их ра�
   <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code не найден на этом компьютере. Установите его или убедитесь, что команда «code» есть в PATH, и повторите попытку.</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code не смог установить расширение.</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Установить снова</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>Установлена версия {0}</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>Обновить до {0}</value></data>
 </root>

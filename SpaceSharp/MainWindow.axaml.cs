@@ -37,7 +37,6 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _memoryTimer = new() { Interval = TimeSpan.FromSeconds(2) };
     private FileFilter? _filter;
     private FilterResult? _filterResult;
-    private TopListKind _listKind = TopListKind.Files;
 
     /// <summary>Builds the window, wires the map's events and the timers, and on open runs what the command line asked for (audit, scene, mock, open or scan) before the update check.</summary>
     public MainWindow()
@@ -49,7 +48,7 @@ public partial class MainWindow : Window
         StatisticsView.Attach(this);
         FolderTreeView.Attach(this);
         InsightsView.Attach(this);
-        _filterPanel = new FilterPanel(this, new FilterPanelParts(FilterBox, FilterToggleButton, FilterRail, RailContent, FilterDrawer, DrawerContent, DrawerFooter, DrawerClearButton));
+        _filterPanel = new FilterPanel(this, new FilterPanelParts(FilterBox, FilterToggleButton, FilterDrawer, DrawerContent, DrawerFooter, DrawerClearButton));
         _deleteBusy.Width = 460;
         _deleteBusy.Margin = new Thickness(18);
         _deleteBusy.HorizontalAlignment = HorizontalAlignment.Right;
@@ -77,12 +76,14 @@ public partial class MainWindow : Window
         WireBasket();
         Treemap.SelectionChanged += (_, node) => ShowStatus(node ?? Treemap.HoveredNode);
         Treemap.NodeActivated += (_, node) => Treemap.FocusOn(node);
+        Activated += (_, _) => ReloadNotesIfChanged();
         _progressTimer.Tick += (_, _) => UpdateProgress();
         _liveTimer.Tick += (_, _) => DrawLiveMap();
         _filterTimer.Tick += (_, _) => { _filterTimer.Stop(); ApplyFilter(); };
         _memoryTimer.Tick += (_, _) => UpdateMemory();
         _memoryTimer.Start();
         Treemap.ContextMenu = BuildMenu();
+        FolderTreeView.UseMenu(Treemap.ContextMenu);
         ApplyView();
         ShowThemeButton();
 
@@ -100,10 +101,6 @@ public partial class MainWindow : Window
         KeyDown += OnKeyDown;
         Closing += (_, _) => { _scanCts?.Cancel(); _settings.Save(); };
         UpdateNavigation();
-        if (IsElevated)
-        {
-            Title += "  (Administrator)";
-        }
 
         Opened += async (_, _) =>
         {

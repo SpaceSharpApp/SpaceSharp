@@ -12,17 +12,15 @@ using SpaceSharp.Util;
 namespace SpaceSharp.Views;
 
 /// <summary>
-/// The filter's two faces, the rail and the drawer. It is not a control of its own, because the two faces sit
-/// in different places of the window; it builds into the containers it is given and shows the one Settings picks.
+/// The filter's drawer. It is not a control of its own, because its parts sit in different places of the window:
+/// the button in the scan row, the drawer over the map. It builds into the containers it is given.
 /// </summary>
-/// <remarks>The hidden box's text is the single source of truth; both faces read it as a <see cref="FilterSpec"/> and write back with <see cref="FilterSpec.ToText"/>.</remarks>
+/// <remarks>The hidden box's text is the single source of truth; the drawer reads it as a <see cref="FilterSpec"/> and writes back with <see cref="FilterSpec.ToText"/>.</remarks>
 internal sealed partial class FilterPanel
 {
     private readonly IFilterHost _host;
     private readonly TextBox _box;
     private readonly Button _toggle;
-    private readonly Border _rail;
-    private readonly DockPanel _railContent;
     private readonly Border _drawer;
     private readonly StackPanel _drawerContent;
     private readonly DockPanel _drawerFooter;
@@ -36,8 +34,6 @@ internal sealed partial class FilterPanel
         _host = host;
         _box = parts.Box;
         _toggle = parts.Toggle;
-        _rail = parts.Rail;
-        _railContent = parts.RailContent;
         _drawer = parts.Drawer;
         _drawerContent = parts.DrawerContent;
         _drawerFooter = parts.DrawerFooter;
@@ -50,31 +46,11 @@ internal sealed partial class FilterPanel
     /// <summary>What the filter matched the last time it was applied; null when no filter is set.</summary>
     private FilterResult? Result => _host.FilterResult;
 
-    /// <summary>The rail's size choices, smallest first; 0 bytes is "any size" and clears the bound.</summary>
-    private static readonly (string Label, long Bytes)[] SizeSteps =
+    /// <summary>The words under the age chart, one per edge of <see cref="FileSpreads.AgeEdges"/>.</summary>
+    private static readonly string[] AgeLabels =
     {
-        (Strings.Get("Filter_AnySize"), 0), ("1 MB", 1L << 20), ("10 MB", 10L << 20), ("100 MB", 100L << 20),
-        ("500 MB", 500L << 20), ("1 GB", 1L << 30), ("5 GB", 5L << 30), ("10 GB", 10L << 30), ("50 GB", 50L << 30)
-    };
-
-    /// <summary>The rail's "not modified for" choices, shortest first; 0 days is "any time" and clears the bound.</summary>
-    private static readonly (string Label, int Days)[] AgeSteps =
-    {
-        (Strings.Get("Filter_AnyTime"), 0), (Strings.Get("Filter_1Month"), 30), (Strings.Get("Filter_3Months"), 90), (Strings.Get("Filter_6Months"), 180),
-        (Strings.Get("Filter_1Year"), 365), (Strings.Get("Filter_2Years"), 730), (Strings.Get("Filter_5Years"), 1825)
-    };
-
-    /// <summary>The ticks of the drawer's two size scales, smallest first; tick 0 is "any" and clears the bound.</summary>
-    private static readonly (string Label, long Bytes)[] SizeTicks =
-    {
-        (Strings.Get("Filter_AnyShort"), 0), ("1 MB", 1L << 20), ("10 MB", 10L << 20), ("100 MB", 100L << 20), ("1 GB", 1L << 30), ("10 GB", 10L << 30), ("100 GB", 100L << 30)
-    };
-
-    /// <summary>The ticks of the drawer's age scale, shortest first; tick 0 is "any" and clears the bound.</summary>
-    private static readonly (string Label, int Days)[] AgeTicks =
-    {
-        (Strings.Get("Filter_AnyShort"), 0), (Strings.Get("Filter_1MonthShort"), 30), (Strings.Get("Filter_3MonthsShort"), 90), (Strings.Get("Filter_6MonthsShort"), 180),
-        (Strings.Get("Filter_1YearShort"), 365), (Strings.Get("Filter_2YearsShort"), 730), (Strings.Get("Filter_5YearsShort"), 1825)
+        Strings.Get("Filter_1MonthShort"), Strings.Get("Filter_3MonthsShort"), Strings.Get("Filter_6MonthsShort"),
+        Strings.Get("Filter_1YearShort"), Strings.Get("Filter_2YearsShort"), Strings.Get("Filter_5YearsShort")
     };
 
     /// <summary>The quick filters: a label and the filter text it replaces the box with.</summary>
@@ -94,25 +70,19 @@ internal sealed partial class FilterPanel
     private FilterSpec? _typed;
     /// <summary>True while the drawer was open on the map and is put away because another view is showing; it comes back with the map.</summary>
     private bool _drawerParked;
-    /// <summary>True when Settings picks the drawer over the rail.</summary>
-    private bool DrawerLayout => string.Equals(AppSettings.Current.FilterLayout, "Drawer", StringComparison.OrdinalIgnoreCase);
 
-    // rail
-    private Button? _typePill, _sizePill, _agePill, _kindPill;
-    private TextBox? _railName;
-    private TextBlock? _railInfo;
-    private Button? _railSelect, _railClear;
-    private readonly Dictionary<Button, TextBlock> _pillValues = new();
-
-    // drawer
     private TextBox? _drawerName;
-    private readonly Dictionary<FileCategory, (ToggleButton Tile, Border Swatch, TextBlock Size)> _drawerTypes = new();
-    private Grid? _drawerStack;                                 // stacked share bar
-    private Border? _drawerStackBox;
-    private DockPanel? _drawerStackLine;
-    private TextBlock? _drawerPicked, _drawerOfScan;
-    private TickScale? _drawerMin, _drawerMax, _drawerAge;
-    private TextBlock? _drawerMinValue, _drawerMaxValue, _drawerAgeValue;
+    private RangeBars? _sizeBars, _ageBars;
+    private TextBlock? _sizeValue, _ageValue;
+    private readonly Dictionary<FileCategory, (CheckBox Row, Border Bar, TextBlock Size)> _drawerTypes = new();
+    private StackPanel? _typeList;
+    private Button? _typesMore;
+    /// <summary>True while the type list shows every type, not only the largest few.</summary>
+    private bool _typesExpanded;
+    /// <summary>The scan's bytes by file size and age for the two charts, and the scan and measure they were added up for.</summary>
+    private FileSpread? _spread;
+    private (FsNode Root, SizeMeasure Measure)? _spreadFor;
+    private CancellationTokenSource? _spreadCts;
     private readonly List<ToggleButton> _drawerKinds = new();
     private TextBlock? _drawerInfo;
     private Button? _drawerSelect;

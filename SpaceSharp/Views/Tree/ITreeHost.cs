@@ -34,6 +34,13 @@ internal interface ITreeHost
     /// <summary>True lists files beside the folders; remembered in Settings.</summary>
     bool ListFiles { get; set; }
 
+    /// <summary>The table's columns as the user left them, in the form <c>TreeColumns</c> writes; remembered in Settings.</summary>
+    string Columns { get; set; }
+
+    /// <summary>Makes a node the one the right-click menu and the window's shortcuts act on, as a click on the map would.</summary>
+    /// <param name="node">The node of the selected row, or of the row the menu opens on; null when it opens on no item.</param>
+    void SelectForMenu(FsNode? node);
+
     /// <summary>The current palette's color for a file type.</summary>
     /// <param name="category">Any file type.</param>
     /// <returns>The brush the map uses for that type.</returns>

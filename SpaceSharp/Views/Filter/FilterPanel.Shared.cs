@@ -11,7 +11,7 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Views;
 
-/// <summary>The filter panel: what the rail and the drawer both use.</summary>
+/// <summary>The filter panel: the name box, the match line and keeping the drawer in step with the filter text.</summary>
 internal sealed partial class FilterPanel
 {
     /// <summary>A small, semibold, dim section heading used by both faces.</summary>
@@ -50,43 +50,6 @@ internal sealed partial class FilterPanel
         nameBox.AddHandler(InputElement.KeyDownEvent, NameBox_KeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 
         return nameBox;
-    }
-
-    /// <summary>Adds a heading and a combo box to one column of a popup grid.</summary>
-    /// <param name="grid">The popup's grid; the stack is added to it.</param>
-    /// <param name="column">The grid column to place the stack in.</param>
-    /// <param name="label">The heading above the combo.</param>
-    /// <param name="items">The combo entries, in order; enumerated once.</param>
-    /// <param name="selectedIndex">The entry selected at first, 0-based.</param>
-    /// <param name="onChanged">Receives the new 0-based index on the UI thread whenever the selection changes to a valid entry; not called for -1.</param>
-    /// <returns>The combo box.</returns>
-    private static ComboBox LabeledCombo(Grid grid, int column, string label, IEnumerable<string> items, int selectedIndex, Action<int> onChanged)
-    {
-        var stack = new StackPanel();
-        stack.Children.Add(PanelHeading(label));
-
-        var combo = new ComboBox
-        {
-            ItemsSource = items.ToList(),
-            SelectedIndex = selectedIndex,
-            Margin = new Thickness(0, 6, 0, 0),
-            Height = 30,
-            MinHeight = 30,
-            HorizontalAlignment = HorizontalAlignment.Stretch
-        };
-        combo.SelectionChanged += (_, _) =>
-        {
-            if (combo.SelectedIndex >= 0)
-            {
-                onChanged(combo.SelectedIndex);
-            }
-        };
-        stack.Children.Add(combo);
-
-        Grid.SetColumn(stack, column);
-        grid.Children.Add(stack);
-
-        return combo;
     }
 
     /// <summary>Applies a change to the filter spec and writes it back to the text.</summary>
@@ -154,7 +117,7 @@ internal sealed partial class FilterPanel
                 {
                     _box.Text = string.Empty;
                 }
-                else if (DrawerLayout)
+                else
                 {
                     _drawer.IsVisible = false;
                 }
@@ -188,7 +151,6 @@ internal sealed partial class FilterPanel
             string infoText = FilterInfoText(spec, isActive);
             bool canSelect = Result is { FileCount: > 0 };
 
-            SyncRail(spec, nameText, infoText, isActive, canSelect);
             SyncDrawer(spec, nameText, infoText, isActive, canSelect);
         }
         finally
@@ -249,59 +211,6 @@ internal sealed partial class FilterPanel
         return Strings.Format("Filter_MatchCount", Result.FileCount, SizeFormatter.Format(Result.Bytes));
     }
 
-    /// <summary>Updates the rail's pills, name box and right-hand info from the spec, when the rail has been built.</summary>
-    /// <param name="spec">The current filter.</param>
-    /// <param name="nameText">The patterns and words joined with spaces, for the name box; not written while the box has focus.</param>
-    /// <param name="infoText">The match line from <see cref="FilterInfoText"/>.</param>
-    /// <param name="isActive">True when the filter is not empty; shows the Clear button.</param>
-    /// <param name="canSelect">True when the filter matched at least one file; shows the Select button.</param>
-    private void SyncRail(FilterSpec spec, string nameText, string infoText, bool isActive, bool canSelect)
-    {
-        // The rail's controls are all built together, so one null check covers them.
-        if (_typePill is null)
-        {
-            return;
-        }
-
-        string? typeText = spec.Types.Count == 0 ? null : string.Join(", ", spec.Types.Select(Strings.Category));
-        SetPill(_typePill, typeText, spec.Types.Count > 0);
-
-        string? sizeText = null;
-        if (spec.MinBytes is not null || spec.MaxBytes is not null)
-        {
-            string?[] bounds =
-            {
-                spec.MinBytes is { } minBytes ? Strings.Format("Rail_Over", SizeFormatter.Format(minBytes)) : null,
-                spec.MaxBytes is { } maxBytes ? Strings.Format("Rail_Under", SizeFormatter.Format(maxBytes)) : null
-            };
-            sizeText = string.Join(", ", bounds.Where(bound => bound is not null));
-        }
-        SetPill(_sizePill!, sizeText, sizeText is not null);
-
-        string? ageText = spec.OlderThanDays is { } olderThanDays ? Strings.Format("Rail_Untouched", FilterSpec.PeriodLocalized(olderThanDays))
-            : spec.NewerThanDays is { } newerThanDays ? Strings.Format("Rail_Within", FilterSpec.PeriodLocalized(newerThanDays))
-            : null;
-        SetPill(_agePill!, ageText, ageText is not null);
-
-        string? kindText = spec.Kind switch
-        {
-            ItemKind.Files => Strings.Get("Rail_Files"),
-            ItemKind.Folders => Strings.Get("Rail_Folders"),
-            _ => null
-        };
-        SetPill(_kindPill!, kindText, spec.Kind != ItemKind.Any);
-
-        // Leave the box alone while the user types in it.
-        if ((_railName!.Text ?? string.Empty) != nameText && !_railName.IsFocused)
-        {
-            _railName.Text = nameText;
-            ForgetTyped(_railName);
-        }
-        _railInfo!.Text = infoText;
-        _railSelect!.IsVisible = canSelect;
-        _railClear!.IsVisible = isActive;
-    }
-
     /// <summary>Updates the drawer's tiles, share bar, scales and footer from the spec, when the drawer has been built.</summary>
     /// <param name="spec">The current filter.</param>
     /// <param name="nameText">The patterns and words joined with spaces, for the name box; not written while the box has focus.</param>
@@ -323,28 +232,8 @@ internal sealed partial class FilterPanel
             ForgetTyped(_drawerName);
         }
 
-        List<TypeShare>? shares = Host.TypeShares;
-        long totalBytes = shares?.Sum(share => share.Bytes) ?? 0;
-        foreach ((FileCategory category, (ToggleButton? tile, Border _, TextBlock? sizeText)) in _drawerTypes)
-        {
-            tile.IsChecked = spec.Types.Contains(category);
-            TypeShare? share = shares?.FirstOrDefault(typeShare => typeShare.Category == category);
-            sizeText.Text = share is null ? string.Empty : SizeFormatter.Format(share.Bytes);
-        }
-
-        UpdateDrawerShareBar(spec, shares, totalBytes);
-
-        int minTick = Array.FindIndex(SizeTicks, tick => tick.Bytes == (spec.MinBytes ?? 0));
-        string minText = spec.MinBytes is { } minBytes ? SizeFormatter.Format(minBytes) : Strings.Get("Filter_AnySize");
-        SetScale(_drawerMin!, _drawerMinValue!, minTick, minText, spec.MinBytes is not null);
-
-        int maxTick = Array.FindIndex(SizeTicks, tick => tick.Bytes == (spec.MaxBytes ?? 0));
-        string maxText = spec.MaxBytes is { } maxBytes ? SizeFormatter.Format(maxBytes) : Strings.Get("Filter_AnySize");
-        SetScale(_drawerMax!, _drawerMaxValue!, maxTick, maxText, spec.MaxBytes is not null);
-
-        int ageTick = Array.FindIndex(AgeTicks, tick => tick.Days == (spec.OlderThanDays ?? 0));
-        string ageText = spec.OlderThanDays is { } olderThanDays ? FilterSpec.PeriodLocalized(olderThanDays) : Strings.Get("Filter_AnyTime");
-        SetScale(_drawerAge!, _drawerAgeValue!, ageTick, ageText, spec.OlderThanDays is not null);
+        SyncTypes(spec);
+        SyncCharts(spec);
 
         int kindIndex = spec.Kind switch
         {
@@ -367,79 +256,130 @@ internal sealed partial class FilterPanel
         _drawerClear.IsEnabled = isActive;
     }
 
-    /// <summary>Rebuilds the stacked share bar, dimming the types that are not picked, and its caption line.</summary>
-    /// <param name="spec">The current filter; its types decide which segments stay at full opacity.</param>
-    /// <param name="shares">The scan's bytes per file type, or null before a scan; the bar is hidden then.</param>
-    /// <param name="totalBytes">The sum of <paramref name="shares"/>; 0 also hides the bar.</param>
-    private void UpdateDrawerShareBar(FilterSpec spec, List<TypeShare>? shares, long totalBytes)
+    /// <summary>Brings the type list up to date: the rows in order of size, largest first, each with its tick, its bar against
+    /// the largest type and its size. Only the largest few show until the list is opened; a ticked type always shows.</summary>
+    /// <param name="spec">The current filter; its types are the ticked rows.</param>
+    private void SyncTypes(FilterSpec spec)
     {
-        bool anyPicked = spec.Types.Count > 0;
-        _drawerStack!.ColumnDefinitions.Clear();
-        _drawerStack.Children.Clear();
+        List<TypeShare>? shares = Host.TypeShares;
+        long BytesOf(FileCategory category) => shares?.FirstOrDefault(share => share.Category == category)?.Bytes ?? 0;
 
-        bool haveShares = shares is not null && totalBytes > 0;
-        _drawerStackBox!.IsVisible = haveShares;
-        _drawerStackLine!.IsVisible = haveShares;
-        if (!haveShares)
+        var ordered = Enum.GetValues<FileCategory>().OrderByDescending(BytesOf).ToList();
+        long largest = Math.Max(1, ordered.Count > 0 ? BytesOf(ordered[0]) : 0);
+        int hidden = 0;
+        for (int i = 0; i < ordered.Count; i++)
+        {
+            FileCategory category = ordered[i];
+            (CheckBox row, Border bar, TextBlock sizeText) = _drawerTypes[category];
+            long bytes = BytesOf(category);
+            row.IsChecked = spec.Types.Contains(category);
+            bar.Child = ViewParts.Bar(bytes / (double)largest, CategoryBrush(category), 8, 2);
+            sizeText.Text = shares is null ? string.Empty : SizeFormatter.Format(bytes);
+            row.IsVisible = _typesExpanded || i < TypesShown || row.IsChecked == true;
+            if (!row.IsVisible)
+            {
+                hidden++;
+            }
+            // The panel's order follows the sizes, which change from scan to scan.
+            if (_typeList!.Children.IndexOf(row) != i)
+            {
+                _typeList.Children.Remove(row);
+                _typeList.Children.Insert(i, row);
+            }
+        }
+        _typesMore!.IsVisible = _typesExpanded || hidden > 0;
+        _typesMore.Content = _typesExpanded ? Strings.Get("Filter_FewerTypes") : Strings.Format("Filter_MoreTypes", hidden);
+    }
+
+    /// <summary>Brings the two charts up to date: their bars from the scan, their handles and readouts from the filter. The bars
+    /// are added up off the window's thread the first time a scan is seen, and the charts show their handles alone until then.</summary>
+    /// <param name="spec">The current filter.</param>
+    private void SyncCharts(FilterSpec spec)
+    {
+        FsNode? root = Host.Root;
+        SizeMeasure measure = Host.Measure;
+        if (root is null)
+        {
+            _spreadCts?.Cancel();
+            _spread = null;
+            _spreadFor = null;
+        }
+        else if (_spreadFor is not { } kept || !ReferenceEquals(kept.Root, root) || kept.Measure != measure)
+        {
+            _spread = null;
+            _spreadFor = (root, measure);
+            LoadSpreadAsync(root, measure).Detach();
+        }
+
+        IBrush sizeColor = new SolidColorBrush(Host.Scheme.FolderColors[0]);
+        IBrush ageColor = new SolidColorBrush(Host.Scheme.FolderColors[Math.Min(1, Host.Scheme.FolderColors.Count - 1)]);
+        _sizeBars!.Bar = sizeColor;
+        _ageBars!.Bar = ageColor;
+        _sizeBars.Values = _spread is null ? Array.Empty<double>() : _spread.BySize.Select(bytes => (double)bytes).ToArray();
+        _ageBars.Values = _spread is null ? Array.Empty<double>() : _spread.ByAge.Select(bytes => (double)bytes).ToArray();
+
+        (int sizeLow, int sizeHigh) = FileSpreads.Places(FileSpreads.SizeEdges, spec.MinBytes, spec.MaxBytes);
+        _sizeBars.SetRange(sizeLow, sizeHigh);
+        string sizeText = (spec.MinBytes, spec.MaxBytes) switch
+        {
+            ({ } atLeast, { } below) => Strings.Format("Filter_Between", SizeFormatter.Format(atLeast), SizeFormatter.Format(below)),
+            ({ } atLeast, null) => Strings.Format("Filter_Over", SizeFormatter.Format(atLeast)),
+            (null, { } below) => Strings.Format("Filter_Under", SizeFormatter.Format(below)),
+            _ => Strings.Get("Filter_AnySize")
+        };
+        SetReadout(_sizeValue!, sizeText, spec.MinBytes is not null || spec.MaxBytes is not null);
+
+        (int ageLow, int ageHigh) = FileSpreads.Places(FileSpreads.AgeEdges, spec.OlderThanDays, spec.NewerThanDays);
+        _ageBars.SetRange(ageLow, ageHigh);
+        string ageText = (spec.OlderThanDays, spec.NewerThanDays) switch
+        {
+            ({ } older, { } newer) => Strings.Format("Filter_AgoBetween", FilterSpec.PeriodLocalized(older), FilterSpec.PeriodLocalized(newer)),
+            ({ } older, null) => Strings.Format("Filter_AgoMore", FilterSpec.PeriodLocalized(older)),
+            (null, { } newer) => Strings.Format("Filter_AgoWithin", FilterSpec.PeriodLocalized(newer)),
+            _ => Strings.Get("Filter_AnyTime")
+        };
+        SetReadout(_ageValue!, ageText, spec.OlderThanDays is not null || spec.NewerThanDays is not null);
+    }
+
+    /// <summary>Adds up a scan's bytes by file size and age for the charts, off the window's thread, and shows them when done.
+    /// A scan that has been replaced meanwhile is dropped.</summary>
+    /// <param name="root">The scan's root.</param>
+    /// <param name="measure">The size files are classed and counted by.</param>
+    private async Task LoadSpreadAsync(FsNode root, SizeMeasure measure)
+    {
+        _spreadCts?.Cancel();
+        var cts = new CancellationTokenSource();
+        _spreadCts = cts;
+        DateTime now = DateTime.UtcNow;
+        FileSpread? spread = await Task.Run(() => FileSpreads.Compute(root, measure, now, cts.Token));
+        if (spread is null || cts.IsCancellationRequested || _spreadFor is not { } wanted || !ReferenceEquals(wanted.Root, root) || wanted.Measure != measure)
         {
             return;
         }
-
-        int column = 0;
-        foreach (FileCategory category in Enum.GetValues<FileCategory>())
-        {
-            TypeShare? share = shares!.FirstOrDefault(typeShare => typeShare.Category == category);
-            if (share is null || share.Bytes <= 0)
-            {
-                continue;
-            }
-
-            // A minimum sliver keeps tiny types visible.
-            double starWidth = Math.Max(share.Bytes, totalBytes / 300.0);
-            _drawerStack.ColumnDefinitions.Add(new ColumnDefinition(starWidth, GridUnitType.Star));
-            var segment = new Border
-            {
-                Background = CategoryBrush(category),
-                Opacity = !anyPicked || spec.Types.Contains(category) ? 1 : 0.3,
-                Margin = new Thickness(0, 0, 1, 0)
-            };
-            Grid.SetColumn(segment, column++);
-            _drawerStack.Children.Add(segment);
-        }
-
-        if (anyPicked)
-        {
-            long pickedBytes = shares!.Where(share => spec.Types.Contains(share.Category)).Sum(share => share.Bytes);
-            string pickedNames = string.Join(", ", Enum.GetValues<FileCategory>().Where(spec.Types.Contains).Select(Strings.Category));
-            _drawerPicked!.Text = Strings.Format("Drawer_Picked", pickedNames, SizeFormatter.Format(pickedBytes));
-        }
-        else
-        {
-            _drawerPicked!.Text = Strings.Get("Drawer_EveryType");
-        }
-        _drawerOfScan!.Text = Strings.Format("Drawer_OfScanned", SizeFormatter.Format(totalBytes));
+        _spread = spread;
+        Sync();
     }
 
-    /// <summary>Shows a value on a rail pill and marks it as set.</summary>
-    /// <param name="pill">A pill made by <see cref="Pill"/>; one without a value block only gets the class change.</param>
-    /// <param name="valueText">The picked value, or null to show "any".</param>
-    /// <param name="isSet">True adds the "set" class that colors the pill.</param>
-    private void SetPill(Button pill, string? valueText, bool isSet)
+    /// <summary>Writes a chart's readout, in the accent when the filter has that bound and dim when it does not.</summary>
+    /// <param name="valueText">The readout beside the chart's heading.</param>
+    /// <param name="text">The words, such as "Over 1 GB" or "Any size".</param>
+    /// <param name="isSet">True when the spec has this bound.</param>
+    private static void SetReadout(TextBlock valueText, string text, bool isSet)
     {
-        if (_pillValues.TryGetValue(pill, out TextBlock? text))
-        {
-            text.Text = valueText ?? Strings.Get("Rail_Any");
-        }
-        pill.Classes.Set("set", isSet);
+        valueText.Text = text;
+        valueText.Classes.Set("accent", isSet);
+        valueText.Classes.Set("dim", !isSet);
     }
 
-    /// <summary>Repaints the drawer's type swatches and share bar after a palette change.</summary>
+    /// <summary>The current palette's brush for a file type.</summary>
+    /// <param name="category">Any file type; every palette defines a color for each.</param>
+    /// <returns>The brush from <c>Host.Scheme</c>.</returns>
+    private IBrush CategoryBrush(FileCategory category) =>
+        Host.Scheme.Categories.First(categoryColor => categoryColor.Category == category).Brush;
+
+    /// <summary>Repaints the type bars and the two charts after a palette change.</summary>
     internal void RecolorSwatches()
     {
-        foreach ((FileCategory category, (ToggleButton _, Border? swatch, TextBlock _)) in _drawerTypes)
-        {
-            swatch.Background = CategoryBrush(category);
-        }
         if (_drawerTypes.Count > 0)
         {
             Sync();

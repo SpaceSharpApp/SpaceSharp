@@ -5,10 +5,12 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using SpaceSharp.Controls;
+using SpaceSharp.Layout;
 using SpaceSharp.Models;
 using SpaceSharp.Services;
 using SpaceSharp.Util;
@@ -119,56 +121,52 @@ public sealed partial class TreePage
         return footer;
     }
 
-    /// <summary>The column headers, each a sort key.</summary>
+    /// <summary>The column headers: each sorts the table on a click, moves on a drag and resizes by its edge.</summary>
     /// <returns>The header row to dock above the table; its labels are registered in <c>_sortLabels</c> for <see cref="MarkSortHeaders"/>.</returns>
     private Border BuildColumnHeaders()
     {
-        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions(Columns), ColumnSpacing = 12, Margin = new Thickness(18, 0, 18, 0), Height = 30 };
+        _headerGrid = new Grid { ColumnSpacing = TreeColumns.Spacing, Margin = new Thickness(18, 0, 18, 0), Height = 30, Background = Brushes.Transparent };
+        _headerGrid.ColumnDefinitions = NewColumnDefinitions();
 
-        Control nameHead = SortHeader(TreeSort.Name, Strings.Get("Col_Name"), 0, TextAlignment.Left);
-        nameHead.Margin = new Thickness(30, 0, 0, 0);   // past the chevron
-        columns.Children.Add(nameHead);
-        columns.Children.Add(SortHeader(TreeSort.Size, Strings.Get("Tree_ColShare"), 1, TextAlignment.Left));
-        columns.Children.Add(SortHeader(TreeSort.Size, Strings.Get("Col_Size"), 2, TextAlignment.Right));
-        columns.Children.Add(SortHeader(TreeSort.Files, Strings.Get("Main_Files"), 3, TextAlignment.Right));
-        columns.Children.Add(SortHeader(TreeSort.Folders, Strings.Get("Main_Folders"), 4, TextAlignment.Right));
-        columns.Children.Add(SortHeader(TreeSort.Modified, Strings.Get("Col_Modified"), 5, TextAlignment.Right));
+        AddHeader(TreeColumn.Name, Strings.Get("Col_Name"), TextAlignment.Left).Margin = new Thickness(30, 0, 0, 0);   // past the chevron
+        AddHeader(TreeColumn.Share, Strings.Get("Tree_ColShare"), TextAlignment.Left);
+        AddHeader(TreeColumn.Size, Strings.Get("Col_Size"), TextAlignment.Right);
+        AddHeader(TreeColumn.Files, Strings.Get("Main_Files"), TextAlignment.Right);
+        AddHeader(TreeColumn.Folders, Strings.Get("Main_Folders"), TextAlignment.Right);
+        AddHeader(TreeColumn.Modified, Strings.Get("Col_Modified"), TextAlignment.Right);
 
-        var headerRow = new Border { Child = columns, BorderThickness = new Thickness(0, 0, 0, 1) };
+        AddEdgeLines();
+
+        // Where a dragged column would land: a line across the gaps, drawn over the headers.
+        _dropMark = new Border { Width = 2, HorizontalAlignment = HorizontalAlignment.Left, IsVisible = false, IsHitTestVisible = false };
+        _dropMark.Bind(Border.BackgroundProperty, this.GetResourceObservable("Accent"));
+        Grid.SetColumnSpan(_dropMark, TreeColumns.Count);
+        _headerGrid.Children.Add(_dropMark);
+        WireHeader();
+
+        var headerRow = new Border { Child = _headerGrid, BorderThickness = new Thickness(0, 0, 0, 1) };
         headerRow.Bind(Border.BorderBrushProperty, this.GetResourceObservable("Stroke"));
         headerRow.Bind(Border.BackgroundProperty, this.GetResourceObservable("Window"));
 
         return headerRow;
     }
 
-    /// <summary>A column header that sorts the table; the sorted one shows an arrow.</summary>
-    /// <param name="sort">The sort key a left click applies; clicking the active key flips the direction.</param>
+    /// <summary>Adds one column's header; the sorted one shows an arrow. The header row itself answers the pointer, in <see cref="WireHeader"/>.</summary>
+    /// <param name="column">The column the header stands over.</param>
     /// <param name="text">The label in mixed case; kept in the label's Tag so the arrow can be re-added.</param>
-    /// <param name="column">The grid column to place the header in.</param>
     /// <param name="align">The label alignment, matching the column's cells.</param>
-    /// <returns>A clickable border holding the label.</returns>
-    private Control SortHeader(TreeSort sort, string text, int column, TextAlignment align)
+    /// <returns>The header, placed where the column stands now.</returns>
+    private Border AddHeader(TreeColumn column, string text, TextAlignment align)
     {
         TextBlock label = ColumnLabel(text, align);
-        var headerCell = new Border
-        {
-            Child = label,
-            Background = Brushes.Transparent,
-            Cursor = new Cursor(StandardCursorType.Hand),
-            VerticalAlignment = VerticalAlignment.Stretch
-        };
-        headerCell.PointerPressed += (_, e) =>
-        {
-            if (e.GetCurrentPoint(headerCell).Properties.IsLeftButtonPressed)
-            {
-                SortBy(sort);
-            }
-        };
-        ToolTip.SetTip(headerCell, Strings.Get("Changes_SortTip"));
-        Grid.SetColumn(headerCell, column);
+        var headerCell = new Border { Child = label, Background = Brushes.Transparent, VerticalAlignment = VerticalAlignment.Stretch };
+        ToolTip.SetTip(headerCell, Strings.Get("Tree_HeaderTip"));
+        Grid.SetColumn(headerCell, _columns.PositionOf(column));
+        _headerCells[(int)column] = headerCell;
+        _headerGrid.Children.Add(headerCell);
 
         // The plain text is kept on the label so the sort arrow can be added and removed.
-        _sortLabels.Add((sort, label));
+        _sortLabels.Add((SortOf(column), label));
         label.Tag = text;
 
         return headerCell;
@@ -198,7 +196,17 @@ public sealed partial class TreePage
         });
         ScrollViewer.SetHorizontalScrollBarVisibility(table, ScrollBarVisibility.Disabled);
 
-        table.SelectionChanged += (_, _) => _showButton.IsEnabled = SelectedNode() is not null;
+        table.SelectionChanged += (_, _) =>
+        {
+            FsNode? node = SelectedNode();
+            _showButton.IsEnabled = node is not null;
+            // The window's shortcuts (Delete, Ctrl+C, Ctrl+I, Alt+Enter) act on its selection, so the selected line becomes it.
+            // A rebuild empties the selection for a moment; that is not passed on.
+            if (node is not null)
+            {
+                Host.SelectForMenu(node);
+            }
+        };
         table.DoubleTapped += (_, e) =>
         {
             if (RowAt(e.Source) is { } row)
@@ -207,15 +215,22 @@ public sealed partial class TreePage
             }
         };
         table.KeyDown += Table_KeyDown;
+        table.AddHandler(PointerPressedEvent, Table_PointerPressed, RoutingStrategies.Tunnel, handledEventsToo: true);
 
         return table;
     }
 
-    /// <summary>Enter opens a folder or shows a file on the map; Right opens, Left closes or goes to the parent's line.</summary>
+    /// <summary>Enter opens a folder or shows a file on the map; Right opens, Left closes or goes to the parent's line. Delete, Ctrl+C, Ctrl+I and Alt+Enter are left to the window.</summary>
     /// <param name="sender">The table.</param>
     /// <param name="e">The key pressed; marked handled when it acted on the selected row.</param>
     private void Table_KeyDown(object? sender, KeyEventArgs e)
     {
+        // The menu key opens the right-click menu for the selected row, so the window has to know which one it is first.
+        if (e.Key == Key.Apps || (e.Key == Key.F10 && e.KeyModifiers.HasFlag(KeyModifiers.Shift)))
+        {
+            Host.SelectForMenu(SelectedNode());
+            return;
+        }
         if (_table.SelectedItem is not TreeRow row)
         {
             return;
@@ -223,7 +238,7 @@ public sealed partial class TreePage
 
         switch (e.Key)
         {
-            case Key.Enter:
+            case Key.Enter when !e.KeyModifiers.HasFlag(KeyModifiers.Alt):   // Alt+Enter is Properties, the window's
                 ActivateRow(row, open: true);
                 e.Handled = true;
                 break;
@@ -241,4 +256,26 @@ public sealed partial class TreePage
                 break;
         }
     }
+
+    /// <summary>A right press selects the row under it, in the table and for the window, before the right-click menu opens on it.</summary>
+    /// <param name="sender">The table.</param>
+    /// <param name="e">The press; left presses are left to the table.</param>
+    private void Table_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(_table).Properties.IsRightButtonPressed)
+        {
+            return;
+        }
+
+        TreeRow? row = RowAt(e.Source);
+        if (row is { IsMore: false })
+        {
+            _table.SelectedItem = row;
+        }
+        Host.SelectForMenu(row?.Node);
+    }
+
+    /// <summary>Gives the table the right-click menu the map has, so both offer the same actions on an item.</summary>
+    /// <param name="menu">The window's item menu.</param>
+    internal void UseMenu(ContextMenu menu) => _table.ContextMenu = menu;
 }

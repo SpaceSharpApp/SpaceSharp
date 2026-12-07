@@ -227,6 +227,7 @@ public partial class MainWindow
     {
         bool typing = FilterHasFocus;
         bool onMap = !typing && !ChangesShowing && !TreeShowing;
+        bool onItems = onMap || (TreeShowing && !typing);   // the Tree view's selected line is the selection too; Enter alone is its own
         bool control = e.KeyModifiers.HasFlag(KeyModifiers.Control);
         bool alt = e.KeyModifiers.HasFlag(KeyModifiers.Alt);
         bool bare = e.KeyModifiers == KeyModifiers.None;
@@ -240,8 +241,8 @@ public partial class MainWindow
             Key.Escape when !filterEmpty && !typing => () => FilterBox.Text = string.Empty,
 
             // The selection.
-            Key.Delete when onMap => () => DeleteNodes(Treemap.SelectedNodes.ToList()).Detach(),
-            Key.Enter when alt && onMap => () => ShowProperties(),
+            Key.Delete when onItems => () => DeleteNodes(Treemap.SelectedNodes.ToList()).Detach(),
+            Key.Enter when alt && onItems => () => ShowProperties(),
             Key.Enter when onMap => () => OpenSelected(),
             Key.C when control && !typing => () => CopyToClipboard(Treemap.SelectedNode?.FullPath),
 

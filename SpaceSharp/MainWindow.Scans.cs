@@ -151,9 +151,26 @@ public partial class MainWindow
                     // A previous scan that cannot be read is overwritten below; the new scan stands alone.
                 }
             }
+            // The scan before the previous one moves to the older scans, where the timeline can still compare with it.
+            if (File.Exists(previousSavePath) && ScanFile.Peek(previousSavePath) is { } displaced)
+            {
+                ScanArchive.Keep(previousSavePath, autoSavePath, displaced.ScannedUtc, scannedUtc);
+            }
             File.Copy(autoSavePath, previousSavePath, overwrite: true);
         }
         ScanFile.Save(root, autoSavePath, scannedUtc, method);
+        // One line per scan for the Changes view's timeline. The scan before this one goes in too, so a history starts with two points.
+        long free = root.FreeSpaceNode?.Size ?? 0;
+        var point = new ScanPoint(scannedUtc, root.Size - free, free, root.FileCount);
+        string historyPath = Path.ChangeExtension(autoSavePath, ScanHistory.Extension);
+        if (baseline is null)
+        {
+            ScanHistory.Add(historyPath, point);
+        }
+        else
+        {
+            ScanHistory.Add(historyPath, new ScanPoint(baseline.ScannedUtc, baseline.Bytes, baseline.FreeBytes, baseline.FileCount), point);
+        }
         return (baseline, skippedReason, comparison);
     }
 
@@ -252,11 +269,21 @@ public partial class MainWindow
             return;
         }
         string? problem = null;
-        ShowOpening(true, OpeningDetail(scanFilePath));
+        ScanFileInfo? header = ScanFile.Peek(scanFilePath);
+        int total = header?.FileCount ?? 0;
+        using var openCts = new CancellationTokenSource();
+        _openCts = openCts;
+        ShowOpening(true, header);
         try
         {
-            (FsNode root, ScanFileInfo info) = await Task.Run(() => ScanFile.Load(scanFilePath));
+            CancellationToken cancel = openCts.Token;
+            (FsNode root, ScanFileInfo info) = await Task.Run(() => ScanFile.Load(
+                scanFilePath, addFreeSpace: true, files => Dispatcher.UIThread.Post(() => ShowOpeningProgress(files, total)), cancel));
             ShowLoadedScan(root, info, null, null, Strings.Get("Status_OpenedVerb"));
+        }
+        catch (OperationCanceledException)
+        {
+            // Cancelled from the card: the screen behind it is as it was.
         }
         catch (Exception ex) when (ex.IsFileSystemFailure() || ex is InvalidDataException)
         {
@@ -264,6 +291,7 @@ public partial class MainWindow
         }
         finally
         {
+            _openCts = null;
             ShowOpening(false);
         }
         if (problem is not null)
@@ -273,43 +301,72 @@ public partial class MainWindow
     }
 
     private Grid? _openBusy;   // the dim and the card over the window while a saved scan is read
-    private TextBlock? _openBusyDetail;
+    private Border? _openTile;
+    private TextBlock? _openTitle, _openDetail, _openPercent, _openFiles, _openLeft;
+    private ProgressBar? _openBar;
+    private CancellationTokenSource? _openCts;
+    private readonly System.Diagnostics.Stopwatch _openClock = new();
     private bool _opening;
 
     /// <summary>Shows or hides the card that says a saved scan is being opened, over a dim that keeps the screen behind it out of reach.
-    /// Reading a big scan takes seconds, and without the card the window looks frozen after the click.</summary>
+    /// Reading a big scan takes seconds, and the card says how far along it is: a percentage, the files read of the files the scan
+    /// holds, and roughly how long is left, with a way to cancel.</summary>
     /// <param name="on">True shows the card and a wait cursor and refuses a second open; false puts things back.</param>
-    /// <param name="detail">Which scan is being opened, shown under the title; empty hides the line.</param>
-    private void ShowOpening(bool on, string detail = "")
+    /// <param name="info">The header of the scan being opened, which names it and says how many files to expect; null when it could not be read.</param>
+    private void ShowOpening(bool on, ScanFileInfo? info = null)
     {
         if (_openBusy is null)
         {
-            Icon icon = Icons.Make("Treemap", 20, "Accent");
-            icon.HorizontalAlignment = HorizontalAlignment.Center;
-            icon.VerticalAlignment = VerticalAlignment.Center;
-            var tile = new Border { Width = 44, Height = 44, CornerRadius = new CornerRadius(10), Child = icon, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 0, 16, 0) };
-            tile.Bind(Border.BackgroundProperty, this.GetResourceObservable("Control"));
+            _openTile = new Border { Width = 52, Height = 52, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
 
-            var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 3 };
-            words.Children.Add(new TextBlock { Text = Strings.Get("Scan_Opening"), FontSize = FontSizes.Subheading, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
-            _openBusyDetail = new TextBlock { FontSize = FontSizes.Body, TextWrapping = TextWrapping.Wrap, Classes = { "dim" } };
-            words.Children.Add(_openBusyDetail);
+            _openTitle = new TextBlock { FontSize = FontSizes.Display, FontWeight = FontWeight.Bold, TextWrapping = TextWrapping.Wrap };
+            _openDetail = new TextBlock { FontSize = FontSizes.Emphasis, TextWrapping = TextWrapping.Wrap, Classes = { "dim" } };
+            var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 4 };
+            words.Children.Add(_openTitle);
+            words.Children.Add(_openDetail);
+
+            _openPercent = new TextBlock { FontSize = 28, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+            _openPercent.Bind(TextBlock.ForegroundProperty, this.GetResourceObservable("Accent"));
 
             var top = new DockPanel();
-            DockPanel.SetDock(tile, Dock.Left);
-            top.Children.Add(tile);
+            DockPanel.SetDock(_openTile, Dock.Left);
+            DockPanel.SetDock(_openPercent, Dock.Right);
+            top.Children.Add(_openTile);
+            top.Children.Add(_openPercent);
             top.Children.Add(words);
 
-            var stack = new StackPanel { Spacing = 18 };
+            _openBar = new ProgressBar { Height = 8, MinHeight = 8, Minimum = 0, Maximum = 1, CornerRadius = new CornerRadius(4) };
+            _openFiles = new TextBlock { FontSize = FontSizes.Body, Classes = { "dim" } };
+            _openLeft = new TextBlock { FontSize = FontSizes.Body, HorizontalAlignment = HorizontalAlignment.Right, Classes = { "dim" } };
+            var counts = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12 };
+            counts.Children.Add(_openFiles);
+            Grid.SetColumn(_openLeft, 1);
+            counts.Children.Add(_openLeft);
+            var progress = new StackPanel { Spacing = 9 };
+            progress.Children.Add(_openBar);
+            progress.Children.Add(counts);
+
+            var note = new TextBlock { Text = Strings.Get("Scan_OpeningNote"), FontSize = FontSizes.Body, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Classes = { "dim" } };
+            var cancelButton = new Button { Content = Strings.Get("Dialog_Cancel"), Classes = { "tool" }, Height = 30, Padding = new Thickness(14, 0), Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            cancelButton.Click += (_, _) => _openCts?.Cancel();
+            var foot = new DockPanel();
+            DockPanel.SetDock(cancelButton, Dock.Right);
+            foot.Children.Add(cancelButton);
+            foot.Children.Add(note);
+            var footLine = new Border { BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 16, 0, 0), Child = foot };
+            footLine.Bind(Border.BorderBrushProperty, this.GetResourceObservable("Stroke"));
+
+            var stack = new StackPanel { Spacing = 20 };
             stack.Children.Add(top);
-            stack.Children.Add(new ProgressBar { IsIndeterminate = true, Height = 4, MinHeight = 4, Minimum = 0, Maximum = 1, CornerRadius = new CornerRadius(2) });
+            stack.Children.Add(progress);
+            stack.Children.Add(footLine);
 
             var card = new Border
             {
                 Child = stack,
-                Width = 420,
-                Padding = new Thickness(22, 20, 22, 22),
-                CornerRadius = new CornerRadius(12),
+                Width = 500,
+                Padding = new Thickness(28, 26, 28, 24),
+                CornerRadius = new CornerRadius(14),
                 BorderThickness = new Thickness(1),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
@@ -329,22 +386,72 @@ public partial class MainWindow
         }
 
         _opening = on;
-        _openBusyDetail!.Text = detail;
-        _openBusyDetail.IsVisible = detail.Length > 0;
         _openBusy.IsVisible = on;
         Cursor = on ? new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Wait) : null;
-        if (on)
+        if (!on)
         {
-            StatusText.Text = Strings.Get("Scan_Opening");
+            _openClock.Reset();
+            return;
         }
+
+        _openTile!.Child = OpeningTile(info);
+        _openTitle!.Text = info is null ? Strings.Get("Scan_Opening") : Strings.Format("Scan_OpeningName", DisplayName(info.RootPath));
+        _openDetail!.Text = info is null ? string.Empty : Strings.Format("Scan_OpeningFrom", SizeFormatter.Format(info.Bytes), Ago(info.ScannedUtc));
+        _openDetail.IsVisible = info is not null;
+        // Without a header there is no total to count toward, so the bar only shows that something is happening.
+        _openBar!.IsIndeterminate = info is null || info.FileCount <= 0;
+        _openBar.Value = 0;
+        _openPercent!.Text = _openBar.IsIndeterminate ? string.Empty : 0d.ToString("P0", System.Globalization.CultureInfo.CurrentCulture);
+        _openFiles!.Text = string.Empty;
+        _openLeft!.Text = string.Empty;
+        _openClock.Restart();
+        StatusText.Text = Strings.Get("Scan_Opening");
     }
 
-    /// <summary>The line under "Opening the scan…": what the file holds, from its header.</summary>
-    /// <param name="scanFilePath">The scan file about to be read.</param>
-    /// <returns>"C: · 487.77 GB · 5 minutes ago", or empty when the header cannot be read.</returns>
-    private static string OpeningDetail(string scanFilePath) => ScanFile.Peek(scanFilePath) is { } info
-        ? DisplayName(info.RootPath) + " · " + SizeFormatter.Format(info.Bytes) + " · " + Ago(info.ScannedUtc)
-        : string.Empty;
+    /// <summary>The mark on the opening card: the drive's cube, as full as the drive was when it was scanned, or a folder.</summary>
+    /// <param name="info">The header of the scan being opened; null gives the map icon.</param>
+    /// <returns>The mark, centered in its tile.</returns>
+    private Control OpeningTile(ScanFileInfo? info)
+    {
+        Control mark;
+        if (info is { FreeBytes: > 0 } && info.Bytes + info.FreeBytes > 0)
+        {
+            double fraction = Math.Clamp(info.Bytes / (double)(info.Bytes + info.FreeBytes), 0, 1);
+            mark = DriveTile(DriveKinds.TintColor(DriveKinds.Detect(info.RootPath)), fraction, FullnessAlarm(fraction), 52);
+        }
+        else
+        {
+            mark = Icons.Make(info is null ? "Treemap" : "Folder", 28, "Accent");
+        }
+        mark.HorizontalAlignment = HorizontalAlignment.Center;
+        mark.VerticalAlignment = VerticalAlignment.Center;
+
+        return mark;
+    }
+
+    /// <summary>Moves the opening card on: the bar, the percentage, the files read, and how long is left once that can be told.</summary>
+    /// <param name="files">The files read so far.</param>
+    /// <param name="total">The files the scan holds, from its header; 0 when unknown.</param>
+    private void ShowOpeningProgress(int files, int total)
+    {
+        // A report can arrive after the card has closed.
+        if (!_opening || total <= 0 || _openBar is null)
+        {
+            return;
+        }
+
+        double fraction = Math.Clamp(files / (double)total, 0, 1);
+        _openBar.Value = fraction;
+        _openPercent!.Text = fraction.ToString("P0", System.Globalization.CultureInfo.CurrentCulture);
+        _openFiles!.Text = Strings.Format("Scan_OpeningFiles", Math.Min(files, total), total);
+
+        // An estimate from the first moments jumps about, so it waits for a second and a tenth of the file.
+        double elapsed = _openClock.Elapsed.TotalSeconds;
+        double left = fraction > 0 ? elapsed * (1 - fraction) / fraction : 0;
+        _openLeft!.Text = elapsed >= 1 && fraction >= 0.1 && left >= 1
+            ? Strings.Format("Scan_OpeningLeft", (int)Math.Ceiling(left))
+            : string.Empty;
+    }
 
     /// <summary>Save as: writes the current scan to a file the user names, with its original scan time and method.</summary>
     private async Task SaveScanAsAsync()

@@ -74,6 +74,9 @@ public static class MockSystem
 
     /// <summary>How many files each place's tree holds, counted once: the trees are the same on every run, so the saved scans can say
     /// the number the map will show when one is opened.</summary>
+    /// <summary>From this size up a file counts as large, and changes little from one day to the next.</summary>
+    private const long LargeFile = 1L << 30;
+
     private static readonly Dictionary<string, int> FileCounts = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The number of files in a place's tree.</summary>
@@ -90,6 +93,61 @@ public static class MockSystem
             }
             return files;
         }
+    }
+
+    /// <summary>The history of a mock place: how full it was at nine scans over two weeks, ending with yesterday's scan and
+    /// today's, so the Changes view has a timeline to draw.</summary>
+    /// <param name="root">The place's tree from <see cref="Build"/>.</param>
+    /// <param name="info">The header of the scan on screen.</param>
+    /// <param name="baseline">The header of the scan it is compared with.</param>
+    /// <returns>The scans, oldest first. The earlier ones climb unevenly toward yesterday's size, with one larger step, as a drive in use does.</returns>
+    public static IReadOnlyList<ScanPoint> History(FsNode root, ScanFileInfo info, ScanFileInfo baseline)
+    {
+        long now = info.Bytes;
+        long before = root.BaselineSize ?? now;
+        long total = now + info.FreeBytes;
+        // How far below yesterday each earlier scan was, in thousandths of yesterday's size, and how many days before it.
+        (int Days, int Below)[] earlier = { (13, 46), (11, 43), (9, 41), (6, 14), (4, 11), (3, 13), (1, 4) };
+        var points = new List<ScanPoint>();
+        foreach ((int days, int below) in earlier)
+        {
+            long used = before - before / 1000 * below;
+            points.Add(new ScanPoint(baseline.ScannedUtc.AddDays(-days).AddHours(-days % 5), used, info.FreeBytes == 0 ? 0 : total - used, info.FileCount));
+        }
+        points.Add(new ScanPoint(baseline.ScannedUtc, before, info.FreeBytes == 0 ? 0 : total - before, info.FileCount));
+        points.Add(new ScanPoint(info.ScannedUtc, now, info.FreeBytes, info.FileCount));
+
+        return points;
+    }
+
+    /// <summary>The pretend PC's notes: a handful on every drive, of all three kinds, so the side
+    /// panel, its filter and the map's marks have something to show whichever sample scan is open.</summary>
+    /// <returns>Notes on folders the sample drives have, written over the last months.</returns>
+    public static NoteBook Notes()
+    {
+        DateTime now = DateTime.UtcNow;
+        var book = new NoteBook();
+        book.Set(new FolderNote(@"C:\Users\User\Videos\Recordings", NoteTag.Keep, "Raw footage. Not backed up anywhere else yet.", now.AddDays(-24)));
+        book.Set(new FolderNote(@"C:\Games Library\common\Game One", NoteTag.CanGo, "Finished it. Uninstall when I need the room.", now.AddDays(-6)));
+        book.Set(new FolderNote(@"C:\Windows.old", NoteTag.AskFirst, "Check that the upgrade went fine before this goes.", now.AddDays(-2)));
+        book.Set(new FolderNote(@"C:\Users\User\Downloads", NoteTag.CanGo, "Mostly installers that have already been run. Sort through it first.", now.AddDays(-11)));
+        book.Set(new FolderNote(@"C:\Users\User\Games", NoteTag.Keep, "Save files and mods. The games themselves are in Games Library.", now.AddDays(-40)));
+        book.Set(new FolderNote(@"C:\Windows\Installer", NoteTag.Keep, "Looks like junk, but Windows needs it to repair and remove programs.", now.AddDays(-63)));
+        book.Set(new FolderNote(@"C:\ProgramData\Package Cache", NoteTag.AskFirst, "Installers kept for repairs. Read up before clearing it.", now.AddDays(-17)));
+        book.Set(new FolderNote(@"D:\Photos", NoteTag.Keep, "The only copy of these years.", now.AddDays(-120)));
+        book.Set(new FolderNote(@"D:\Virtual Machines\Old Windows", NoteTag.CanGo, "Not started since the move to the new PC.", now.AddDays(-9)));
+        book.Set(new FolderNote(@"D:\Archive\Old PC", NoteTag.AskFirst, "Look for the tax papers in here before it goes.", now.AddDays(-75)));
+        book.Set(new FolderNote(@"D:\Installers", NoteTag.CanGo, "All of these can be downloaded again.", now.AddDays(-28)));
+        book.Set(new FolderNote(@"E:\Library\shadercache", NoteTag.CanGo, "Rebuilds itself. The first start of each game is slower afterwards.", now.AddDays(-13)));
+        book.Set(new FolderNote(@"E:\Mods\Saves Backup", NoteTag.Keep, "Years of save files.", now.AddDays(-52)));
+        book.Set(new FolderNote(@"E:\Captures", NoteTag.AskFirst, "Pick out the clips worth keeping, then clear the rest.", now.AddDays(-5)));
+        book.Set(new FolderNote(@"F:\Phone Backup", NoteTag.Keep, "The old phone is gone. This is all there is.", now.AddDays(-90)));
+        book.Set(new FolderNote(@"F:\System Images\Image 01", NoteTag.CanGo, "The oldest image. The two newest are enough.", now.AddDays(-20)));
+        book.Set(new FolderNote(@"F:\Old Laptop", NoteTag.AskFirst, "Photos in here are not backed up anywhere else yet.", now.AddDays(-66)));
+        book.Set(new FolderNote(@"G:\Install Media", NoteTag.Keep, "Bootable. Needed if the PC will not start.", now.AddDays(-45)));
+        book.Set(new FolderNote(@"G:\Photos to Print", NoteTag.CanGo, "Printed last month.", now.AddDays(-8)));
+
+        return book;
     }
 
     /// <summary>The mock saved scans, newest first.</summary>
@@ -652,7 +710,7 @@ public static class MockSystem
 
     // ------------------------------------------------------------------ baseline
 
-    /// <summary>Assigns a stable baseline to every node: 12% new, 28% grew, 22% shrank, rest unchanged; a few folders also lost files.</summary>
+    /// <summary>Assigns a stable baseline to every node, a day's worth of change: about 3% new, 9% grew and 6% shrank, each by a few percent, the rest unchanged; a few folders also lost files.</summary>
     /// <param name="node">The subtree root; every descendant gets <see cref="FsNode.HasBaseline"/> and its baseline sizes.</param>
     /// <param name="comparison">Receives the gone items of the folders <see cref="GoneFrom"/> names.</param>
     /// <returns>The subtree's baseline size in bytes, gone items included, which becomes the folder's own baseline.</returns>
@@ -700,54 +758,56 @@ public static class MockSystem
         switch (folder.Name)
         {
             case "Downloads":
-                yield return GoneFile("old_installer.iso", 4.1 * GB);
+                yield return GoneFile("old_installer.iso", 1.4 * GB);
                 yield return GoneFile("archive_old.zip", 310 * MB);
                 break;
             case "Download" when folder.Parent?.Name == "SoftwareDistribution":
-                for (int i = 1; i <= 9; i++)
+                for (int i = 1; i <= 3; i++)
                 {
                     yield return GoneFile($"update_old_{i:00}.cab", (120 + i * 95) * MB);
                 }
                 break;
             case "Recordings":
-                yield return GoneFile("recording_00.mp4", 2.4 * GB);
+                yield return GoneFile("recording_00.mp4", 640 * MB);
                 break;
             case "content" when folder.Parent?.Name == "Game One":
-                yield return GoneFile("content_15.pak", 3.3 * GB);
+                yield return GoneFile("content_15.pak", 780 * MB);
                 break;
             case "Temp":
-                yield return GoneDir("installer_cache", 860 * MB, 212);
+                yield return GoneDir("installer_cache", 260 * MB, 212);
                 break;
             case "Shader Cache":
-                yield return GoneDir("old_driver", 1.2 * GB, 48);
+                yield return GoneDir("old_driver", 340 * MB, 48);
                 break;
             // ---- the other drives
             case "Films":
-                yield return GoneFile("film_00.mkv", 21.4 * GB);
+                yield return GoneFile("film_00.mkv", 4.7 * GB);
                 break;
             case "Installers":
                 yield return GoneFile("setup_old.exe", 1.6 * GB);
                 yield return GoneFile("driver_pack.zip", 740 * MB);
                 break;
             case "downloading":
-                yield return GoneDir("finished_update", 18.2 * GB, 96);
+                yield return GoneDir("finished_update", 2.6 * GB, 96);
                 break;
             case "shadercache":
-                yield return GoneDir("old_shaders", 6.3 * GB, 310);
+                yield return GoneDir("old_shaders", 900 * MB, 310);
                 break;
             case "System Images":
-                yield return GoneDir("Image 00", 164 * GB, 3);
+                yield return GoneDir("Image 00", 12 * GB, 3);
                 break;
             case "Photos to Print":
                 yield return GoneFile("print_00.jpg", 9 * MB);
                 break;
             case "Containers":
-                yield return GoneFile("image_old.tar", 1.9 * GB);
+                yield return GoneFile("image_old.tar", 420 * MB);
                 break;
         }
     }
 
-    /// <summary>The size a file had in the baseline, decided by a hash of its name so the same name always changes the same way.</summary>
+    /// <summary>The size a file had in the baseline, decided by a hash of its name so the same name always changes the same way.
+    /// The changes are what one ordinary day leaves behind: most files are untouched, a few small ones are new, some grew or shrank
+    /// by a few percent, and a file of a gigabyte or more at most grew a little, since nobody gains a 10 GB file overnight.</summary>
     /// <param name="file">A file node with its current <see cref="FsNode.Size"/> set.</param>
     /// <returns>Null for a file that is new since the baseline, a smaller size for one that grew, a larger size for one that shrank, or the current size.</returns>
     private static long? BaselineOf(FsNode file)
@@ -759,19 +819,25 @@ public static class MockSystem
         }
 
         double fraction = ((uint)hash % 100) / 100.0;
-        if (fraction < 0.12)
+        if (file.Size >= LargeFile)
+        {
+            // A large file only ever grew, by up to half a percent: a log, a database, a game's data after a patch.
+            return fraction < 0.10 ? file.Size - (long)Math.Round(file.Size * (0.001 + fraction * 0.04)) : file.Size;
+        }
+
+        if (fraction < 0.03)
         {
             return null;   // new since the baseline
         }
 
-        if (fraction < 0.40)
+        if (fraction < 0.12)
         {
-            return file.Size - (long)Math.Round(file.Size * (fraction - 0.1));   // grew
+            return file.Size - (long)Math.Round(file.Size * (fraction - 0.02) * 0.8);   // grew, by 1 to 8 percent
         }
 
-        if (fraction < 0.62)
+        if (fraction < 0.18)
         {
-            return file.Size + (long)Math.Round(file.Size * (fraction - 0.4) * 0.6);   // shrank
+            return file.Size + (long)Math.Round(file.Size * (fraction - 0.11) * 0.7);   // shrank, by 1 to 5 percent
         }
 
         return file.Size;

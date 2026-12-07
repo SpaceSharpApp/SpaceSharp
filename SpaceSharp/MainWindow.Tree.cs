@@ -24,6 +24,24 @@ public partial class MainWindow : ITreeHost
         set => _settings.TreeListFiles = value;
     }
 
+    string ITreeHost.Columns
+    {
+        get => _settings.TreeColumns;
+        set => _settings.TreeColumns = value;
+    }
+
+    void ITreeHost.SelectForMenu(FsNode? node)
+    {
+        if (node is null)
+        {
+            Treemap.ClearSelection();
+        }
+        else
+        {
+            Treemap.SelectMany(new[] { node });
+        }
+    }
+
     IBrush ITreeHost.CategoryBrush(FileCategory category) => CategoryBrush(category);
 
     void ITreeHost.ShowOnMap(FsNode node) => ShowOnMap(node);

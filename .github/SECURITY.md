@@ -12,7 +12,7 @@ Only the latest release receives fixes. Please check that the problem is still p
 
 Three things read more than metadata, and each only when you start it. **Find duplicates** (Ctrl+D) opens files of equal size and hashes their contents with SHA-256 to tell copies apart; the hashes stay in memory and are gone when the window closes. **Inspect** on a single file asks the Windows shell for that file's icon. The palette creator's **From a picture** reads the one image you pick, to take its colors.
 
-**Administrator rights.** The main window never runs elevated. For the fast scan it starts a second copy of its own exe with the `runas` verb (Windows shows the UAC prompt), that copy reads the file table, streams its progress back over a named pipe whose name contains a random GUID, writes the finished tree to a temporary file in the scans folder for the main window to pick up, and exits. The helper takes its instructions from its command line only and does nothing but that one scan. If you decline the prompt, the scan falls back to a normal folder walk without elevation. The portable exe, the Setup build and the MSI all behave the same way.
+**Administrator rights.** On Windows SpaceSharp runs as administrator. When it is started without those rights it starts itself again with the `runas` verb (Windows shows the UAC prompt) and the first copy ends; this happens before any window opens. The rights are what the fast scan needs to open a volume and read its file table, and the app reads it in its own process. Everything else the app does then runs with the same rights: deleting, opening a file or folder from the map, and starting Explorer or Visual Studio Code. If you decline the prompt, or start the app with `--no-elevate`, it runs as you and scans with a normal folder walk. The portable exe, the Setup build and the MSI all behave the same way.
 
 **Writing.** It writes only to places under your own profile:
 
@@ -44,4 +44,4 @@ Every exe, installer and MSI carries that signature; check it in the file's Prop
 
 ## Scope
 
-In scope: anything that lets SpaceSharp read, delete or change something you did not ask it to, run code you did not intend, escalate privileges beyond the one UAC prompt described above, or reach the network in a way not described here. Out of scope: issues that require an already-compromised machine or administrator account, social engineering, and the behavior of Windows itself (the Recycle Bin, UAC, SmartScreen).
+In scope: anything that lets SpaceSharp read, delete or change something you did not ask it to, run code you did not intend, gain privileges without the UAC prompt described above, or reach the network in a way not described here. Out of scope: issues that require an already-compromised machine or administrator account, social engineering, and the behavior of Windows itself (the Recycle Bin, UAC, SmartScreen).

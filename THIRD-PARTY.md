@@ -30,7 +30,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 ### .NET, Avalonia and SkiaSharp
 
-The app is built on .NET 10, https://github.com/dotnet/runtime, MIT license, Copyright (c) .NET Foundation and Contributors. The interface is Avalonia UI, https://avaloniaui.net (NuGet packages `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`, all 12.2.0), MIT license, Copyright (c) AvaloniaUI OÜ and contributors. Avalonia draws through SkiaSharp (3.119, the version Avalonia brings with it), https://github.com/mono/SkiaSharp, MIT license, Copyright (c) Microsoft Corporation, which wraps Google's Skia graphics library (BSD 3-Clause license, Copyright (c) Google LLC). The portable and Setup builds carry the runtime inside them (self-contained); the Small build expects the .NET Runtime to be installed.
+The app is built on .NET 11, https://github.com/dotnet/runtime, MIT license, Copyright (c) .NET Foundation and Contributors. The interface is Avalonia UI, https://avaloniaui.net (NuGet packages `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`, all 12.2.1), MIT license, Copyright (c) AvaloniaUI OÜ and contributors. Avalonia draws through SkiaSharp (3.119, the version Avalonia brings with it), https://github.com/mono/SkiaSharp, MIT license, Copyright (c) Microsoft Corporation, which wraps Google's Skia graphics library (BSD 3-Clause license, Copyright (c) Google LLC). The portable and Setup builds carry the runtime inside them (self-contained); the Small build expects the .NET Runtime to be installed.
 
 ### Inter
 

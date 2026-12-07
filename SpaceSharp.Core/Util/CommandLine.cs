@@ -30,6 +30,11 @@ public sealed class CommandLine
     {
         get; private set;
     }
+    /// <summary>Start as the user who started the app, without asking Windows for administrator rights first.</summary>
+    public bool NoElevate
+    {
+        get; private set;
+    }
     /// <summary>Start on <see cref="Services.MockSystem"/>.</summary>
     public bool Mock
     {
@@ -84,6 +89,9 @@ public sealed class CommandLine
             {
                 case "--help" or "-h" or "/?":
                     parsed.ShowHelp = true;
+                    break;
+                case "--no-elevate":
+                    parsed.NoElevate = true;
                     break;
                 case "--mock":
                     parsed.Mock = true;
@@ -177,5 +185,6 @@ public sealed class CommandLine
         "  SpaceSharp.exe --open scan.sharpmap   same, explicit\n" +
         "  SpaceSharp.exe --compare old.sharpmap D:\\   scan D:\\ and compare with a saved scan\n" +
         "  SpaceSharp.exe --scan D:\\             same as the bare path\n" +
+        "  SpaceSharp.exe --no-elevate           start without administrator rights; drives are read folder by folder\n" +
         "  SpaceSharp.exe --help                 this text\n";
 }

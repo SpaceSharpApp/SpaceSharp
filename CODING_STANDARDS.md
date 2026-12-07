@@ -1084,7 +1084,7 @@ A change that is "only renames" can still break the app at runtime. Before renam
 | Settings | property names in `AppSettings` are the `settings.json` keys | the setting resets for every user |
 | Saved scans, custom palettes, CSV | `.sharpmap` layout, `[JsonPropertyName]`, column order | files written by older versions stop loading |
 | Command line | `--scene`, `--shot`, `--audit` in `CommandLine.cs` and the PowerShell tools | the scripts break |
-| P/Invoke | signatures and struct layouts in `MftScanner`, `ElevatedScan`, `TitleBarTheme`, `ShellProperties` | Windows does not care what the names say; the offsets must match |
+| P/Invoke | signatures and struct layouts in `MftScanner`, `TitleBarTheme`, `ShellProperties` | Windows does not care what the names say; the offsets must match |
 
 Renaming a parameter is safe only after grepping for `name:` uses of it; a named argument in a caller is a compile error you will not see until the caller builds.
 

@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>Du har den nyeste version</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>Opdatering mislykkedes</value></data>
   <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>{0:N0} beskyttede mapper kunne ikke læses, så kortet mangler deres indhold.</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>1 beskyttet mappe kunne ikke læses, så kortet mangler dens indhold.</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>{0} dage siden</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>{0} timer siden</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>for en time siden</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} brugt af {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Lokal disk</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} af {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 måned</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 år</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 år</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 måneder</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 år</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 måneder</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>Alle størrelser</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>Alle tidspunkter</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>Filer og mapper</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>Kun filer</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>Kun mapper</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>Større end</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} filer · {1} matcher</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} filer · {1}: {2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>Navn</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>En del af navnet eller et mønster som *.iso</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>Intet filter: Alt vises</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>Ikke ændret i</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>Intet matcher: {0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>Intet matcher</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>Hurtigfiltre</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>Vis</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>Mindre end</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>Størrelse på hver fil</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>Sidst ændret</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>{0} til {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>Over {0}</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>Under {0}</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>{0} til {1} siden</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>Mere end {0} siden</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>Inden for de sidste {0}</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>Vis {0} typer mere</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>Vis færre typer</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>største først</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>Træk i et håndtag for at sætte området. Med tastaturet flytter Venstre og Højre det nederste håndtag, og Skift sammen med dem det øverste.</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ noget indhold kunne ikke læses</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> ({0} filstørrelse)</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} filer</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>Næste farvetilstand</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Åbn en gemt scanning</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>Panorer, mens der er zoomet ind</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>Panel med største filer, mapper og typer</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>Panelet med drev og noter</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>Præstationer</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>Vis eller skjul ledig plads</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>Kortstil Klassisk eller Moderne</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Delete</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>Dybde</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>Afvis</value></data>
   <data name="Main_Done" xml:space="preserve"><value>Færdig</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>Dobbeltklik</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>Drev</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Panel med drev og største elementer (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Panelet med drev og noter (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc annullerer også</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>Alt, der ikke matcher, nedtones på kortet.</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>Undersøg</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>Installér, og genstart</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>Største elementer</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Noter</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>Hvad du ved om {0}</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>Behold</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>Kan slettes</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>Spørg først</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Skriv en note om det markerede element</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>Markér først en mappe eller fil på kortet, og skriv så noten.</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · noteret {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>Ikke i denne scanning</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>Rediger</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>Note om {0}</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>Hvad er dette, og kan det slettes?</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>Gem note</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>Note…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>Dette er markeret Behold</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>{0} har en note, der siger Behold: "{1}" Vil du slette alligevel?</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} er markeret Behold. Vil du slette alligevel?</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>Slet alligevel</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>Hvad skal der ske med det</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>Hvorfor</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>Spørger to gange, før det slettes.</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>Kan trygt fjernes, når du mangler pladsen.</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>Undersøg det, eller spørg nogen, før det fjernes.</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} af {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>Vises i sidepanelet og markeres på kortet.</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>Fjern note</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>Kortlæg et helt drev på få sekunder</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>Flyt til Papirkurv</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>Intet filter</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>Scan igen (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>Scan denne mappe igen</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>Luk scanningen</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>Genstart som administrator</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>Gem scanning som…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>Scan mappe</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>Vælg alle matchende filer (Ctrl+A), og tryk derefter på Delete for at flytte dem til Papirkurven</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>Vis i Stifinder</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>Vis kun denne filtype</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>Vis hele kortet (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>SpaceSharp kan læse drevets filtabel direkte i stedet for at gennemgå hver mappe. Det kræver administratorrettigheder, så appen skal genstartes én gang. Mapper og andre filsystemer scannes på normal vis under alle omstændigheder.</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>Stop sammenligning</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>Tema</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>Øverste mappe</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>Brug enhver palet i begge temaer</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>Fra: vælger du en palet lavet til det andet tema, skiftes der til det tema, så en lys palet tager det lyse tema med sig. Til: paletten bruges, som den er, lyse paletter i mørkt tema og mørke paletter i lyst.</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>Hurtig NTFS-scanning</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Læser drevets filtabel direkte, så et helt drev kortlægges på sekunder i stedet for minutter. Windows beder om administratortilladelse én gang pr. scanning; selve appen forbliver, som den er. Siger du nej, kører den normale scanning, og du bliver ikke spurgt igen, før SpaceSharp genstarter. Andre filsystemer og enkelte mapper bruger altid den normale scanning.</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Læser drevets filtabel direkte, så et helt drev kortlægges på sekunder i stedet for minutter. Slå det fra for at gennemgå mapperne i stedet, hvilket er langsommere, men virker ens på alle drev. Andre filsystemer og enkelte mapper bruger altid den normale scanning.</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>Tæl hardlinks én gang</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>Læser hver fils antal links, så data med flere navne, f.eks. Windows' WinSxS-mappe, tælles én gang. Langsommere på store drev.</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>Detaljer ved markøren</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}: {2:N0} filer · {3}. F5 scanner igen.</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>Åbnede scanningen fra</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>Åbner scanningen…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>Åbner {0}</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · scannet {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} af {1:N0} filer</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>Cirka {0:N0} s tilbage</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>Intet scannes igen. Dette læser det gemte kort.</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>Klik på en udfyldt prik for at sammenligne med den scanning</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>Læser scanningen fra {0}…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>Den forrige scanning blev lavet på en anden måde ({0} mod {1}), så den sammenlignes ikke. Det bliver den næste scanning af samme slags.</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>Ny scanning annulleret</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>Scannede {0} igen · {1:N0} filer · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>Opdatering tilgængelig</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>Installationen tager cirka et minut og genstarter SpaceSharp. Dine indstillinger og gemte scanninger bevares.</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>Nyheder</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>Du har {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} er klar</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Version {0} er klar</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>Mind mig om det senere</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>Nyheder i {0}</value></data>
   <data name="Update_Later" xml:space="preserve"><value>Senere</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>Gemte scanninger åbnes med det samme og sammenlignes med den nye.</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>Scan en mappe</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>Åbn en gemt scanning…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>Hele drev på sekunder med administratorrettigheder.</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>{0} scannet</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>{0} brugt</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>af {0} på de scannede drev</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>Scan {0} nu</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>scanninger</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>Hele drev på sekunder</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>Med administratorrettigheder læser SpaceSharp NTFS-filtabellen i stedet for at gennemgå hver mappe.</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>Behold gemte scanninger i</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>Automatisk gemte scanninger, der er ældre end dette, slettes, når SpaceSharp starter. Scanninger, du selv har gemt som filer, røres aldrig.</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>Gemte scanninger</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · største: {0} ({1})</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>{0} på steder, der normalt er sikre at tømme. Intet slettes, før du siger til.</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>Intet oplagt at rydde.</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Ingen Windows.old, ingen store caches, ingen Papirkurv eller Overførsler med et års støv på. Største elementer til venstre er det næste sted at kigge.</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Ingen Windows.old, ingen store caches, ingen Papirkurv eller Overførsler med et års støv på.</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>Desuden: {0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} er ikke rørt i over et år. Hold markøren over en måned for at se den på kortet, klik for at filtrere.</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}: {1} i {2:N0} filer</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Panel_BandTip" xml:space="preserve"><value>Filtrer kortet til filer, der senest er ændret {0}</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>Vis eller skjul filteret (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>Filter · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>Type</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>Størrelse</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>Alder</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>Vis</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>Prøv</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>alle</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>over {0}</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>under {0}</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>urørt {0}</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>inden for {0}</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>filer</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>mapper</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>andel af scanningen</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>Alle</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1 md.</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 md.</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 md.</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1 år</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2 år</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 år</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>{0} valgt · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>Intet valgt: alle typer</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>af {0} scannet</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>Ryd alle</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>Filterlayout</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>En skuffe over højre side af kortet med alle knapper (standard) eller en bjælke under stien med én pille pr. betingelse. Ctrl+F åbner begge.</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>Bjælke under stien</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>Skuffe over kortet</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>Navn eller mønster, f.eks. *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>Kort</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>Kortet over scanningen (B skifter mellem visningerne)</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>Træ</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Tree_ColShare" xml:space="preserve"><value>Andel af overmappen</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>Åbn første niveau</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>Åbner mapperne på første niveau. Dybere mapper åbnes én ad gangen</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>Klik for at sortere. Træk for at flytte kolonnen, eller træk i kanten for at ændre bredden</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>Nulstil kolonner</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>Luk alle</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>{0:N0} mapper · {1:N0} filer · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>Indsigt</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Insights_Title" xml:space="preserve"><value>Indsigt</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>Scanner… oversigten vises, når det er færdigt.</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>Scannet</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} filer · {1:N0} mapper · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>fra filtabellen</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>mappegennemgang</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>Ledig på {0}</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{0} af {1}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} brugt · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>Ledig plads</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} steder · {1} markeret</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>Urørt i et år</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>{0} af scanningen · {1:N0} filer</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>Siden sidste scanning</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · {1:N0} nye filer</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>Ingen tidligere scanning</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>Scan igen en anden dag for at se, hvad der er ændret</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0} udgør {1} af scanningen, mest under {2}. Derefter {3} med {4}.</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Insights_After" xml:space="preserve"><value>Efter</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} fuld · {1} ledig</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>Den ravfarvede del af den øverste bjælke er det, de afkrydsede steder fylder nu; den nederste bjælke er drevet uden dem.</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} urørt i over et år · klik på en måned eller et bånd for at filtrere</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>Største, urørt i et år eller mere</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>hvor som helst i scanningen</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>Scan dette drev igen en anden dag, så viser dette kort, hvad der voksede, skrumpede og kom til i mellemtiden. En gemt scanning kan også sammenlignes via Scanningsfil › Sammenlign med en gemt scanning.</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>Voksede</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>Skrumpede</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Insights_CompareSaved" xml:space="preserve"><value>Sammenlign med en gemt scanning…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} nye filer</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>modtager træet fra administratorhjælperen</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>Denne version</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>Hjælp og feedback</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>Projekt</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="About_BuildInstalled" xml:space="preserve"><value>Installeret</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp er bygget på åbent arbejde</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Tak til menneskene bag det.</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>Kortet</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>Layoutet er det kvadrerede trækort fra [Bruls, Huizing og van Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf), udgivet i 2000. Ideen om at vise en disk som et kort kommer fra [SpaceMonger](https://www.stardock.com/products/spacemonger/) af Sean Werkema, og trækort i sig selv fra Ben Shneiderman (1991).</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>Software</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>Skrevet i C# på [.NET 10](https://dotnet.microsoft.com). Brugerfladen er [Avalonia UI](https://avaloniaui.net), tegnet med [SkiaSharp](https://github.com/mono/SkiaSharp), i skrifttypen [Inter](https://rsms.me/inter/) af Rasmus Andersson. Ikonerne er fra [Lucide](https://lucide.dev), en videreførelse af Feather af Cole Bemis. Installationsprogrammet og opdateringerne på Windows kommer fra [Velopack](https://velopack.io) af Caelan Sayler. Alle er MIT-licenseret, undtagen Lucide (ISC) og Inter (SIL Open Font License).</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>Sprog</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>Norsk er forfatterens eget; de 16 andre oversættelser er maskinlavede og venter stadig på gennemgang af en med sproget som modersmål. Hvis noget lyder forkert på dit sprog, [sig til på GitHub](https://github.com/SpaceSharpApp/SpaceSharp/issues).</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>Fulde licenstekster</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Ach_Collector_Name" xml:space="preserve"><value>Samler af alt</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>Låste alle de andre præstationer op. Der er ikke mere at finde, og det er hele pointen med appen.</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>Lavet forskelligt ({0} mod {1}): forskellene omfatter filer, som kun én metode ser.</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>Oversigt</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>Alle ændringer</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} er {1} mere fyldt end {2}.</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} er {1} mindre fyldt end {2}.</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} har samme størrelse som {1}.</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>{0} kom ind og {1} gik ud. Uændrede filer: {2:N0}.</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>Hvor pladsen blev af</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>Hvad der forsvandt</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>Intet voksede.</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>Intet forsvandt.</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>Og {0} mere i mindre ændringer.</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>{0:N0} nye</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>{0:N0} voksede</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>{0:N0} væk</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>{0:N0} skrumpede</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>Ny fil</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>Var {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>Brugt plads, scanning for scanning</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>Dette fyldes ud, efterhånden som du scanner. Der er én scanning indtil videre.</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>I dette tempo er {0} fuld om cirka {1:N0} dage.</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>I en programmappe: {0:N0} af dem, i Windows, Program Files, ProgramData, AppData eller en spil- eller byggemappe. Et program, der har brug for dem, holder op med at virke, indtil de lægges tilbage fra papirkurven.</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>I en programmappe: {0:N0} af dem, i Windows, Program Files, ProgramData, AppData eller en spil- eller byggemappe. Et program, der har brug for dem, holder op med at virke, og der er ingen papirkurv at hente dem tilbage fra.</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>I en programmappe: {0:N0} af de afkrydsede kopier, i Windows, Program Files, ProgramData, AppData eller en spil- eller byggemappe. Et program, der har brug for sin kopi, holder op med at virke. Behold dem og afkryds kopierne andre steder.</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Stats_Cleanup" xml:space="preserve"><value>Midlertidige filer og cache</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>det, oprydningslisten i Indsigt indeholder</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>De største filer og mapper i området. Klik på en for at se den på kortet.</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>søg for at se, hvad kopierne koster</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>Kan genskabes</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>ingen projekter fundet</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules, .git og byggeoutput</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} filer på nul byte</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>Filtyper, filalder og de største filer og mapper findes i Statistik.</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>Åbn Statistik</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Støtter</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp er gratis og bliver ved med at være det. Disse personer har bidraget med en [støttenøgle](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp er gratis og bliver ved med at være det. En [støttenøgle](https://spacesharp.app/supporter/) er en måde at sige tak på, og den sætter dit navn her.</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>Bygget med</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>Skrifttyper</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>Ideen</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>Det runtime, appen kører på</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>Vinduerne, knapperne og alt det, du klikker på</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>Tegner kortet</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>Installationen og opdateringerne</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>Ikonerne</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>Skrifttypen i brugerfladen</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>Den valgfri læseskrifttype, under Indstillinger</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>Sætter navnet SpaceSharp</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>Trækort</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>Kvadrerede trækort</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>Et hierarki tegnet som kasser i kasser</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>Layoutet, der holder kasserne tæt på kvadratiske</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>En disk vist som et kort</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft, på Skia fra Google</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>Lucide-bidragyderne, efter Feather af Cole Bemis</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Minimer</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Maksimer</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>Gendan</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>Størst af {0:N0} filer her</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>Voksede {0} siden sidste scanning</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>Skrumpede {0} siden sidste scanning</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code blev ikke fundet på denne computer. Installer det, eller sørg for, at kommandoen "code" er i PATH, og prøv igen.</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code kunne ikke installere udvidelsen.</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Installer igen</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>Version {0} er installeret</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>Opdater til {0}</value></data>
 </root>

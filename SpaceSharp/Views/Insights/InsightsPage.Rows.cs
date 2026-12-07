@@ -14,7 +14,7 @@ using static SpaceSharp.Views.ViewParts;
 
 namespace SpaceSharp.Views;
 
-/// <summary>The Insights view: the rows that open one at a time, and their header visuals.</summary>
+/// <summary>The Insights view: the topics down the left, the one that is open on the right, and the small visuals a topic shows.</summary>
 public sealed partial class InsightsPage
 {
     /// <summary>The four age-band colors in <see cref="InspectSummary.AgeBucket"/> order: amber, bright to dim.</summary>
@@ -122,6 +122,37 @@ public sealed partial class InsightsPage
         }
     }
 
+    /// <summary>The Untouched topic: how much of the scan has not been changed for a year or more, the four age bands as a
+    /// bar, and the largest such files. Left out when nothing is that old.</summary>
+    private void BuildUntouchedRow()
+    {
+        SizeMeasure measure = Host.Measure;
+        FsNode root = Root!;
+        long untouchedBytes = _bandSums![2] + _bandSums[3];
+        if (untouchedBytes <= 0)
+        {
+            return;
+        }
+        int untouchedFiles = _bandFiles![2] + _bandFiles[3];
+        long scannedBytes = Math.Max(1, root.SizeFor(measure) - (root.FreeSpaceNode?.SizeFor(measure) ?? 0));
+        Grid visual = StackedBar(_bandSums.Select((bytes, band) => ((double)bytes / scannedBytes, BandBrush(band))));
+        string facts = Strings.Format("Insights_UntouchedDetail", InspectSummary.Percent((double)untouchedBytes / scannedBytes), untouchedFiles);
+        var show = new Button { Content = Strings.Get("Cleanup_Show"), Classes = { "tool" }, Height = 26, Padding = new Thickness(8, 0), FontSize = FontSizes.Small };
+        show.Click += (_, _) => Host.FilterOnMap("older than 1 year is:file");
+        Row("Untouched", Strings.Get("Insights_Untouched"), SizeFormatter.Format(untouchedBytes), visual, facts, out StackPanel body, show);
+
+        TextBlock heading = Small(Strings.Get("Insights_OldestLargest"));
+        heading.Margin = new Thickness(0, 4, 0, 2);
+        body.Children.Add(heading);
+        DateTime yearAgo = _insightsNow.AddDays(-365);
+        _oldest ??= root.DescendantFiles()
+            .Where(file => file.LastWriteUtc > DateTime.MinValue && file.LastWriteUtc < yearAgo)
+            .OrderByDescending(file => file.SizeFor(measure))
+            .Take(ListLines)
+            .ToList();
+        AddFileLines(body, _oldest, measure);
+    }
+
     /// <summary>The since-last-scan row: dim with a hint when no scan is compared; otherwise the net change, grew, shrank and new in the header and the six biggest changes open.</summary>
     private void BuildChangesRow()
     {
@@ -166,7 +197,7 @@ public sealed partial class InsightsPage
         Fit.Columns(strip, 3, 1, 8);
         body.Children.Add(strip);
 
-        foreach (TopRow? topRow in TopLists.Build(root, TopListKind.Changes, measure, Host.Scheme).Take(6))
+        foreach (TopRow? topRow in TopLists.Build(root, TopListKind.Changes, measure, Host.Scheme).Take(ListLines))
         {
             var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,76") };
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
@@ -251,23 +282,27 @@ public sealed partial class InsightsPage
         return parts;
     }
 
-    private const double RowTitleWidth = 170;
-    private const double RowNumberWidth = 110;
     private const double RowVisualWidth = 210;
 
-    private UniformGrid? _tiles;
+    /// <summary>Below this width the topics sit above the open one, not beside it.</summary>
+    private const double SideBySideWidth = 760;
+    private const double TopicListWidth = 250;
+    /// <summary>The room the line about Statistics takes under the open topic: its top margin and its button.</summary>
+    private const double StatisticsLineHeight = 12 + 28;
+    /// <summary>How many lines a topic's list of items shows; the card has the height for them.</summary>
+    private const int ListLines = 14;
+
     private List<InsightRow>? _rows;
     private ExtraFacts? _extra;
-    private Border? _rowsBox;
+    private Grid? _shell;
+    private StackPanel? _detailSide;
+    private Border? _detailBox;
 
-    /// <summary>One row of the Insights view: its header, its body and the controls that hide when the view is narrow.</summary>
-    /// <param name="Key">The row's name in settings, such as "Cleanup".</param>
-    /// <param name="Container">The whole row, header and body.</param>
-    /// <param name="Header">The clickable line.</param>
-    /// <param name="Body">The content shown only while open.</param>
-    /// <param name="Chevron">The arrow at the left, turned when open.</param>
-    /// <param name="Visual">The small bar or text in the header; null when the row has none.</param>
-    private sealed record InsightRow(string Key, StackPanel Container, Border Header, Border Body, Icon Chevron, Control? Visual);
+    /// <summary>One topic of the Insights view: its entry in the list on the left and what the right side shows while it is open.</summary>
+    /// <param name="Key">The topic's name in settings, such as "Cleanup".</param>
+    /// <param name="Entry">The entry in the list: the topic's name and its one number.</param>
+    /// <param name="Detail">The topic in full: heading, number, facts and content.</param>
+    private sealed record InsightRow(string Key, ToggleButton Entry, StackPanel Detail);
 
     /// <summary>The extra rows' facts, computed once per scan.</summary>
     private ExtraFacts Extra
@@ -283,30 +318,13 @@ public sealed partial class InsightsPage
         }
     }
 
-    /// <summary>The headline strip, each tile something that could be freed or looked at: safe to clear, duplicates, what can be rebuilt,
-    /// and untouched or, once a scan is compared, since last scan.</summary>
-    /// <returns>A four-column grid; <see cref="ArrangeInsights"/> drops it to two columns when narrow.</returns>
-    private UniformGrid BuildTiles()
-    {
-        SizeMeasure measure = Host.Measure;
-        FsNode root = Root!;
-        long scannedBytes = root.SizeFor(measure) - (root.FreeSpaceNode?.SizeFor(measure) ?? 0);
-        var grid = new UniformGrid { Columns = 4, Margin = new Thickness(-5) };
-        Border clearable = ClearableTile(scannedBytes);
-        clearable.Bind(Border.BorderBrushProperty, this.GetResourceObservable("Accent"));
-        grid.Children.Add(clearable);
-        grid.Children.Add(DuplicatesTile(scannedBytes));
-        grid.Children.Add(RebuildableTile(scannedBytes));
-        grid.Children.Add((ComparedScan is not null) ? SinceLastTile(root, measure, scannedBytes) : UntouchedTile(scannedBytes));
-        return grid;
-    }
-
     /// <summary>Every row in display order; rows with nothing to show are left out.</summary>
-    /// <returns>The rows, built closed; <see cref="ArrangeInsights"/> opens the remembered one.</returns>
+    /// <returns>The topics; <see cref="ArrangeInsights"/> opens the remembered one.</returns>
     private List<InsightRow> BuildRows()
     {
         _rowList = new List<InsightRow>();
         BuildCleanupRow();
+        BuildUntouchedRow();
         BuildDuplicatesRow();
         BuildDeveloperRow();
         BuildDownloadsRow();
@@ -321,10 +339,11 @@ public sealed partial class InsightsPage
 
     private List<InsightRow>? _rowList;
 
-    /// <summary>Puts the tiles and the rows in the view, opens the remembered row, and fits the header columns to the width.</summary>
+    /// <summary>Puts the list of topics and the open topic in the view, and sets them side by side or, in a narrow window, one
+    /// above the other.</summary>
     private void ArrangeInsights()
     {
-        if (_rows is null || _tiles is null || _host is not { Showing: true })
+        if (_rows is null || _host is not { Showing: true })
         {
             return;
         }
@@ -333,35 +352,41 @@ public sealed partial class InsightsPage
         {
             width = Math.Max(0, Bounds.Width - 40);
         }
-        _tiles.Columns = width >= 700 ? 4 : 2;
-        bool showVisuals = width >= 900;
-        foreach (InsightRow row in _rows)
-        {
-            if (row.Visual is not null)
-            {
-                row.Visual.IsVisible = showVisuals;
-            }
-        }
 
-        if (_rowsBox is null)
+        if (_shell is null)
         {
-            var stack = new StackPanel();
-            for (int i = 0; i < _rows.Count; i++)
+            var list = new StackPanel { Spacing = 4 };
+            TextBlock caption = Small(Strings.Get("Insights_Title").ToUpperInvariant());
+            caption.Margin = new Thickness(4, 2, 0, 6);
+            list.Children.Add(caption);
+            foreach (InsightRow row in _rows)
             {
-                if (i > 0)
-                {
-                    stack.Children.Add(new Border { Height = 1, Classes = { "rule" } });
-                }
-                stack.Children.Add(_rows[i].Container);
+                list.Children.Add(row.Entry);
             }
-            _rowsBox = new Border { Child = stack, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), ClipToBounds = true, Margin = new Thickness(0, 12, 0, 0), Classes = { "card", "flat" } };
 
+            _detailBox = new Border { CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), Padding = new Thickness(24, 20, 24, 22), Classes = { "card", "flat" } };
+            _detailSide = new StackPanel();
+            _detailSide.Children.Add(_detailBox);
+            _detailSide.Children.Add(BuildStatisticsPointer());
+
+            _shell = new Grid { ColumnSpacing = 20, RowSpacing = 14 };
+            _shell.Children.Add(list);
+            _shell.Children.Add(_detailSide);
             _body.Children.Clear();
-            _body.Children.Add(_tiles);
-            _body.Children.Add(_rowsBox);
-            _body.Children.Add(BuildStatisticsPointer());
+            _body.Children.Add(_shell);
             OpenRow(AppSettings.Current.InsightsOpenRow, save: false);
         }
+
+        bool sideBySide = width >= SideBySideWidth;
+        _shell.ColumnDefinitions = sideBySide ? new ColumnDefinitions($"{TopicListWidth},*") : new ColumnDefinitions("*");
+        _shell.RowDefinitions = sideBySide ? new RowDefinitions("Auto") : new RowDefinitions("Auto,Auto");
+        Grid.SetColumn(_detailSide!, sideBySide ? 1 : 0);
+        Grid.SetRow(_detailSide!, sideBySide ? 0 : 1);
+
+        // Beside the list the open topic's card reaches down to the bottom of the view, with the line about Statistics under
+        // it, so a short topic does not leave half the window bare. Stacked, it is as tall as what it holds.
+        double room = _scroll.Viewport.Height - _body.Margin.Top - _body.Margin.Bottom - StatisticsLineHeight;
+        _detailBox!.MinHeight = sideBySide && room > 0 ? room : 0;
     }
 
     /// <summary>The line under the rows saying where the breakdowns went, with a button that opens the Statistics view.</summary>
@@ -377,55 +402,67 @@ public sealed partial class InsightsPage
         return line;
     }
 
-    /// <summary>Opens one row and closes the others; opening the open row closes it.</summary>
-    /// <param name="key">The row's key; an unknown or empty key closes every row.</param>
+    /// <summary>Opens one topic on the right and marks its entry in the list. One topic is always open.</summary>
+    /// <param name="key">The topic's key; an unknown or empty key opens the first topic.</param>
     /// <param name="save">True remembers the choice in settings.</param>
     private void OpenRow(string key, bool save)
     {
-        if (_rows is null)
+        if (_rows is null || _rows.Count == 0 || _detailBox is null)
         {
             return;
         }
+        InsightRow open = _rows.FirstOrDefault(row => row.Key == key) ?? _rows[0];
         foreach (InsightRow row in _rows)
         {
-            bool open = row.Key == key;
-            row.Body.IsVisible = open;
-            row.Chevron.Glyph = Icons.Get(open ? "ChevronDown" : "ChevronRight");
-            row.Chevron.Bind(Controls.Icon.ForegroundProperty, this.GetResourceObservable(open ? "Accent" : "TextDim"));
-            row.Header.Classes.Set("open", open);
+            // Set on every entry: a click on the open one would otherwise untick it.
+            row.Entry.IsChecked = ReferenceEquals(row, open);
         }
-        if (save && AppSettings.Current.InsightsOpenRow != key)
+        _detailBox.Child = open.Detail;
+        if (save && AppSettings.Current.InsightsOpenRow != open.Key)
         {
-            AppSettings.Current.InsightsOpenRow = key;
+            AppSettings.Current.InsightsOpenRow = open.Key;
         }
     }
 
-    /// <summary>A row: a header line with the chevron, title, one number, a small visual and the facts, and a body shown only while open.</summary>
-    /// <param name="key">The row's name in settings.</param>
-    /// <param name="title">The bold name at the left.</param>
-    /// <param name="number">The one number after it, such as "42.36 GB" or "14 types".</param>
-    /// <param name="visual">A small bar, sparkline or text; null leaves the column empty. It must not already have a parent.</param>
-    /// <param name="facts">Two or three facts, dim, trimmed with an ellipsis when the window is narrow.</param>
-    /// <param name="body">The panel to fill with the open content.</param>
-    /// <param name="headerRight">A control docked at the right of the header, such as a button; null for none.</param>
-    /// <param name="dim">True draws the whole row dim, for one with nothing to say yet.</param>
+    /// <summary>A topic: an entry for the list on the left, with the topic's name and its one number, and the topic in full for
+    /// the right side: heading, number, a small visual, the facts, and the content under them.</summary>
+    /// <param name="key">The topic's name in settings.</param>
+    /// <param name="title">The topic's name.</param>
+    /// <param name="number">Its one number, such as "42.36 GB" or "14 types".</param>
+    /// <param name="visual">A small bar, sparkline or text shown beside the number; null for none. It must not already have a parent.</param>
+    /// <param name="facts">Two or three facts, dim, on as many lines as they need.</param>
+    /// <param name="body">The panel to fill with the topic's content.</param>
+    /// <param name="headerRight">A control at the right of the heading, such as a button; null for none.</param>
+    /// <param name="dim">True draws the entry and the number dim, for a topic with nothing to say yet.</param>
     /// <param name="accent">True draws the number in amber.</param>
-    /// <returns>The row, registered in the list the view shows.</returns>
+    /// <returns>The topic in full, registered in the list the view shows.</returns>
     private StackPanel Row(string key, string title, string number, Control? visual, string facts, out StackPanel body, Control? headerRight = null, bool dim = false, bool accent = false)
     {
-        var header = new Grid { ColumnDefinitions = new ColumnDefinitions("16,Auto,Auto,Auto,*,Auto"), ColumnSpacing = 14, Height = 46 };
-        Icon chevron = Icons.Make("ChevronRight", 14, "TextDim");
-        header.Children.Add(chevron);
-
-        var titleText = new TextBlock { Text = title, FontSize = FontSizes.Lead, FontWeight = FontWeight.SemiBold, Width = RowTitleWidth, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        var entryNumber = new TextBlock { Text = number, FontSize = FontSizes.Small, FontWeight = FontWeight.SemiBold, Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, TextAlignment = TextAlignment.Right };
+        entryNumber.Classes.Add(accent && !dim ? "accent" : "dim");
+        var entryTitle = new TextBlock { Text = title, FontSize = FontSizes.Body, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
         if (dim)
         {
-            titleText.Classes.Add("dim");
+            entryTitle.Classes.Add("dim");
         }
-        Grid.SetColumn(titleText, 1);
-        header.Children.Add(titleText);
+        var entryLine = new DockPanel();
+        DockPanel.SetDock(entryNumber, Dock.Right);
+        entryLine.Children.Add(entryNumber);
+        entryLine.Children.Add(entryTitle);
+        var entry = new ToggleButton { Content = entryLine, Classes = { "tile" }, Padding = new Thickness(12, 9) };
+        entry.Click += (_, _) => OpenRow(key, save: true);
 
-        var numberText = new TextBlock { Text = number, FontSize = FontSizes.Subheading, FontWeight = FontWeight.SemiBold, Width = RowNumberWidth, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        var head = new DockPanel();
+        if (headerRight is not null)
+        {
+            headerRight.VerticalAlignment = VerticalAlignment.Top;
+            DockPanel.SetDock(headerRight, Dock.Right);
+            head.Children.Add(headerRight);
+        }
+        head.Children.Add(new TextBlock { Text = title, FontSize = FontSizes.Title, FontWeight = FontWeight.Bold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
+
+        var figure = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 16, Margin = new Thickness(0, 6, 0, 0) };
+        var numberText = new TextBlock { Text = number, FontSize = 21, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center };
         if (accent)
         {
             numberText.Classes.Add("accent");
@@ -434,45 +471,26 @@ public sealed partial class InsightsPage
         {
             numberText.Classes.Add("dim");
         }
-        Grid.SetColumn(numberText, 2);
-        header.Children.Add(numberText);
-
+        figure.Children.Add(numberText);
         if (visual is not null)
         {
             visual.Width = RowVisualWidth;
             visual.VerticalAlignment = VerticalAlignment.Center;
-            Grid.SetColumn(visual, 3);
-            header.Children.Add(visual);
+            figure.Children.Add(visual);
         }
-
-        var factsText = new TextBlock { Text = facts, FontSize = FontSizes.Small, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Classes = { "dim" } };
-        Grid.SetColumn(factsText, 4);
-        header.Children.Add(factsText);
-
-        if (headerRight is not null)
-        {
-            headerRight.VerticalAlignment = VerticalAlignment.Center;
-            Grid.SetColumn(headerRight, 5);
-            header.Children.Add(headerRight);
-        }
-
-        var headerBox = new Border { Child = header, Padding = new Thickness(18, 0), Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand), Classes = { "insight-row" } };
-        headerBox.PointerPressed += (_, e) =>
-        {
-            if (e.GetCurrentPoint(headerBox).Properties.IsLeftButtonPressed && e.Source is not Button)
-            {
-                OpenRow(AppSettings.Current.InsightsOpenRow == key ? string.Empty : key, save: true);
-            }
-        };
 
         body = new StackPanel();
-        var bodyBox = new Border { Child = body, Padding = new Thickness(48, 2, 18, 16), IsVisible = false };
-
-        var container = new StackPanel();
-        container.Children.Add(headerBox);
-        container.Children.Add(bodyBox);
-        _rowList!.Add(new InsightRow(key, container, headerBox, bodyBox, chevron, visual));
-        return container;
+        var detail = new StackPanel();
+        detail.Children.Add(head);
+        detail.Children.Add(figure);
+        if (facts.Length > 0)
+        {
+            detail.Children.Add(new TextBlock { Text = facts, FontSize = FontSizes.Body, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0), Classes = { "dim" } });
+        }
+        detail.Children.Add(new Border { Height = 1, Margin = new Thickness(0, 14, 0, 6), Classes = { "rule" } });
+        detail.Children.Add(body);
+        _rowList!.Add(new InsightRow(key, entry, detail));
+        return detail;
     }
 
     /// <summary>A stacked bar of shares, for a row header.</summary>

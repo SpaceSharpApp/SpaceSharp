@@ -118,7 +118,7 @@ internal sealed class AppSettings
     public bool IncludeHidden { get; set; } = true;
     /// <summary>True counts hard-linked data once per scan at the cost of opening every file; on by default so a folder walk agrees with the file-table scan.</summary>
     public bool DetectHardLinks { get; set; } = true;
-    /// <summary>True reads the NTFS file table instead of walking folders when the root is an NTFS drive and the process is, or can become, elevated.</summary>
+    /// <summary>True reads the NTFS file table instead of walking folders when the root is an NTFS drive and the app runs as administrator.</summary>
     public bool FastNtfsScan { get; set; } = true;
     /// <summary>The Leave out patterns, one wildcard per line or separated by semicolons, parsed by <see cref="NamePatterns.Parse"/>.</summary>
     public string ExcludePatterns { get; set; } = string.Empty;
@@ -260,10 +260,6 @@ internal sealed class AppSettings
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
     /// <summary>True shows the side panel with the top lists next to the map.</summary>
     public bool ShowSidePanel { get; set; } = true;
-    /// <summary>Where the filter controls live: "Drawer" (a sheet over the map) or "Rail" (pills under the path).</summary>
-    public string FilterLayout { get; set; } = "Drawer";
-    /// <summary>True shows the filter rail when <see cref="FilterLayout"/> is "Rail".</summary>
-    public bool ShowFilterRail { get; set; } = true;
     /// <summary>True opens scans in the Insights view instead of the map.</summary>
     public bool InsightsView
     {
@@ -276,6 +272,8 @@ internal sealed class AppSettings
     }
     /// <summary>True lists files beside the folders in the Tree view; false lists the folders only.</summary>
     public bool TreeListFiles { get; set; } = true;
+    /// <summary>The Tree view's columns as the user left them: their order and widths, as <c>TreeColumns</c> writes them; empty for the default columns.</summary>
+    public string TreeColumns { get; set; } = string.Empty;
     /// <summary>How large the interface is drawn, in percent of its normal size; 100 to 150.</summary>
     public int TextScale { get; set; } = 100;
     /// <summary>The font the interface is set in: "Default" for Inter, "Atkinson" for Atkinson Hyperlegible; anything else counts as "Default".</summary>
@@ -369,14 +367,13 @@ internal sealed class AppSettings
         InsightsView = defaults.InsightsView;
         TreeView = defaults.TreeView;
         TreeListFiles = defaults.TreeListFiles;
+        TreeColumns = defaults.TreeColumns;
         InsightsOpenRow = defaults.InsightsOpenRow;
         TextScale = defaults.TextScale;
         ReadingFont = defaults.ReadingFont;
         ReduceMotion = defaults.ReduceMotion;
         HighContrast = defaults.HighContrast;
         ColorVision = defaults.ColorVision;
-        FilterLayout = defaults.FilterLayout;
-        ShowFilterRail = defaults.ShowFilterRail;
         ShowTooltips = defaults.ShowTooltips;
     }
 

@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SpaceSharp.SettingsWindow"
-        Width="680" Height="780" MinWidth="540" MinHeight="420"
+        Width="680" Height="800" MinWidth="540" MinHeight="420"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Icon="avares://SpaceSharp/Assets/SpaceSharp.ico"
         Background="{DynamicResource Window}">

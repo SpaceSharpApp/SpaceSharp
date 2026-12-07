@@ -1,10 +1,8 @@
-using System.Diagnostics;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -18,7 +16,7 @@ using SpaceSharp.Views;
 
 namespace SpaceSharp;
 
-/// <summary>What reaches the window from outside the scan: a second instance's arguments, updates, and the elevated helper.</summary>
+/// <summary>What reaches the window from outside the scan: a second instance's arguments and updates.</summary>
 public partial class MainWindow
 {
     /// <summary>Acts on the arguments a second instance forwarded: brings the window forward, then opens or scans as asked; a running scan drops the request.</summary>
@@ -75,65 +73,6 @@ public partial class MainWindow
         await UpdateWindow.Show(this);
     }
 
-    /// <summary>True when the process runs as administrator (Windows) or as root (elsewhere), so the file table can be read directly.</summary>
-    private static bool IsElevated
-    {
-        get
-        {
-            if (!OperatingSystem.IsWindows())
-            {
-                return Environment.UserName == "root";
-            }
-            using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
-            return new System.Security.Principal.WindowsPrincipal(identity).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
-        }
-    }
-
-    private bool _declinedElevation;   // ask once per session
-
-    /// <summary>Shows the "n folders could not be read" bar after a folder walk; hidden when nothing was denied, when already elevated, or off Windows.</summary>
-    /// <param name="deniedFolders">How many folders the walk could not enter; 0 hides the bar.</param>
-    private void ShowAccessBar(long deniedFolders)
-    {
-        bool show = deniedFolders > 0 && !IsElevated && OperatingSystem.IsWindows();
-        AccessBar.IsVisible = show;
-        if (show)
-        {
-            AccessText.Text = deniedFolders == 1 ? Strings.Get("Access_DeniedOne") : Strings.Format("Access_DeniedMany", deniedFolders);
-        }
-    }
-
-    /// <summary>Relaunches the app as administrator with the same scan root.</summary>
-    /// <param name="sender">The restart button; unused.</param>
-    /// <param name="e">The click; unused.</param>
-    private void RestartElevated_Click(object? sender, RoutedEventArgs e)
-    {
-        if (!OperatingSystem.IsWindows() || Environment.ProcessPath is not { } exe)
-        {
-            return;
-        }
-        try
-        {
-            string scanRootArgument = _scanRoot is null ? string.Empty : $"\"{_scanRoot}\"";
-            _settings.Save();   // the new instance reads the file as it starts
-            App.Instance.Release();
-            Process.Start(new ProcessStartInfo(exe, scanRootArgument) { UseShellExecute = true, Verb = "runas" });
-            if (Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
-            {
-                desktop.Shutdown();
-            }
-        }
-        catch (System.ComponentModel.Win32Exception)
-        {
-            if (App.Instance.TryClaim())
-            {
-                App.Instance.Listen(); // UAC cancelled: reclaim the instance
-            }
-        }
-    }
-
-    private void CloseAccessBar_Click(object? sender, RoutedEventArgs e) => AccessBar.IsVisible = false;
-
     /// <summary>Applies the localized strings to the window.</summary>
     private void Build()
     {
@@ -176,14 +115,9 @@ public partial class MainWindow
         EmptyOpenContent.Children.Add(Icons.Make("Open", 15));
         EmptyOpenContent.Children.Add(new TextBlock { Text = Strings.Get("Start_OpenASavedScan"), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
         DrawerTitle.Text = Strings.Get("Main_Filter");
-        AccessRestartButton.Content = Strings.Get("Main_RestartAsAdministrator");   // the badge beside the text carries the shield
-        ToolTip.SetTip(AccessCloseButton, Strings.Get("Main_Dismiss"));
         DrawerClearButton.Content = Strings.Get("Drawer_ClearAll");
         ToolTip.SetTip(DrawerCloseButton, Strings.Get("Main_Close"));
-        ListsTitle.Text = Strings.Get("Main_LargestItems");
-        FillListSwitch();
-        ListHint.Text = Strings.Get("List_HintNoScan");
-        MarkListKind();
+        ListsTitle.Text = Strings.Get("Notes_Title");
         RefreshTopList();   // hides the section until a scan loads
         ToolTip.SetTip(MapViewButton, Strings.Get("Main_ViewMapTip"));
         ToolTip.SetTip(TreeButton, Strings.Get("Main_ViewTreeTip"));

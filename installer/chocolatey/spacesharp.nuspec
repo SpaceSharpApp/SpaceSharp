@@ -24,7 +24,7 @@
 ## Features
 
 - **A treemap of the whole drive**, in the style of SpaceMonger, with folders nested inside folders and names on the boxes.
-- **Whole drives in seconds**: with administrator rights it reads the NTFS file table instead of walking every folder.
+- **Whole drives in seconds**: it runs as administrator and reads the NTFS file table instead of walking every folder.
 - **Insights and Statistics**: what takes the space by kind, age and size, the largest files and folders, and what you can do about it.
 - **Changes**: scan again and compare with a saved scan to see what grew and what shrank.
 - **Duplicates and empty folders**, with the files going to the Recycle Bin.

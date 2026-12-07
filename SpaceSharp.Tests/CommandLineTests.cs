@@ -132,6 +132,14 @@ public class CommandLineTests
     }
 
     [Fact]
+    public void NoElevateIsParsedAndListedInTheHelp()
+    {
+        Assert.False(CommandLine.Parse(Array.Empty<string>()).NoElevate);
+        Assert.True(CommandLine.Parse(new[] { "--no-elevate" }).NoElevate);
+        Assert.Contains("--no-elevate", CommandLine.HelpText);
+    }
+
+    [Fact]
     public void TheMockFlagIsParsedAndKeptOutOfTheHelp()
     {
         Assert.True(CommandLine.Parse(new[] { "--mock" }).Mock);

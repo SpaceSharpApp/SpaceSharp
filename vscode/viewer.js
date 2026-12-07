@@ -1,4 +1,5 @@
 // The page inside Visual Studio Code that shows a saved scan: its facts and its folders, largest first.
+// A row that has a note shows its tag and words, and every row has a Note button that asks the extension to write one.
 // It holds no data of its own. The extension keeps the tree and sends one folder's rows at a time, when the folder is opened.
 
 (function () {
@@ -7,6 +8,8 @@
     const facts = document.getElementById('facts');
     const title = document.getElementById('title');
     const units = ['bytes', 'KB', 'MB', 'GB', 'TB', 'PB'];
+    /** The facts under the title without the note count, kept so the count can change. */
+    let factParts = [];
 
     /** A size the way SpaceSharp writes it: 1,024 to a step, two decimals from KB up. */
     function size(bytes) {
@@ -29,6 +32,14 @@
         element.textContent = text;
         row.appendChild(element);
         return element;
+    }
+
+    /** A note's tag: a small square in the tag's color, then the word, which is never left to the color alone. */
+    function makeTag(note) {
+        const tag = document.createElement('span');
+        tag.className = 'tag ' + (note.tag === 'Keep' ? 'keep' : note.tag === 'CanGo' ? 'can-go' : 'ask-first');
+        tag.textContent = note.label;
+        return tag;
     }
 
     /** One file or folder as a table row; a folder's row opens and closes it. */
@@ -62,7 +73,19 @@
             note.textContent = 'hard link, counted once elsewhere (' + size(item.linkedSize) + ')';
             name.appendChild(note);
         }
+        const noter = document.createElement('button');
+        noter.type = 'button';
+        noter.className = 'noter quiet';
+        noter.textContent = 'Note';
+        noter.setAttribute('aria-label', 'Note on ' + item.name);
+        // The row opens a folder on a click; the button must not.
+        noter.addEventListener('click', event => {
+            event.stopPropagation();
+            vscode.postMessage({ type: 'note', path });
+        });
+        name.appendChild(noter);
         row.appendChild(nameCell);
+        fillNotes(row, item);
 
         const share = parentSize > 0 ? item.size / parentSize : 0;
         const bar = document.createElement('td');
@@ -95,13 +118,62 @@
             };
             row.addEventListener('click', toggle);
             row.addEventListener('keydown', event => {
-                if (event.key === 'Enter' || event.key === ' ') {
+                // Only the row's own keys: Enter on the Note button inside it belongs to the button.
+                if (event.target === row && (event.key === 'Enter' || event.key === ' ')) {
                     event.preventDefault();
                     toggle();
                 }
             });
         }
         return row;
+    }
+
+    /** Draws a row's note parts, replacing the ones it has: how many notes are inside a folder, the tag, and the words under the name. */
+    function fillNotes(row, item) {
+        const name = row.querySelector('td.name > div');
+        if (!name) {
+            return;
+        }
+        name.querySelectorAll('.inside, .tag, .words').forEach(part => part.remove());
+        const noter = name.querySelector('.noter');
+        if (item.notesInside > 0) {
+            const inside = document.createElement('span');
+            inside.className = 'note inside';
+            inside.textContent = item.notesInside === 1 ? '1 note inside' : item.notesInside.toLocaleString() + ' notes inside';
+            name.insertBefore(inside, noter);
+        }
+        if (item.note) {
+            name.insertBefore(makeTag(item.note), noter);
+            if (item.note.text) {
+                const words = document.createElement('div');
+                words.className = 'words';
+                words.textContent = item.note.text;
+                name.appendChild(words);
+            }
+        }
+    }
+
+    /** Writes the line of facts under the title, and the scan's own note under it when the scanned drive or folder has one. */
+    function showFacts(count, own) {
+        const parts = factParts.slice();
+        if (count > 0) {
+            parts.push(count === 1 ? '1 note' : count.toLocaleString() + ' notes');
+        }
+        facts.textContent = parts.join('  ·  ');
+        document.getElementById('own-note')?.remove();
+        if (own) {
+            // A note on the scanned drive or folder itself has no row of its own, so it stands under the facts.
+            const line = document.createElement('p');
+            line.id = 'own-note';
+            line.appendChild(makeTag(own));
+            if (own.text) {
+                const words = document.createElement('span');
+                words.className = 'own-words';
+                words.textContent = own.text;
+                line.appendChild(words);
+            }
+            facts.after(line);
+        }
     }
 
     /** Takes a closed folder's rows away, the rows of the folders inside it included. */
@@ -177,13 +249,25 @@
             if (message.info.freeBytes > 0) {
                 parts.push(size(message.info.freeBytes) + ' free on the drive then');
             }
-            facts.textContent = parts.join('  ·  ');
+            factParts = parts;
+            showFacts(message.notes, message.note);
             vscode.postMessage({ type: 'children', path: [], offset: 0 });
         } else if (message.type === 'children') {
             place(message);
+        } else if (message.type === 'notes') {
+            // A note was written, changed or removed: the count, and the row with the folders above it, are drawn again.
+            showFacts(message.count, message.own);
+            for (const change of message.rows) {
+                const row = body.querySelector('tr[data-path=\'' + JSON.stringify(change.path) + '\']');
+                if (row) {
+                    fillNotes(row, change);
+                }
+            }
         }
     });
 
     document.getElementById('open').addEventListener('click', () => vscode.postMessage({ type: 'open' }));
+    // The Note button beside it is for the scanned drive or folder itself, which has no row.
+    document.getElementById('note')?.addEventListener('click', () => vscode.postMessage({ type: 'note', path: [] }));
     vscode.postMessage({ type: 'ready' });
 }());

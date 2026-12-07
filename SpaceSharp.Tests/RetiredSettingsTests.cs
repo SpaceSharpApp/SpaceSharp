@@ -19,4 +19,16 @@ public class RetiredSettingsTests
         Assert.Equal(expected, settings.Density);
         Assert.Null(settings.DensityBeforeEverything);
     }
+
+    [Fact]
+    public void KeysOfSettingsThatWereRemovedAreSkipped()
+    {
+        // FilterLayout and ShowFilterRail went with the filter rail in 3.1.
+        const string saved = "{\"FilterLayout\":\"Rail\",\"ShowFilterRail\":true,\"FastNtfsScan\":false}";
+
+        AppSettings? settings = System.Text.Json.JsonSerializer.Deserialize<AppSettings>(saved);
+
+        Assert.NotNull(settings);
+        Assert.False(settings.FastNtfsScan);
+    }
 }

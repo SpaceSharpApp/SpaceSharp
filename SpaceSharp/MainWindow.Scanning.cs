@@ -11,11 +11,11 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp;
 
-/// <summary>Running a scan: method choice (file table, elevated helper, folder walk), the scanning card's progress and stages, and showing the finished tree.</summary>
+/// <summary>Running a scan: method choice (file table or folder walk), the scanning card's progress and stages, and showing the finished tree.</summary>
 public partial class MainWindow
 {
     /// <summary>
-    /// Scans a drive or folder and shows the result: picks the method (file table, elevated helper or folder walk), runs the scanning
+    /// Scans a drive or folder and shows the result: picks the method (file table or folder walk), runs the scanning
     /// card, then compares with and saves the autosave.
     /// </summary>
     /// <param name="path">A drive root or any folder; in mock mode it is a pretend drive instead. Nothing happens while another scan runs.</param>
@@ -66,7 +66,7 @@ public partial class MainWindow
         }
         ScanTitle.Text = Strings.Format("Scan_Title", DisplayName(path));
 
-        (bool readFileTable, bool useElevatedHelper) = ChooseScanMethod(path, repeatsFileTable);
+        bool readFileTable = ReadsFileTable(path, repeatsFileTable);
         _scanMethod = readFileTable ? "MFT" : "folder walk";
         _mftProgress = new WalkProgress(0, 0, 0, 0, path);
 
@@ -81,7 +81,6 @@ public partial class MainWindow
         _progressTimer.Start();
         _liveTimer.Start();
         StatusText.Text = string.Empty;
-        AccessBar.IsVisible = false;
 
         try
         {
@@ -97,7 +96,7 @@ public partial class MainWindow
             FsNode root;
             if (readFileTable && OperatingSystem.IsWindows())
             {
-                root = await ReadTreeFromFileTableAsync(path, options, useElevatedHelper, _scanCts.Token);
+                root = await ReadTreeFromFileTableAsync(path, options, _scanCts.Token);
             }
             else
             {
@@ -166,18 +165,12 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>Decides how the drive is read: from the NTFS file table, by this process or by an elevated helper, or by walking the folders.</summary>
+    /// <summary>Decides how the drive is read: from the NTFS file table, or by walking the folders.</summary>
     /// <param name="path">The scan root.</param>
     /// <param name="wantsFileTable">True when the settings, or the saved scan being repeated, ask for the file table.</param>
-    /// <returns>Whether the file table is read, and whether a helper process reads it because this one is not elevated.</returns>
-    private (bool ReadFileTable, bool UseElevatedHelper) ChooseScanMethod(string path, bool wantsFileTable)
-    {
-        bool fastScanWanted = OperatingSystem.IsWindows() && wantsFileTable && _scanExpectedBytes is not null;
-        bool readFileTable = fastScanWanted && FileTableSupported(path);
-        // Without elevation, a helper process reads the file table.
-        bool useElevatedHelper = fastScanWanted && !readFileTable && !IsElevated && !_declinedElevation && IsNtfs(path);
-        return (readFileTable || useElevatedHelper, useElevatedHelper);
-    }
+    /// <returns>True when the file table is read: it is wanted, the root is an NTFS drive, and this process may open the volume.</returns>
+    private bool ReadsFileTable(string path, bool wantsFileTable) =>
+        OperatingSystem.IsWindows() && wantsFileTable && _scanExpectedBytes is not null && FileTableSupported(path);
 
     /// <summary>Sets up the map that draws itself during the scan, or the note that stands in for it.</summary>
     /// <param name="path">The scan root.</param>
@@ -192,10 +185,11 @@ public partial class MainWindow
         }
         // A file-table scan has nothing to draw live; a note on the card says so.
         SampleBanner.IsVisible = readFileTable && _settings.LiveMap;
-        // With no map on screen and none to draw live, the map's place gets plain boxes that keep moving until the tree is in,
+        // With no map on screen and none to draw live, the map's place gets plain boxes, faintly in the chosen palette's colors, that keep moving until the tree is in,
         // or a still, dotted background when they are turned off.
         ScanDrift.Fill = this.ThemeBrush("Panel");
         ScanDrift.Outline = this.ThemeBrush("Stroke");
+        ScanDrift.SetTints(Treemap.Scheme.FolderColors);
         ScanDrift.Motion = !_settings.ReduceMotion;
         ScanDrift.Dots = !_settings.ScanAnimation;
         ScanDrift.IsVisible = readFileTable && _root is null;
@@ -217,10 +211,6 @@ public partial class MainWindow
         _comparison = null;
         ShowTree(root);
         StatusText.Text = Strings.Format("Status_Rescanned", DisplayName(path), root.FileCount, SizeFormatter.Format(root.Size));
-        if (_scanMethod != "MFT")
-        {
-            ShowAccessBar(_scanner.GetProgress().DeniedFolders);
-        }
         SaveAndCompareAsync(root, path, openChanges).Detach();
         JudgeScanAsync(root, path, readFileTable).Detach();
     }
@@ -294,40 +284,28 @@ public partial class MainWindow
         return usedPrefix + Strings.Get(methodKey);
     }
 
-    /// <summary>Reads the tree from the NTFS file table, falling back to a folder walk when that is declined or fails.</summary>
+    /// <summary>Reads the tree from the NTFS file table, falling back to a folder walk when that fails.</summary>
     /// <param name="path">The drive root to read; the file table scan supports only volume roots.</param>
     /// <param name="options">Hidden files, exclusions and the live flag, passed on to whichever scanner runs.</param>
-    /// <param name="useElevatedHelper">True runs the read in an elevated helper process (UAC prompt); false reads directly, which needs this process to be elevated.</param>
     /// <param name="token">Cancels the read and any fallback walk.</param>
     /// <returns>The finished tree, from the file table or from the folder walk the card was switched to; the status fields are updated on the way.</returns>
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-    private async Task<FsNode> ReadTreeFromFileTableAsync(string path, WalkOptions options, bool useElevatedHelper, CancellationToken token)
+    private async Task<FsNode> ReadTreeFromFileTableAsync(string path, WalkOptions options, CancellationToken token)
     {
         try
         {
-            return useElevatedHelper
-                ? await ScanElevatedAsync(path, options, token)
-                : await ScanWithFileTableAsync(path, options, token);
-        }
-        catch (ElevatedScan.DeclinedException)
-        {
-            _declinedElevation = true;
-            _scanMethod = "folder walk";
-            SampleBanner.IsVisible = false;
-            ScanSubtitle.Text = ScanSubtitleText("Scan_MethodWalk");
-            StageFindText.Text = Strings.Get("Scan_StageFind");
-            return await _scanner.ScanAsync(path, options, token);
+            return await ScanWithFileTableAsync(path, options, token);
         }
         catch (Exception ex) when (ex.IsFileSystemFailure() || ex is IndexOutOfRangeException or ArgumentException)
         {
             _scanMethod = "folder walk";
             SampleBanner.IsVisible = false;
-            ScanSubtitle.Text = ScanSubtitleText("Scan_MethodWalk") + " · " + ex.Message;
+            ScanSubtitle.Text = ScanSubtitleText("Scan_MethodWalk") + " \u00B7 " + ex.Message;
             return await _scanner.ScanAsync(path, options, token);
         }
     }
 
-    /// <summary>True when the file table of the drive can be read by this process right now (NTFS root and the volume opens, which needs elevation).</summary>
+    /// <summary>True when the file table of the drive can be read by this process right now (NTFS root and the volume opens, which needs administrator rights).</summary>
     /// <param name="path">A drive root; any other path gives false.</param>
     /// <returns>True when a direct file table scan would work.</returns>
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
@@ -338,20 +316,6 @@ public partial class MainWindow
     /// <returns>True for NTFS.</returns>
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     private static bool IsNtfs(string path) => MftScanner.IsNtfsDrive(path);
-
-    /// <summary>Reads the file table through an elevated helper process.</summary>
-    /// <param name="path">The drive root the helper scans.</param>
-    /// <param name="options">Hidden files and exclusions for the helper; the live flag has no effect on a file table scan.</param>
-    /// <param name="token">Cancels the wait and kills the helper.</param>
-    /// <returns>The tree with the free-space box added; progress arrives in <c>_mftProgress</c> from a worker thread and is read by the progress timer.</returns>
-    /// <exception cref="ElevatedScan.DeclinedException">The UAC prompt was declined.</exception>
-    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-    private Task<FsNode> ScanElevatedAsync(string path, WalkOptions options, CancellationToken token) => Task.Run(() =>
-    {
-        FsNode tree = ElevatedScan.Run(path, options, (files, dirs, bytes, current) => _mftProgress = new WalkProgress(files, dirs, bytes, 0, current), token);
-        tree.AddFreeSpace(PlatformFiles.Current.FreeBytes(path));
-        return tree;
-    }, token);
 
     /// <summary>Reads the NTFS file table directly; requires administrator rights.</summary>
     /// <param name="path">The drive root to read.</param>
@@ -525,8 +489,7 @@ public partial class MainWindow
         ScanSize.Text = SizeFormatter.Format(progress.Bytes);
         ScanElapsed.Text = ElapsedText(_scanClock.Elapsed);
 
-        bool handover = OperatingSystem.IsWindows() && progress.CurrentPath == ElevatedScan.HandoverMarker;
-        bool building = _scanMethod == "MFT" && (progress.CurrentPath == MftBuildingMarker || handover);
+        bool building = _scanMethod == "MFT" && progress.CurrentPath == MftBuildingMarker;
         // The rate is frozen once the build stage starts.
         if (!building)
         {
@@ -545,12 +508,7 @@ public partial class MainWindow
                 SetStage(StageBuildIcon, StageBuildFill, StageBuildBar, running: true, done: false);
                 StageFindDetail.Text = ElapsedText(_scanClock.Elapsed);
             }
-            string soFar = Strings.Format("Scan_SoFar", progress.Files, progress.Directories);
-            StageBuildDetail.Text = handover ? Strings.Get("Scan_Handover") : soFar;
-            if (handover)
-            {
-                ScanPath.Text = string.Empty;
-            }
+            StageBuildDetail.Text = Strings.Format("Scan_SoFar", progress.Files, progress.Directories);
             ScanPercent.Text = string.Empty;
             return;
         }

@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>Você está atualizado</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>Falha na atualização</value></data>
   <data name="About_Version" xml:space="preserve"><value>Versão {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>{0:N0} pastas protegidas não puderam ser lidas, então o mapa não inclui o conteúdo delas.</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>1 pasta protegida não pôde ser lida, então o mapa não inclui o conteúdo dela.</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>há {0} dias</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>há {0} horas</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>há uma hora</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} usados de {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Disco local</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} de {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 mês</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 ano</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 anos</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 meses</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 anos</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 meses</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>Qualquer tamanho</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>Qualquer data</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>Arquivos e pastas</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>Somente arquivos</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>Somente pastas</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>Maior que</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} arquivos · {1} correspondem</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} arquivos · {1}: {2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>Nome</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>Parte do nome, ou um padrão como *.iso</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>Sem filtro: tudo é exibido</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>Não modificado há</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>Nada corresponde: {0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>Nada corresponde</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>Filtros rápidos</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>Mostrar</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>Menor que</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>Tamanho de cada ficheiro</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>Última alteração</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>De {0} a {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>Mais de {0}</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>Menos de {0}</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>Há {0} a {1}</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>Há mais de {0}</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>Nos últimos {0}</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>Mostrar mais {0} tipos</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>Mostrar menos tipos</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>os maiores primeiro</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>Arraste uma pega para definir o intervalo. Com o teclado, Esquerda e Direita movem a pega inferior, e com Shift a superior.</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ parte do conteúdo não pôde ser lida</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> ({0} de tamanho do arquivo)</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} arquivos</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>Próximo modo de cor</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Abrir uma verificação salva</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>Deslocar o mapa com zoom aplicado</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>Painel de maiores arquivos, pastas e tipos</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>Painel de unidades e notas</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>Conquistas</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>Mostrar ou ocultar o espaço livre</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>Estilo de mapa Clássico ou Moderno</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Del</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>Profundidade</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>Dispensar</value></data>
   <data name="Main_Done" xml:space="preserve"><value>Concluído</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>Clique duplo</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>Unidades</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Painel de unidades e maiores itens (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Painel de unidades e notas (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc também cancela</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>Tudo o que não corresponde fica esmaecido no mapa.</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>Inspecionar</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>Instalar e reiniciar</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>Maiores itens</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Notas</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>O que você sabe sobre {0}</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>Todas</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>Manter</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>Pode apagar</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>Perguntar antes</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Escrever uma nota sobre o item selecionado</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>Selecione primeiro uma pasta ou um arquivo no mapa e depois escreva a nota.</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · anotado {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>Não está nesta verificação</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>Remover</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>Nota sobre {0}</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>O que é isto, e pode apagar?</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>Salvar nota</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>Nota…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>Isto está marcado como Manter</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>{0} tem uma nota que diz Manter: "{1}" Excluir mesmo assim?</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} está marcado como Manter. Excluir mesmo assim?</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>Excluir mesmo assim</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>O que deve acontecer com isto</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>Porquê</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>Pergunta duas vezes antes de eliminar.</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>Pode ser removido em segurança quando precisar do espaço.</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>Verifique, ou pergunte a alguém, antes de remover.</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>Mostrada no painel lateral e marcada no mapa.</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>Remover nota</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>Mapeie uma unidade inteira em segundos</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>Mover para a Lixeira</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>Sem filtro</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>Verificar novamente (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>Verificar esta pasta novamente</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>Fechar a análise</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>Reiniciar como administrador</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>Salvar verificação como…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>Verificar pasta</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>Selecionar todos os arquivos correspondentes (Ctrl+A) e depois Del para enviá-los à Lixeira</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>Mostrar no Explorador de Arquivos</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>Mostrar somente este tipo de arquivo</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>Mostrar mapa inteiro (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>O SpaceSharp pode ler a tabela de arquivos da unidade diretamente em vez de percorrer cada pasta. Isso exige direitos de administrador, então o aplicativo precisa reiniciar uma vez. Pastas e outros sistemas de arquivos são verificados da forma normal de qualquer maneira.</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>Parar de comparar</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>Tema</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>Pasta principal</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>Usar qualquer paleta em ambos os temas</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>Desligado: escolher uma paleta feita para o outro tema muda para esse tema, pelo que uma paleta clara traz consigo o tema claro. Ligado: a paleta é usada tal como está, paletas claras no tema escuro e escuras no claro.</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>Verificação rápida NTFS</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Lê a tabela de arquivos da unidade diretamente, então uma unidade inteira é mapeada em segundos em vez de minutos. O Windows pede permissão de administrador uma vez por verificação; o aplicativo em si permanece como está. Recuse e a verificação normal é executada, e você não será perguntado de novo até o SpaceSharp reiniciar. Outros sistemas de arquivos e pastas individuais sempre usam a verificação normal.</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Lê diretamente a tabela de ficheiros da unidade, pelo que uma unidade inteira é mapeada em segundos em vez de minutos. Desative para percorrer as pastas em vez disso, o que é mais lento mas funciona da mesma forma em todas as unidades. Os outros sistemas de ficheiros e as pastas individuais usam sempre a análise normal.</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>Contar links físicos uma vez</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>Lê a contagem de links de cada arquivo para que dados com vários nomes, como a pasta WinSxS do Windows, sejam contados uma vez. Mais lento em unidades grandes.</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>Detalhes ao passar o mouse</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}: {2:N0} arquivos · {3}. F5 verifica novamente.</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>Aberta a verificação de</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>A abrir a verificação…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>Abrindo {0}</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · verificado {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} de {1:N0} arquivos</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>Cerca de {0:N0} s restantes</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>Nada é verificado de novo. Isto lê o mapa salvo.</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>Clique em um ponto preenchido para comparar com essa verificação</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>A ler a análise de {0}…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>A verificação anterior foi feita de outra forma ({0} vs {1}), então não é comparada. A próxima verificação do mesmo tipo será.</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>Nova verificação cancelada</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>{0} verificado novamente · {1:N0} arquivos · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>Atualização disponível</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>A instalação leva cerca de um minuto e reinicia o SpaceSharp. Suas configurações e verificações salvas são mantidas.</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>Novidades</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>Você tem a versão {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>O SpaceSharp {0} está pronto</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>A versão {0} está pronta</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>Lembrar mais tarde</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>Novidades na versão {0}</value></data>
   <data name="Update_Later" xml:space="preserve"><value>Mais tarde</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>Verificações salvas abrem instantaneamente e são comparadas com a nova.</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>Verificar uma pasta</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>Abrir uma verificação salva…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>Unidades inteiras em segundos com direitos de administrador.</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>{0} verificados</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>{0} usados</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>de {0} nas unidades verificadas</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>Verificar {0} agora</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>verificações</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>Unidades inteiras em segundos</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>Com direitos de administrador, o SpaceSharp lê a tabela de ficheiros NTFS em vez de percorrer cada pasta.</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>Manter verificações salvas por</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>Salvamentos automáticos mais antigos que isso são excluídos quando o SpaceSharp inicia. Verificações que você salvou como arquivos nunca são tocadas.</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>Verificações guardadas</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · maior: {0} ({1})</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>{0} em locais que geralmente são seguros de esvaziar. Nada é excluído até você confirmar.</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>Nada óbvio para limpar.</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Nenhum Windows.old, nenhum cache considerável, nenhuma Lixeira ou pasta Downloads com um ano de poeira. Maiores itens, à esquerda, é o próximo lugar para procurar.</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Nenhum Windows.old, nenhum cache considerável, nenhuma Lixeira ou pasta Downloads com um ano de poeira.</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>Também: {0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} não é alterado há mais de um ano. Passe o mouse sobre um mês para vê-lo no mapa, clique para filtrar.</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}: {1} em {2:N0} arquivos</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Panel_BandTip" xml:space="preserve"><value>Filtrar o mapa para arquivos alterados pela última vez {0}</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>Mostrar ou ocultar o filtro (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>Filtro · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>Tipo</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>Tamanho</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>Idade</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>Mostrar</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>Experimente</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>qualquer</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>acima de {0}</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>abaixo de {0}</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>sem alteração há {0}</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>nos últimos {0}</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>arquivos</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>pastas</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>parcela da verificação</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>Tudo</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1 mês</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 meses</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 meses</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1 ano</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2 anos</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 anos</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>{0} escolhido · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>Nada escolhido: todos os tipos</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>de {0} verificados</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>Limpar tudo</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>Layout do filtro</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>Uma gaveta sobre a direita do mapa com todos os controles (o padrão), ou uma barra abaixo do caminho com uma pílula por condição. Ctrl+F abre qualquer uma.</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>Barra abaixo do caminho</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>Gaveta sobre o mapa</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>Nome ou padrão, por ex. *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>Mapa</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>O mapa da análise (B alterna entre as vistas)</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>Árvore</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Tree_ColShare" xml:space="preserve"><value>Parte da pasta superior</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>Abrir o primeiro nível</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>Abre as pastas do primeiro nível. As mais profundas são abertas uma a uma</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>Clique para ordenar. Arraste para mover a coluna ou arraste a borda para redimensioná-la</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>Redefinir colunas</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>Fechar tudo</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>{0:N0} pastas · {1:N0} arquivos · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>Insights</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Insights_Title" xml:space="preserve"><value>Insights</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>Verificando… o resumo aparece quando terminar.</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>Verificado</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} arquivos · {1:N0} pastas · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>da tabela de arquivos</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>percurso de pastas</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>Livre em {0}</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{0} de {1}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} usados · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>Espaço livre</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} locais · {1} marcados</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>Sem alteração há um ano</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>{0} da verificação · {1:N0} arquivos</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>Desde a última verificação</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · {1:N0} arquivos novos</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>Nenhuma verificação anterior</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>Verifique novamente outro dia para ver o que mudou</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0} é {1} da verificação, principalmente em {2}. Depois {3} com {4}.</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Insights_After" xml:space="preserve"><value>Depois</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} cheio · {1} livres</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>A parte âmbar da barra de cima é o que os locais marcados ocupam agora; a barra de baixo é a unidade sem eles.</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} sem alteração há mais de um ano · clique em um mês ou uma faixa para filtrar</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>Maiores, sem alteração há um ano ou mais</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>em qualquer lugar da verificação</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>Verifique esta unidade novamente outro dia e este cartão mostrará o que cresceu, diminuiu e apareceu nesse intervalo. Uma verificação salva também pode ser comparada em Arquivo de verificação › Comparar com uma verificação salva.</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>Cresceu</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>Diminuiu</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Insights_CompareSaved" xml:space="preserve"><value>Comparar com uma verificação guardada…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} ficheiros novos</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>a receber a árvore do auxiliar de administrador</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>Esta versão</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>Ajuda e comentários</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>Projeto</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="About_BuildInstalled" xml:space="preserve"><value>Instalado</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>O SpaceSharp assenta em trabalho aberto</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Obrigado às pessoas por trás dele.</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>O mapa</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>A disposição é o treemap squarified de [Bruls, Huizing e van Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf), publicado em 2000. A ideia de mostrar um disco como um mapa vem do [SpaceMonger](https://www.stardock.com/products/spacemonger/) de Sean Werkema, e os treemaps em si de Ben Shneiderman (1991).</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>Software</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>Escrito em C# sobre [.NET 10](https://dotnet.microsoft.com). A interface é [Avalonia UI](https://avaloniaui.net), desenhada com [SkiaSharp](https://github.com/mono/SkiaSharp), no tipo de letra [Inter](https://rsms.me/inter/) de Rasmus Andersson. Os ícones são do [Lucide](https://lucide.dev), continuação do Feather de Cole Bemis. O instalador e as atualizações no Windows vêm do [Velopack](https://velopack.io) de Caelan Sayler. Todos têm licença MIT, exceto o Lucide (ISC) e o Inter (SIL Open Font License).</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>Idiomas</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>O norueguês é do próprio autor; as outras 16 traduções são automáticas e ainda aguardam revisão por um falante nativo. Se algo soar mal no seu idioma, [diga no GitHub](https://github.com/SpaceSharpApp/SpaceSharp/issues).</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>Textos completos das licenças</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Ach_Collector_Name" xml:space="preserve"><value>Colecionador</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>Todas as outras conquistas desbloqueadas. Não resta nada por encontrar, que é o objetivo da aplicação.</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>Feitas de formas diferentes ({0} vs {1}): as diferenças incluem arquivos que só um método vê.</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>Resumo</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>Todas as alterações</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} está {1} mais cheio do que {2}.</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} está {1} mais vazio do que {2}.</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} tem o mesmo tamanho de {1}.</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>Entraram {0} e saíram {1}. Arquivos sem alteração: {2:N0}.</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>Para onde foi o espaço</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>O que saiu</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>Nada cresceu.</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>Nada saiu.</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>E mais {0} em alterações menores.</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>{0:N0} novos</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>{0:N0} cresceram</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>{0:N0} sumiram</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>{0:N0} encolheram</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>Arquivo novo</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>Era {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>Espaço usado, verificação a verificação</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>Isto se preenche conforme você verifica. Há uma verificação até agora.</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>Nesse ritmo, {0} fica cheio em cerca de {1:N0} dias.</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>Numa pasta de programa: {0:N0} deles, dentro de Windows, Program Files, ProgramData, AppData ou de uma pasta de jogo ou de build. Um programa que precise deles deixará de funcionar até serem restaurados da Lixeira.</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>Numa pasta de programa: {0:N0} deles, dentro de Windows, Program Files, ProgramData, AppData ou de uma pasta de jogo ou de build. Um programa que precise deles deixará de funcionar, e não há Lixeira de onde restaurá-los.</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>Numa pasta de programa: {0:N0} das cópias marcadas, dentro de Windows, Program Files, ProgramData, AppData ou de uma pasta de jogo ou de build. Um programa que precise da sua cópia deixará de funcionar. Mantenha essas e marque as cópias noutros locais.</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Stats_Cleanup" xml:space="preserve"><value>Temporários e cache</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>o que a lista de limpeza em Insights contém</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>Os maiores arquivos e pastas do escopo. Clique em um para vê-lo no mapa.</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>pesquise para ver quanto as cópias ocupam</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>Pode ser recriado</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>nenhum projeto encontrado</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules, .git e saída de compilação</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} arquivos de zero byte</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>Tipos de arquivo, idade dos arquivos e os maiores arquivos e pastas estão em Estatísticas.</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>Abrir Estatísticas</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Apoiantes</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>O SpaceSharp é gratuito e continuará a sê-lo. Estas pessoas contribuíram com uma [chave de apoiante](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>O SpaceSharp é gratuito e continuará a sê-lo. Uma [chave de apoiante](https://spacesharp.app/supporter/) é uma forma de agradecer, e põe o seu nome aqui.</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>Feito com</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>Tipos de letra</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>A ideia</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>O runtime em que a aplicação corre</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>As janelas, os botões e tudo aquilo em que se clica</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>Desenha o mapa</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>O instalador e as atualizações</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>Os ícones</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>O tipo de letra da interface</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>A fonte de leitura opcional, em Definições</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>Compõe o nome SpaceSharp</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>Treemaps</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>Treemaps squarified</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>Uma hierarquia desenhada como caixas dentro de caixas</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>A disposição que mantém as caixas quase quadradas</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>Um disco mostrado como um mapa</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft, sobre o Skia da Google</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>Os contribuidores do Lucide, a partir do Feather de Cole Bemis</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Minimizar</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Maximizar</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>Restaurar</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>O maior de {0:N0} arquivos aqui</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>Cresceu {0} desde a última verificação</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>Diminuiu {0} desde a última verificação</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="VsCode_NotFound" xml:space="preserve"><value>O Visual Studio Code não foi encontrado neste computador. Instale-o, ou confirme que o comando «code» está no PATH, e tente de novo.</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>O Visual Studio Code não conseguiu instalar a extensão.</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Instalar de novo</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>A versão {0} está instalada</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>Atualizar para {0}</value></data>
 </root>

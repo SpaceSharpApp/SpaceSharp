@@ -33,11 +33,7 @@ public static class UpdateWindow
         string version = updater.AvailableVersion ?? string.Empty;
         string current = updater.CurrentVersion;
 
-        // Several releases behind: show everything since the installed version, not just the newest notes.
-        Task<string?> notesTask = SpansReleases(current, version)
-            ? LoadNotesSinceAsync(current, version)
-            : LoadNotesAsync(version);
-        await Show(owner, version, current, notesTask, updater.InstallAndRestartAsync);
+        await Show(owner, version, current, updater.InstallAndRestartAsync);
     }
 
     /// <summary>Shows the update prompt with canned data and a fake install (Ctrl+Shift+Alt+U).</summary>
@@ -59,7 +55,7 @@ public static class UpdateWindow
             await Task.Delay(900);
             throw new InvalidOperationException("Preview only: nothing was installed.");
         }
-        return Show(owner, version, current, Task.FromResult<string?>(PreviewMarkdown), Install);
+        return Show(owner, version, current, Install);
     }
 
     /// <summary>The release before <paramref name="version"/>, one patch or one minor down, for a preview without PreviousVersion.</summary>
@@ -95,44 +91,44 @@ public static class UpdateWindow
         + "- Small fixes and polish across the app.\n"
         + "- This is a preview of the update prompt; nothing is downloaded.";
 
-    /// <summary>The prompt itself: icon, versions, a hidden progress bar, Install and restart, Remind me later and a What's new link.</summary>
+    /// <summary>The prompt itself: the icon, the name, the version that is ready, one sentence, Install and restart, and under it
+    /// Remind me later and What's new as plain words.</summary>
     /// <param name="owner">Window the modal prompt centers on and blocks.</param>
-    /// <param name="version">Version offered, shown in the title and passed to What's new.</param>
-    /// <param name="current">Version installed now, shown under the title and used as the lower bound for What's new.</param>
-    /// <param name="notesTask">Release notes in markdown, awaited after the window opens; null or empty leaves the standard hint alone.</param>
+    /// <param name="version">Version offered, shown under the name and passed to What's new.</param>
+    /// <param name="current">Version installed now, the lower bound for What's new.</param>
     /// <param name="installer">
     /// Downloads and applies the update; receives a progress callback taking 0..100 that may be called from any thread. Throwing leaves
     /// the prompt usable for another try.
     /// </param>
     /// <returns>Completes when the window closes.</returns>
-    private static async Task Show(Window owner, string version, string current, Task<string?> notesTask, Func<Action<int>, Task> installer)
+    private static async Task Show(Window owner, string version, string current, Func<Action<int>, Task> installer)
     {
-        Window window = CreateWindow(Strings.Get("Update_Title"), 420);
-        var body = new StackPanel { Margin = new Thickness(32, 30, 32, 24) };
+        Window window = CreateWindow(Strings.Get("Update_Title"), 380);
+        var body = new StackPanel { Margin = new Thickness(40, 34, 40, 26) };
 
-        // ---- icon tile
-        var tile = new Border { Width = 84, Height = 84, CornerRadius = new CornerRadius(18), HorizontalAlignment = HorizontalAlignment.Center };
-        tile.Bind(Border.BackgroundProperty, window.GetResourceObservable("Panel"));
-        tile.Child = new Image { Source = new Bitmap(AssetLoader.Open(new Uri("avares://SpaceSharp/Assets/SpaceSharp-256.png"))), Width = 64, Height = 64 };
-        body.Children.Add(tile);
+        // ---- the icon, with nothing around it
+        var icon = new Image { Source = new Bitmap(AssetLoader.Open(new Uri("avares://SpaceSharp/Assets/SpaceSharp-256.png"))), Width = 88, Height = 88, HorizontalAlignment = HorizontalAlignment.Center };
+        RenderOptions.SetBitmapInterpolationMode(icon, BitmapInterpolationMode.HighQuality);
+        body.Children.Add(icon);
 
-        var title = new TextBlock { Text = Strings.Format("Update_Ready", version), FontSize = 19, FontWeight = FontWeight.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 0) };
-        body.Children.Add(title);
-        var status = new TextBlock { Text = Strings.Format("Update_YouHave", current), TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0), Classes = { "dim" } };
+        var name = new TextBlock { FontSize = 26, FontWeight = FontWeight.Bold, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 20, 0, 0) };
+        Brand.SetWordmark(name, window);
+        body.Children.Add(name);
+        // Also says how the download is going, and what went wrong when it fails.
+        var status = new TextBlock { Text = Strings.Format("Update_Ready", version), FontSize = FontSizes.Large, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), Classes = { "dim" } };
         body.Children.Add(status);
 
         var progress = new ProgressBar { Height = 4, Minimum = 0, Maximum = 100, Margin = new Thickness(0, 14, 0, 0), IsVisible = false };
         body.Children.Add(progress);
 
-        // ---- blurb
-        var blurb = new TextBlock { Text = Strings.Get("Update_Hint"), TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, LineHeight = 19, Margin = new Thickness(0, 16, 0, 0), Classes = { "dim" } };
-        body.Children.Add(blurb);
+        var hint = new TextBlock { Text = Strings.Get("Update_Hint"), FontSize = FontSizes.Emphasis, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, LineHeight = 20, MaxWidth = 290, Margin = new Thickness(0, 20, 0, 0) };
+        body.Children.Add(hint);
 
-        // ---- buttons
-        var install = new Button { Content = Strings.Get("Main_InstallAndRestart"), Classes = { "primary" }, Height = 38, FontSize = FontSizes.Lead, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 22, 0, 0), IsDefault = true };
-        var later = new Button { Content = Strings.Get("Update_RemindLater"), Classes = { "tool" }, Height = 34, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0), IsCancel = true, BorderThickness = new Thickness(1) };
-        later.Bind(TemplatedControl.BorderBrushProperty, window.GetResourceObservable("Stroke"));
-        var whatsNew = new Button { Content = Strings.Format("Update_WhatsNewIn", ShortVersion(version)), Classes = { "link" }, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 12, 0, 0), FontSize = FontSizes.Body };
+        // ---- one button, and two quieter choices as words
+        var install = new Button { Content = Strings.Get("Main_InstallAndRestart"), Classes = { "primary" }, Height = 38, FontSize = FontSizes.Lead, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 26, 0, 0), IsDefault = true };
+        Button later = Quiet(window, Strings.Get("Update_RemindLater"));
+        later.IsCancel = true;
+        Button whatsNew = Quiet(window, Strings.Format("Update_WhatsNewIn", ShortVersion(version)));
         whatsNew.Click += async (_, _) => await ShowWhatsNew(window, version, current);
         later.Click += (_, _) => window.Close();
 
@@ -166,20 +162,24 @@ public static class UpdateWindow
             }
         };
         body.Children.Add(install);
-        body.Children.Add(later);
-        body.Children.Add(whatsNew);
+        // Wraps to two lines in a language where the two do not fit side by side.
+        var words = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 10, 0, 0) };
+        words.Children.Add(later);
+        words.Children.Add(whatsNew);
+        body.Children.Add(words);
         window.Content = body;
-
-        // The notes load while the window opens; the blurb picks up their headings when they arrive.
-        window.Opened += async (_, _) =>
-        {
-            IReadOnlyList<string> highlights = Highlights(await notesTask, 3);
-            if (highlights.Count > 0)
-            {
-                blurb.Text = string.Join(" · ", highlights) + ". " + Strings.Get("Update_Hint");
-            }
-        };
         await window.ShowModal(owner);
+    }
+
+    /// <summary>A choice shown as dim words, without a box; the words light up under the pointer.</summary>
+    /// <param name="window">The window, for its theme colors.</param>
+    /// <param name="text">The words, already localized.</param>
+    /// <returns>The button.</returns>
+    private static Button Quiet(Window window, string text)
+    {
+        var button = new Button { Content = text, Classes = { "textlink" }, FontSize = FontSizes.Emphasis, Padding = new Thickness(12, 6), HorizontalAlignment = HorizontalAlignment.Center };
+        button.Bind(TemplatedControl.ForegroundProperty, window.GetResourceObservable("TextDim"));
+        return button;
     }
 
     /// <summary>A fixed-width dialog shell that sizes to its content and follows the app's title bar colors.</summary>

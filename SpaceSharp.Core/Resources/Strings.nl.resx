@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>U bent up-to-date</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>Update mislukt</value></data>
   <data name="About_Version" xml:space="preserve"><value>Versie {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>{0:N0} beveiligde mappen konden niet worden gelezen, dus hun inhoud ontbreekt op de kaart.</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>1 beveiligde map kon niet worden gelezen, dus de inhoud ervan ontbreekt op de kaart.</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>{0} dagen geleden</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>{0} uur geleden</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>een uur geleden</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{0} gebruikt van {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>Lokale schijf</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} van {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 maand</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 jaar</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 jaar</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 maanden</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 jaar</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 maanden</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>Elke grootte</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>Elke tijd</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>Bestanden en mappen</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>Alleen bestanden</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>Alleen mappen</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>Groter dan</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} bestanden · {1} voldoen</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} bestanden · {1}: {2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>Naam</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>Deel van de naam, of een patroon zoals *.iso</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>Geen filter: alles wordt weergegeven</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>Niet gewijzigd sinds</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>Niets voldoet aan: {0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>Niets voldoet</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>Snelfilters</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>Weergeven</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>Kleiner dan</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>Grootte van elk bestand</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>Laatst gewijzigd</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>{0} tot {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>Meer dan {0}</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>Minder dan {0}</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>{0} tot {1} geleden</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>Meer dan {0} geleden</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>In de afgelopen {0}</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>Nog {0} typen tonen</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>Minder typen tonen</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>grootste eerst</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>Sleep een greep om het bereik in te stellen. Met het toetsenbord verplaatsen Links en Rechts de onderste greep, en met Shift de bovenste.</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ sommige inhoud kon niet worden gelezen</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> ({0} bestandsgrootte)</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} bestanden</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>Volgende kleurmodus</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>Een opgeslagen scan openen</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>Verschuiven terwijl ingezoomd</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>Paneel met grootste bestanden, mappen en typen</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>Paneel met stations en notities</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>Prestaties</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>Vrije ruimte tonen of verbergen</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>Kaartstijl Klassiek of Modern</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Delete</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>Diepte</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>Sluiten</value></data>
   <data name="Main_Done" xml:space="preserve"><value>Gereed</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>Dubbelklikken</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>Stations</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Paneel met stations en grootste items (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>Paneel met stations en notities (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc annuleert ook</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>Alles wat niet voldoet, wordt op de kaart gedimd.</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>Inspecteren</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>Installeren en opnieuw starten</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>Grootste items</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>Notities</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>Wat u weet over {0}</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>Bewaren</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>Mag weg</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>Eerst vragen</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>Schrijf een notitie bij het geselecteerde item</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>Selecteer eerst een map of bestand op de kaart en schrijf dan de notitie.</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · genoteerd {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>Niet in deze scan</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>Bewerken</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>Notitie bij {0}</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>Wat is dit, en mag het weg?</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>Notitie opslaan</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>Notitie…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>Dit is gemarkeerd als Bewaren</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>{0} heeft een notitie met Bewaren: "{1}" Toch verwijderen?</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} is gemarkeerd als Bewaren. Toch verwijderen?</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>Toch verwijderen</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>Wat ermee moet gebeuren</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>Waarom</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>Vraagt twee keer voordat het wordt verwijderd.</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>Kan veilig weg als je de ruimte nodig hebt.</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>Zoek het uit, of vraag het iemand, voordat het weggaat.</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} van {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>Staat in het zijpaneel en is gemarkeerd op de kaart.</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>Notitie verwijderen</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>Een heel station in seconden in kaart</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>Naar Prullenbak verplaatsen</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>Geen filter</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>Opnieuw scannen (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>Deze map opnieuw scannen</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>Scan sluiten</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>Opnieuw starten als beheerder</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>Scan opslaan als…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>Map scannen</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>Elk passend bestand selecteren (Ctrl+A), dan Delete om ze naar de Prullenbak te verplaatsen</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>Weergeven in Verkenner</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>Alleen dit bestandstype weergeven</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>Hele kaart weergeven (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>SpaceSharp kan de bestandstabel van het station rechtstreeks lezen in plaats van elke map te doorlopen. Daarvoor zijn beheerdersrechten nodig, dus de app moet eenmalig opnieuw starten. Mappen en andere bestandssystemen worden hoe dan ook op de normale manier gescand.</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>Vergelijken stoppen</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>Thema</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>Hoofdmap</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>Elk palet in beide thema's gebruiken</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>Uit: een palet voor het andere thema kiezen schakelt naar dat thema, dus een licht palet brengt het lichte thema mee. Aan: het palet wordt gebruikt zoals het is, lichte paletten in het donkere thema en donkere in het lichte.</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>Snelle NTFS-scan</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Leest de bestandstabel van het station rechtstreeks, zodat een heel station in seconden in plaats van minuten in kaart wordt gebracht. Windows vraagt eenmaal per scan om beheerderstoestemming; de app zelf blijft zoals hij is. Zeg nee en de normale scan wordt uitgevoerd, en u wordt niet opnieuw gevraagd tot SpaceSharp opnieuw start. Andere bestandssystemen en losse mappen gebruiken altijd de normale scan.</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>Leest de bestandstabel van het station rechtstreeks, zodat een heel station in seconden in plaats van minuten in kaart wordt gebracht. Zet het uit om in plaats daarvan de mappen te doorlopen; dat is trager, maar werkt op elk station hetzelfde. Andere bestandssystemen en losse mappen gebruiken altijd de normale scan.</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>Harde koppelingen eenmaal tellen</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>Leest het aantal koppelingen van elk bestand, zodat gegevens met meerdere namen, zoals de WinSxS-map van Windows, eenmaal worden geteld. Trager op grote stations.</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>Details bij aanwijzen</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}: {2:N0} bestanden · {3}. F5 scant opnieuw.</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>Scan geopend van</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>Scan wordt geopend…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>{0} openen</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · gescand {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} van {1:N0} bestanden</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>Nog ongeveer {0:N0} s</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>Er wordt niets opnieuw gescand. De opgeslagen kaart wordt gelezen.</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>Klik op een gevulde stip om met die scan te vergelijken</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>Scan van {0} wordt gelezen…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>De vorige scan is anders gemaakt ({0} vs {1}), dus wordt die niet vergeleken. De volgende scan van dezelfde soort wel.</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>Opnieuw scannen geannuleerd</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>{0} opnieuw gescand · {1:N0} bestanden · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>Update beschikbaar</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>Installeren duurt ongeveer een minuut en start SpaceSharp opnieuw. Uw instellingen en opgeslagen scans blijven bewaard.</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>Wat is er nieuw</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>U hebt {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} staat klaar</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Versie {0} staat klaar</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>Later herinneren</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>Wat is er nieuw in {0}</value></data>
   <data name="Update_Later" xml:space="preserve"><value>Later</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>Opgeslagen scans openen direct en worden vergeleken met de nieuwe.</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>Een map scannen</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>Een opgeslagen scan openen…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>Hele stations in seconden met beheerdersrechten.</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>{0} gescand</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>{0} gebruikt</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>van {0} op de gescande schijven</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>{0} nu scannen</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>scans</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>Hele schijven in seconden</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>Met beheerdersrechten leest SpaceSharp de NTFS-bestandstabel in plaats van elke map te doorlopen.</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>Opgeslagen scans bewaren gedurende</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>Automatisch opgeslagen scans ouder dan dit worden verwijderd wanneer SpaceSharp start. Scans die u zelf als bestand hebt opgeslagen, blijven onaangeroerd.</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>Opgeslagen scans</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · grootste: {0} ({1})</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>{0} op plekken die meestal veilig leeg te maken zijn. Er wordt niets verwijderd totdat u dat zegt.</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>Niets voor de hand liggends om op te ruimen.</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Geen Windows.old, geen omvangrijke caches, geen Prullenbak of Downloads met een jaar stof erop. Grootste items links is de volgende plek om te kijken.</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Geen Windows.old, geen omvangrijke caches, geen Prullenbak of Downloads met een jaar stof erop.</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>Ook: {0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} is al meer dan een jaar niet aangeraakt. Wijs een maand aan om die op de kaart te zien, klik om te filteren.</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}: {1} in {2:N0} bestanden</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Panel_BandTip" xml:space="preserve"><value>De kaart filteren op bestanden laatst gewijzigd {0}</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>Het filter weergeven of verbergen (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>Filter · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>Type</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>Grootte</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>Leeftijd</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>Weergeven</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>Probeer</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>alle</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>groter dan {0}</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>kleiner dan {0}</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>onaangeroerd {0}</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>binnen {0}</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>bestanden</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>mappen</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>aandeel van scan</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>Alle</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1 mnd</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 mnd</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 mnd</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1 jr</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2 jr</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 jr</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>{0} gekozen · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>Niets gekozen: alle typen</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>van {0} gescand</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>Alles wissen</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>Filterindeling</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>Een paneel over de rechterkant van de kaart met alle opties (de standaard), of een balk onder het pad met één knop per voorwaarde. Ctrl+F opent beide.</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>Balk onder het pad</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>Paneel over de kaart</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>Naam of patroon, bijv. *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>Kaart</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>De kaart van de scan (B wisselt tussen de weergaven)</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>Boom</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Tree_ColShare" xml:space="preserve"><value>Aandeel van bovenliggende map</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>Eerste niveau openen</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>Opent de mappen op het eerste niveau. Diepere mappen open je één voor één</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>Klik om te sorteren. Sleep om de kolom te verplaatsen, of sleep de rand om de breedte te wijzigen</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>Kolommen herstellen</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>Alles sluiten</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>{0:N0} mappen · {1:N0} bestanden · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>Inzichten</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Insights_Title" xml:space="preserve"><value>Inzichten</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>Scannen… de samenvatting verschijnt zodra het klaar is.</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>Gescand</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} bestanden · {1:N0} mappen · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>uit de bestandstabel</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>mappen doorlopen</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>Vrij op {0}</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{0} van {1}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} gebruikt · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>Vrije ruimte</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} plekken · {1} aangevinkt</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>Een jaar onaangeroerd</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>{0} van de scan · {1:N0} bestanden</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>Sinds vorige scan</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · {1:N0} nieuwe bestanden</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>Geen eerdere scan</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>Scan op een andere dag opnieuw om te zien wat er is veranderd</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0} is {1} van de scan, vooral onder {2}. Daarna {3} met {4}.</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Insights_After" xml:space="preserve"><value>Daarna</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} vol · {1} vrij</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>Het amberkleurige deel van de bovenste balk is wat de aangevinkte plekken nu innemen; de onderste balk is de schijf zonder ze.</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} al meer dan een jaar onaangeroerd · klik op een maand of een band om te filteren</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>Grootste, een jaar of langer onaangeroerd</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>overal in de scan</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>Scan dit station op een andere dag opnieuw en deze kaart toont wat in de tussentijd is gegroeid, gekrompen en verschenen. Een opgeslagen scan kan ook worden vergeleken via Scanbestand › Vergelijken met een opgeslagen scan.</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>Gegroeid</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>Gekrompen</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Insights_CompareSaved" xml:space="preserve"><value>Vergelijken met een opgeslagen scan…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} nieuwe bestanden</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>de boom wordt ontvangen van de beheerdershelper</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>Deze versie</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>Hulp en feedback</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>Project</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="About_BuildInstalled" xml:space="preserve"><value>Geïnstalleerd</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp is gebouwd op open werk</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>Dank aan de mensen erachter.</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>De kaart</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>De indeling is de squarified treemap van [Bruls, Huizing en van Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf), gepubliceerd in 2000. Het idee om een schijf als kaart te tonen komt van [SpaceMonger](https://www.stardock.com/products/spacemonger/) van Sean Werkema, en treemaps zelf van Ben Shneiderman (1991).</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>Software</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>Geschreven in C# op [.NET 10](https://dotnet.microsoft.com). De interface is [Avalonia UI](https://avaloniaui.net), getekend met [SkiaSharp](https://github.com/mono/SkiaSharp), in het lettertype [Inter](https://rsms.me/inter/) van Rasmus Andersson. De pictogrammen komen van [Lucide](https://lucide.dev), een voortzetting van Feather van Cole Bemis. Het installatieprogramma en de updates op Windows komen van [Velopack](https://velopack.io) van Caelan Sayler. Alles valt onder de MIT-licentie, behalve Lucide (ISC) en Inter (SIL Open Font License).</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>Talen</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>Noors is van de auteur zelf; de 16 andere vertalingen zijn machinaal gemaakt en wachten nog op controle door een moedertaalspreker. Klinkt iets verkeerd in jouw taal, [zeg het dan op GitHub](https://github.com/SpaceSharpApp/SpaceSharp/issues).</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>Volledige licentieteksten</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Ach_Collector_Name" xml:space="preserve"><value>Completist</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>Alle andere prestaties ontgrendeld. Er valt niets meer te vinden, en daar draait de app om.</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>Anders gemaakt ({0} tegenover {1}): de verschillen omvatten bestanden die maar één methode ziet.</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>Overzicht</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>Alle wijzigingen</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} is {1} voller dan {2}.</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} is {1} leger dan {2}.</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} is even groot als {1}.</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>{0} kwam erbij en {1} ging eraf. Ongewijzigde bestanden: {2:N0}.</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>Waar de ruimte heen ging</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>Wat verdween</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>Niets is gegroeid.</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>Niets is verdwenen.</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>En nog {0} in kleinere wijzigingen.</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>{0:N0} nieuw</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>{0:N0} gegroeid</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>{0:N0} weg</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>{0:N0} gekrompen</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>Nieuw bestand</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>Was {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>Gebruikte ruimte, scan na scan</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>Dit vult zich naarmate u scant. Er is tot nu toe één scan.</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>In dit tempo is {0} over ongeveer {1:N0} dagen vol.</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>In een programmamap: {0:N0} ervan, in Windows, Program Files, ProgramData, AppData of een game- of buildmap. Een programma dat ze nodig heeft werkt niet meer tot ze uit de prullenbak zijn teruggezet.</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>In een programmamap: {0:N0} ervan, in Windows, Program Files, ProgramData, AppData of een game- of buildmap. Een programma dat ze nodig heeft werkt niet meer, en er is geen prullenbak om ze uit terug te zetten.</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>In een programmamap: {0:N0} van de aangevinkte kopieën, in Windows, Program Files, ProgramData, AppData of een game- of buildmap. Een programma dat zijn kopie nodig heeft werkt niet meer. Houd die en vink de kopieën elders aan.</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Stats_Cleanup" xml:space="preserve"><value>Tijdelijk en cache</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>wat de opruimlijst in Inzichten bevat</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>De grootste bestanden en mappen in het bereik. Klik op een om het op de kaart te zien.</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>zoek om te zien wat de kopieën kosten</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>Opnieuw te maken</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>geen projecten gevonden</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules, .git en build-uitvoer</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} bestanden van nul byte</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>Bestandstypen, bestandsleeftijd en de grootste bestanden en mappen staan in Statistieken.</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>Statistieken openen</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>Supporters</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp is gratis en blijft gratis. Deze mensen hebben bijgedragen met een [supporterssleutel](https://spacesharp.app/supporter/):</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp is gratis en blijft gratis. Een [supporterssleutel](https://spacesharp.app/supporter/) is een manier om bedankt te zeggen, en zet uw naam hier neer.</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>Gebouwd met</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>Lettertypen</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>Het idee</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>De runtime waarop de app draait</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>De vensters, knoppen en alles waarop u klikt</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>Tekent de kaart</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>Het installatieprogramma en de updates</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>De pictogrammen</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>Het lettertype van de interface</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>Het optionele leeslettertype, onder Instellingen</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>Zet de naam SpaceSharp</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>Treemaps</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>Squarified treemaps</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>Een hiërarchie getekend als vakken in vakken</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>De indeling die de vakken bijna vierkant houdt</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>Een schijf als kaart</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft, op Skia van Google</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>De Lucide-bijdragers, naar Feather van Cole Bemis</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>Minimaliseren</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>Maximaliseren</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>Vorig formaat</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>Grootste van {0:N0} bestanden hier</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>{0} gegroeid sinds vorige scan</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>{0} gekrompen sinds vorige scan</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="VsCode_NotFound" xml:space="preserve"><value>Visual Studio Code is niet gevonden op deze computer. Installeer het, of zorg dat de opdracht "code" in het PATH staat, en probeer het opnieuw.</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code kon de extensie niet installeren.</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Opnieuw installeren</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>Versie {0} is geïnstalleerd</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>Bijwerken naar {0}</value></data>
 </root>

@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>最新の状態です</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>更新に失敗しました</value></data>
   <data name="About_Version" xml:space="preserve"><value>バージョン {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>{0:N0} 個の保護されたフォルダーを読み取れなかったため、マップにはその内容が含まれていません。</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>1 個の保護されたフォルダーを読み取れなかったため、マップにはその内容が含まれていません。</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>{0} 日前</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>{0} 時間前</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>1 時間前</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>{1} 中 {0} 使用 · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>ローカル ディスク</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} / {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 か月</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 年</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 年</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 か月</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 年</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 か月</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>すべてのサイズ</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>すべての期間</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>ファイルとフォルダー</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>ファイルのみ</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>フォルダーのみ</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>次より大きい</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} ファイル · {1} が一致</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} ファイル · {1}：{2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>名前</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>名前の一部、または *.iso のようなパターン</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>フィルターなし：すべて表示されています</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>未更新期間</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>一致するものがありません：{0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>一致するものがありません</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>クイックフィルター</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>表示</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>次より小さい</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>種類</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>各ファイルのサイズ</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>最終更新</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>{0} から {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>{0} より大きい</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>{0} より小さい</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>{0} から {1} 前</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>{0} 以上前</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>過去 {0} 以内</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>さらに {0} 種類を表示</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>種類を減らして表示</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>大きい順</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>ハンドルをドラッグして範囲を設定します。キーボードでは左右キーで下限、Shift を押しながらで上限のハンドルを動かします。</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ 一部の内容を読み取れませんでした</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value>（ファイルサイズ {0}）</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} ファイル</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>次の色分けモード</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>保存したスキャンを開く</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>拡大中に移動</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>最大のファイル、フォルダー、種類のパネル</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>ドライブとメモのパネル</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>実績</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>空き領域の表示切り替え</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>マップスタイル（クラシック／モダン）</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Del</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>深さ</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>閉じる</value></data>
   <data name="Main_Done" xml:space="preserve"><value>完了</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>ダブルクリック</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>ドライブ</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>ドライブと最大の項目のパネル (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>ドライブとメモのパネル (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>Esc でもキャンセルできます</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>一致しないものはマップ上で暗く表示されます。</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>詳細</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>インストールして再起動</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>最大の項目</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>メモ</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>{0} について知っていること</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>すべて</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>残す</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>削除可</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>先に確認</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>選択した項目にメモを書く</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>先にマップでフォルダーかファイルを選択してから、メモを書いてください。</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · メモ日 {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>このスキャンにはありません</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>{0} のメモ</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>これは何で、削除してよいですか？</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>メモを保存</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>メモ…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>「残す」とマークされています</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>{0} には「残す」のメモがあります: "{1}" それでも削除しますか？</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} は「残す」とマークされています。それでも削除しますか？</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>それでも削除</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>この項目の扱い</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>理由</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>削除する前に 2 回確認します。</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>空きが必要になったら安全に削除できます。</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>削除する前に調べるか、誰かに確認します。</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>サイドパネルに表示され、マップに印が付きます。</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>メモを削除</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>ドライブ全体を数秒でマップ化</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>ごみ箱に移動</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>フィルターなし</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>再スキャン (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>このフォルダーを再スキャン</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>スキャンを閉じる</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>管理者として再起動</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>名前を付けてスキャンを保存…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>フォルダーをスキャン</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>一致するすべてのファイルを選択 (Ctrl+A) し、Del でごみ箱に移動</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>エクスプローラーで表示</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>このファイルの種類のみ表示</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>マップ全体を表示 (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>SpaceSharp は、すべてのフォルダーをたどる代わりにドライブのファイルテーブルを直接読み取ることができます。これには管理者権限が必要なため、アプリを一度再起動する必要があります。フォルダーやその他のファイルシステムは、いずれの場合も通常の方法でスキャンされます。</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>比較を終了</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>テーマ</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>最上位フォルダー</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>どちらのテーマでも任意のパレットを使う</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>オフ: もう一方のテーマ向けのパレットを選ぶとそのテーマに切り替わります（明るいパレットはライトテーマを連れてきます）。オン: パレットはそのまま使われ、ダークテーマで明るいパレット、ライトテーマで暗いパレットも使えます。</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>高速 NTFS スキャン</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>ドライブのファイルテーブルを直接読み取るため、ドライブ全体を数分ではなく数秒でマップ化します。Windows はスキャンごとに一度管理者権限を求めますが、アプリ自体はそのままです。拒否すると通常のスキャンが実行され、SpaceSharp を再起動するまで再度求められません。その他のファイルシステムと単一のフォルダーは常に通常のスキャンを使用します。</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>ドライブのファイル テーブルを直接読み取るため、ドライブ全体が数分ではなく数秒でマップされます。オフにすると代わりにフォルダーを順にたどります。遅くなりますが、どのドライブでも同じように動作します。他のファイル システムや個別のフォルダーは常に通常のスキャンを使います。</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>ハードリンクを 1 回だけ計上</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>すべてのファイルのリンク数を読み取り、Windows の WinSxS フォルダーのように複数の名前を持つデータを 1 回だけ計上します。大きなドライブでは遅くなります。</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>ホバーの詳細</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}：{2:N0} ファイル · {3}。F5 で再スキャンします。</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>次のスキャンを開きました：</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>スキャンを開いています…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>{0} を開いています</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · スキャン: {1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} / {1:N0} ファイル</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>残り約 {0:N0} 秒</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>再スキャンは行いません。保存済みのマップを読み込んでいます。</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>塗りつぶされた点をクリックすると、そのスキャンと比較します</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>{0} のスキャンを読み込んでいます…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>前回のスキャンは作成方法が異なる（{0} と {1}）ため、比較されません。次回の同じ種類のスキャンから比較されます。</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>再スキャンをキャンセルしました</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>{0} を再スキャンしました · {1:N0} ファイル · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>更新プログラムが利用可能</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>インストールには約 1 分かかり、SpaceSharp が再起動します。設定と保存したスキャンは保持されます。</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>新機能</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>現在のバージョン：{0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} の準備ができました</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>バージョン {0} の準備ができました</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>後で通知</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>{0} の新機能</value></data>
   <data name="Update_Later" xml:space="preserve"><value>後で</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>保存したスキャンはすぐに開き、新しいスキャンと比較されます。</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>フォルダーをスキャン</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>保存したスキャンを開く…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>管理者権限があれば、ドライブ全体を数秒でスキャンできます。</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>{0} をスキャン済み</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>{0} 使用中</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>スキャン済みドライブ合計 {0} のうち</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>{0} を今すぐスキャン</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>件のスキャン</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>ドライブ全体を数秒で</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>管理者権限があれば、SpaceSharp は各フォルダーをたどる代わりに NTFS ファイルテーブルを読み取ります。</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>保存したスキャンの保持期間</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>この期間より古い自動保存は SpaceSharp の起動時に削除されます。ご自身でファイルとして保存したスキャンには影響しません。</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>保存済みスキャン</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · 最大：{0}（{1}）</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>通常は安全に空にできる場所に {0}。指示するまで何も削除されません。</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>明らかに削除できるものはありません。</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Windows.old も、大きなキャッシュも、1 年間放置されたごみ箱やダウンロードもありません。次は左側の「最大の項目」を確認してください。</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>Windows.old も、大きなキャッシュも、1 年間放置されたごみ箱やダウンロードもありません。</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>その他：{0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} が 1 年以上変更されていません。月にホバーするとマップ上に表示され、クリックするとフィルターします。</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}：{2:N0} ファイルで {1}</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Panel_BandTip" xml:space="preserve"><value>最終変更が{0}のファイルでマップをフィルター</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>フィルターの表示と非表示 (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>フィルター · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>種類</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>サイズ</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>経過期間</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>表示</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>試す</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>すべて</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>{0} 超</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>{0} 未満</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>{0} 未変更</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>{0} 以内</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>ファイル</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>フォルダー</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>スキャンに占める割合</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>すべて</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1か月</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3か月</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6か月</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1年</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2年</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5年</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>{0} を選択 · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>未選択: すべての種類</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>スキャン済み {0} のうち</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>すべてクリア</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>フィルターのレイアウト</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>マップの右側に重なる完全な操作パネル（既定）か、パスの下に条件ごとのピルを並べるレール。Ctrl+F でどちらも開きます。</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>パスの下のレール</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>マップ上のパネル</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>名前またはパターン。例：*.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>マップ</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>スキャンのマップ（B で表示を切り替え）</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>ツリー</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Tree_ColShare" xml:space="preserve"><value>親フォルダーに占める割合</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>第 1 階層を開く</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>第 1 階層のフォルダーを開きます。それより深いフォルダーは 1 つずつ開きます</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>クリックで並べ替え。ドラッグで列を移動、端をドラッグで幅を変更</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>列をリセット</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>すべて閉じる</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>フォルダー {0:N0} 個 · ファイル {1:N0} 個 · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>インサイト</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Insights_Title" xml:space="preserve"><value>インサイト</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>スキャン中… 完了すると概要が表示されます。</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>スキャン済み</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} ファイル · {1:N0} フォルダー · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>ファイルテーブルから</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>フォルダー走査</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>{0} の空き領域</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{1} 中 {0}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>{0} 使用 · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>空き領域</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} か所 · {1} をチェック済み</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>1 年間未変更</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>スキャンの {0} · {1:N0} ファイル</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>前回のスキャンから</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · 新規ファイル {1:N0} 個</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>以前のスキャンがありません</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>別の日にもう一度スキャンすると変化がわかります</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0}がスキャンの {1} を占め、大半は {2} の下にあります。次は{3}の {4} です。</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Insights_After" xml:space="preserve"><value>整理後</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>{0} 使用中 · 空き {1}</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>上のバーの琥珀色の部分は、チェックした項目が現在占めている容量です。下のバーはそれらを削除した後のドライブです。</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} が 1 年以上未変更 · 月または帯をクリックするとフィルター</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>1 年以上未変更の最大の項目</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>スキャン全体</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>別の日にこのドライブをもう一度スキャンすると、その間に増加、減少、追加されたものがこのカードに表示されます。保存したスキャンは「スキャンファイル › 保存したスキャンと比較」からも比較できます。</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>増加</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>減少</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Insights_CompareSaved" xml:space="preserve"><value>保存したスキャンと比較…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>新しいファイル {0:N0} 個</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>管理者ヘルパーからツリーを受信中</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>このバージョン</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>ヘルプとフィードバック</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>プロジェクト</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="About_BuildInstalled" xml:space="preserve"><value>インストール済み</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp はオープンな成果の上に築かれています</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>その背後にいる人々に感謝します。</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>マップ</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>レイアウトは [Bruls、Huizing、van Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf) が 2000 年に発表した squarified treemap です。ディスクをマップとして表示する発想は Sean Werkema の [SpaceMonger](https://www.stardock.com/products/spacemonger/) から、treemap そのものは Ben Shneiderman (1991) から来ています。</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>ソフトウェア</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>[.NET 10](https://dotnet.microsoft.com) 上で C# で書かれています。インターフェースは [Avalonia UI](https://avaloniaui.net) で、[SkiaSharp](https://github.com/mono/SkiaSharp) で描画し、書体は Rasmus Andersson の [Inter](https://rsms.me/inter/) です。アイコンは Cole Bemis の Feather を受け継ぐ [Lucide](https://lucide.dev) のものです。Windows のインストーラーと更新は Caelan Sayler の [Velopack](https://velopack.io) によるものです。Lucide (ISC) と Inter (SIL Open Font License) を除き、すべて MIT ライセンスです。</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>言語</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>ノルウェー語は作者自身によるもので、他の 16 言語は機械翻訳で、ネイティブスピーカーによる確認はまだ行われていません。お使いの言語でおかしな箇所があれば、[GitHub で教えてください](https://github.com/SpaceSharpApp/SpaceSharp/issues)。</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>ライセンス全文</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Ach_Collector_Name" xml:space="preserve"><value>コレクター</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>ほかのすべての実績を解除しました。もう見つけるものはありません。それがこのアプリの目的です。</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>異なる方法 ({0} と {1}): 差分には片方の方法でしか見えないファイルが含まれます。</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>概要</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>すべての変更</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} は {2} より {1} 増えています。</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} は {2} より {1} 減っています。</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} は {1} と同じサイズです。</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>{0} 増え、{1} 減りました。変更なしのファイル: {2:N0}</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>容量の行き先</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>なくなったもの</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>増えたものはありません。</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>なくなったものはありません。</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>ほかに小さな変更で {0}。</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>新規 {0:N0}</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>増加 {0:N0}</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>消失 {0:N0}</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>縮小 {0:N0}</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>新しいファイル</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>以前は {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>使用容量 (スキャンごと)</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>スキャンするたびに増えていきます。今のところスキャンは 1 回です。</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>このペースでは {0} は約 {1:N0} 日でいっぱいになります。</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>プログラムのフォルダー内: {0:N0} 件（Windows、Program Files、ProgramData、AppData、またはゲームやビルドのフォルダー）。これらを必要とするプログラムは、ごみ箱から戻すまで動作しなくなります。</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>プログラムのフォルダー内: {0:N0} 件（Windows、Program Files、ProgramData、AppData、またはゲームやビルドのフォルダー）。これらを必要とするプログラムは動作しなくなり、戻すためのごみ箱はありません。</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>プログラムのフォルダー内: チェックしたコピーのうち {0:N0} 件（Windows、Program Files、ProgramData、AppData、またはゲームやビルドのフォルダー）。そのコピーを必要とするプログラムは動作しなくなります。それらは残し、別の場所のコピーにチェックを付けてください。</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Stats_Cleanup" xml:space="preserve"><value>一時ファイルとキャッシュ</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>インサイトのクリーンアップ一覧の内容</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>範囲内で最も大きいファイルとフォルダー。クリックするとマップに表示します。</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>検索すると重複分のサイズがわかります</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>再生成可能</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>プロジェクトは見つかりませんでした</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules、.git、ビルド出力</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>0 バイトのファイル {0:N0} 個</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>ファイルの種類、経過期間、最大のファイルとフォルダーは「統計」にあります。</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>統計を開く</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>サポーター</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp は無料で、これからも無料です。次の方々が[サポーター キー](https://spacesharp.app/supporter/)で支援してくださいました:</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp は無料で、これからも無料です。[サポーター キー](https://spacesharp.app/supporter/)は感謝を伝える方法で、ここにお名前が載ります。</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>使用しているもの</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>書体</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>着想</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>アプリが動作するランタイム</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>ウィンドウ、ボタン、クリックするものすべて</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>マップを描画</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>インストーラーと更新</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>アイコン</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>インターフェイスの書体</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>設定で選べる読みやすいフォント</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>SpaceSharp の名前の書体</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>ツリーマップ</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>正方形化ツリーマップ</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>入れ子の箱で描く階層</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>箱を正方形に近く保つレイアウト</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>ディスクをマップとして表示</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft、Google の Skia を基盤に</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>Lucide のコントリビューター、Cole Bemis の Feather が原点</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>最小化</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>最大化</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>元に戻す</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>ここにある {0:N0} ファイルの中で最大</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>前回のスキャンから {0} 増加</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>前回のスキャンから {0} 減少</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="VsCode_NotFound" xml:space="preserve"><value>このコンピューターに Visual Studio Code が見つかりません。インストールするか、「code」コマンドが PATH にあることを確認して、もう一度お試しください。</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code が拡張機能をインストールできませんでした。</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>もう一度インストール</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>バージョン {0} がインストールされています</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>{0} に更新</value></data>
 </root>

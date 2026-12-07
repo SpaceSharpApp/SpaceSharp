@@ -123,25 +123,6 @@
     <Setter Property="Background" Value="{DynamicResource Control}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
   </Style>
-  <!-- a rail pill: the Control fill with a hairline, amber once its condition is set -->
-  <Style Selector="Button.pill">
-    <Setter Property="Background" Value="{DynamicResource Control}" />
-    <Setter Property="Foreground" Value="{DynamicResource Text}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource Stroke}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="6" />
-    <Setter Property="Padding" Value="10,0" />
-    <Setter Property="Height" Value="28" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="Cursor" Value="Hand" />
-  </Style>
-  <Style Selector="Button.pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource ControlHover}" />
-    <Setter Property="Foreground" Value="{DynamicResource Text}" />
-  </Style>
-  <Style Selector="Button.pill.set">
-    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
-  </Style>
   <Style Selector="FlyoutPresenter">
     <Setter Property="Foreground" Value="{DynamicResource Text}" />
     <Setter Property="Background" Value="Transparent" />

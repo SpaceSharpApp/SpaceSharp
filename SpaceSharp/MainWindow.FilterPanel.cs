@@ -53,6 +53,8 @@ public partial class MainWindow : IFilterHost
 
     List<TypeShare>? IFilterHost.TypeShares => TypeShares;
 
+    SizeMeasure IFilterHost.Measure => Treemap.SizeMode;
+
     FilterResult? IFilterHost.FilterResult => _filterResult;
 
     void IFilterHost.ShowMap() => ShowView(MainView.Map);

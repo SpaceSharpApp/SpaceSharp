@@ -36,7 +36,7 @@
 #
 #   .\installer\release.ps1 -Sign 0123456789ABCDEF0123456789ABCDEF01234567 -Upload
 #
-# Needs the .NET 10 SDK, vpk (dotnet tool install -g vpk) and, for Upload, the GitHub CLI (gh).
+# Needs the .NET 11 SDK, vpk (dotnet tool install -g vpk) and, for Upload, the GitHub CLI (gh).
 
 param(
     [ValidateSet("All", "Build", "Pack", "Upload")]

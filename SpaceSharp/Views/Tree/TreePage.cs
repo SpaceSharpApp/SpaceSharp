@@ -9,6 +9,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using SpaceSharp.Controls;
+using SpaceSharp.Layout;
 using SpaceSharp.Models;
 using SpaceSharp.Services;
 using SpaceSharp.Util;
@@ -22,8 +23,8 @@ public sealed partial class TreePage : UserControl
     private const int PageSize = 300;      // lines a folder opens with; a "more" line adds the next page
     private const double RowHeight = 30;
     private const double IndentStep = 20;
-    /// <summary>The six table columns, shared by the header row and every data row: name, share, size, files, folders, modified.</summary>
-    private const string Columns = "*,220,100,80,80,110";
+    private const double ShareBarHeight = 14;   // tall enough to read down a long table
+    private const double ShareBarCorner = 3;
 
     /// <summary>One line of the table: an item of the scan, or the "more" line of a folder.</summary>
     private sealed class TreeRow
@@ -62,6 +63,7 @@ public sealed partial class TreePage : UserControl
     internal void Attach(ITreeHost host)
     {
         _host = host;
+        _columns = TreeColumns.Parse(host.Columns);
         Build();
     }
 

@@ -18,7 +18,8 @@ using static SpaceSharp.Views.ViewParts;
 
 namespace SpaceSharp.Views;
 
-/// <summary>The Changes view: the compared scan as a folder table with then, now and a diverging change bar.</summary>
+/// <summary>The Changes view: a summary of what changed since the compared scan, and behind it the folder table with then, now
+/// and a diverging change bar.</summary>
 public sealed partial class ChangesPage : UserControl
 {
     private IChangesHost? _host;
@@ -45,21 +46,44 @@ public sealed partial class ChangesPage : UserControl
 
     /// <summary>Opens the table at a folder on the next refresh, for the map's "Show changes" command.</summary>
     /// <param name="folder">A folder of the scan.</param>
-    internal void OpenAt(FsNode folder) => _changesFocus = folder;
+    internal void OpenAt(FsNode folder)
+    {
+        _changesFocus = folder;
+        _summaryMode = false;
+    }
 
     /// <summary>Opens the first folders that can be opened, for the screenshot scenes.</summary>
     /// <param name="count">How many to open.</param>
     internal void OpenFirstFolders(int count)
     {
+        ShowEveryChange();
         foreach (ChangeRow row in _changeRows.Where(row => row.CanOpen).Take(count).ToList())
         {
             ToggleChangeRow(row);
         }
     }
 
+    /// <summary>Shows the summary, the view the page opens with, for the screenshot scenes.</summary>
+    internal void ShowSummary()
+    {
+        _summaryMode = true;
+        Refresh();
+    }
+
+    /// <summary>Leaves the summary for the table of every change, when the table is what the caller is about to use.</summary>
+    private void ShowEveryChange()
+    {
+        if (_summaryMode)
+        {
+            _summaryMode = false;
+            Refresh();
+        }
+    }
+
     /// <summary>Shows every row, the unchanged ones included, largest now first, for the screenshot scenes.</summary>
     internal void ShowEverythingBySize()
     {
+        _summaryMode = false;
         _changesOnly = false;
         _changeSort = ChangeSort.Now;
         _changeSortDescending = true;

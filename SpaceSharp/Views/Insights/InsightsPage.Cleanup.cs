@@ -36,7 +36,7 @@ public sealed partial class InsightsPage
             suggestions.Count == 0 ? Strings.Get("Panel_CleanupNoneHint") : Facts(facts.ToArray()), out StackPanel body, accent: suggestions.Count > 0);
         if (suggestions.Count == 0)
         {
-            body.Children.Add(new TextBlock { Text = Strings.Get("Panel_CleanupNoneHint"), FontSize = FontSizes.Small, Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap, Classes = { "dim" } });
+            // The facts line under the heading already says why there is nothing.
             return;
         }
         body.Children.Add(new TextBlock { Text = Strings.Format("Insights_ClearSub", SizeFormatter.Format(clearableBytes)), FontSize = FontSizes.Small, Margin = new Thickness(0, 8, 0, 6), TextWrapping = TextWrapping.Wrap, Classes = { "dim" } });

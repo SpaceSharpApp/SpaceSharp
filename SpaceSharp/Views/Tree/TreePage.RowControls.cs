@@ -9,6 +9,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using SpaceSharp.Controls;
+using SpaceSharp.Layout;
 using SpaceSharp.Models;
 using SpaceSharp.Services;
 using SpaceSharp.Util;
@@ -19,7 +20,7 @@ namespace SpaceSharp.Views;
 /// <summary>The Tree view: the cells of a row.</summary>
 public sealed partial class TreePage
 {
-    /// <summary>The template for one table row: a "more" line, or the six cells with the full path as tooltip.</summary>
+    /// <summary>The template for one table row: a "more" line, or the six cells in the order the columns are in, with the full path as tooltip.</summary>
     /// <param name="row">The row to render; null (a container being cleared) gets an empty border.</param>
     /// <returns>The row's control.</returns>
     private Control BuildRow(TreeRow? row)
@@ -29,7 +30,8 @@ public sealed partial class TreePage
             return new Border();   // a recycled container being cleared asks the template with nothing
         }
 
-        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions(Columns), ColumnSpacing = 12, Height = RowHeight };
+        var grid = new Grid { ColumnDefinitions = NewColumnDefinitions(), ColumnSpacing = TreeColumns.Spacing, Height = RowHeight };
+        TrackRow(grid);
         double indent = row.Depth * IndentStep;
         if (row.Line is not { } line)
         {
@@ -41,22 +43,23 @@ public sealed partial class TreePage
                 VerticalAlignment = VerticalAlignment.Center,
                 Classes = { "accent" }
             };
-            Grid.SetColumnSpan(moreText, 6);
+            Grid.SetColumnSpan(moreText, TreeColumns.Count);
             grid.Children.Add(moreText);
             return grid;
         }
 
         FsNode node = line.Node;
         IBrush itemBrush = ItemBrush(node);
+        // The cells are added in the order of TreeColumn, which is how PlaceCells finds them when a column moves.
         grid.Children.Add(BuildNameCell(row, node, itemBrush, indent));
-        AddCell(grid, BuildShareCell(line, itemBrush), 1);
-
+        grid.Children.Add(BuildShareCell(line, itemBrush));
         TextBlock sizeText = Number(SizeFormatter.Format(line.Bytes), dim: false);
         sizeText.FontWeight = FontWeight.SemiBold;
-        AddCell(grid, sizeText, 2);
-        AddCell(grid, Number(node.IsDirectory ? node.FileCount.ToString("N0", CultureInfo.CurrentCulture) : string.Empty, dim: true), 3);
-        AddCell(grid, Number(node.IsDirectory ? line.Folders.ToString("N0", CultureInfo.CurrentCulture) : string.Empty, dim: true), 4);
-        AddCell(grid, Number(ModifiedText(node), dim: true), 5);
+        grid.Children.Add(sizeText);
+        grid.Children.Add(Number(node.IsDirectory ? node.FileCount.ToString("N0", CultureInfo.CurrentCulture) : string.Empty, dim: true));
+        grid.Children.Add(Number(node.IsDirectory ? line.Folders.ToString("N0", CultureInfo.CurrentCulture) : string.Empty, dim: true));
+        grid.Children.Add(Number(ModifiedText(node), dim: true));
+        PlaceCells(grid);
         ToolTip.SetTip(grid, node.FullPath);
 
         return grid;
@@ -84,7 +87,7 @@ public sealed partial class TreePage
     /// <param name="node">The row's item.</param>
     /// <param name="itemBrush">The icon's color.</param>
     /// <param name="indent">Left margin in device-independent pixels.</param>
-    /// <returns>The cell for column 0.</returns>
+    /// <returns>The cell of the name column.</returns>
     private Grid BuildNameCell(TreeRow row, FsNode node, IBrush itemBrush, double indent)
     {
         var nameCell = new Grid
@@ -136,14 +139,14 @@ public sealed partial class TreePage
         return nameCell;
     }
 
-    /// <summary>The share cell: a bar of the item's share of the folder it is in, and the share as a percentage.</summary>
+    /// <summary>The share cell: a bar across the column for the item's share of the folder it is in, and the share as a percentage.</summary>
     /// <param name="line">The line.</param>
     /// <param name="fill">The bar's color.</param>
-    /// <returns>The cell for column 1.</returns>
+    /// <returns>The cell of the share column.</returns>
     private static Grid BuildShareCell(TreeLine line, IBrush fill)
     {
         var shareCell = new Grid { ColumnDefinitions = new ColumnDefinitions("*,56"), ColumnSpacing = 8, VerticalAlignment = VerticalAlignment.Center };
-        shareCell.Children.Add(Bar(line.ShareOfParent, fill));
+        shareCell.Children.Add(Bar(line.ShareOfParent, fill, ShareBarHeight, ShareBarCorner));
         AddCell(shareCell, Number(line.ShareOfParent.ToString("P1", CultureInfo.CurrentCulture), dim: true), 1);
 
         return shareCell;

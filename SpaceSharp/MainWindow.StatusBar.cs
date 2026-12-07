@@ -209,7 +209,6 @@ public partial class MainWindow
         _comparison = null;
         _changesShowing = false;
         _scanTimeUtc = default;
-        AccessBar.IsVisible = false;
         StatusText.Text = string.Empty;
         UpdateCompareUi();
         InvalidateInsights();

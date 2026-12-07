@@ -100,4 +100,61 @@ public class GroupingTests
         Assert.Equal(0, Grouping.CutoffOnScreen(dir.Children, SizeMeasure.FileSize, dir.Size, 0, 40, Visible));
         Assert.Equal(0, Grouping.CutoffOnScreen(dir.Children, SizeMeasure.FileSize, 0, 40, 40, Visible));
     }
+
+    /// <summary>One large box on the left and a 42 px column down the right edge, cut into the given heights from the top.</summary>
+    /// <param name="heights">The height of each box in the column, top to bottom; zero stands for a child that got no box.</param>
+    /// <returns>The large box first, then the column's boxes in order.</returns>
+    private static LayoutRect[] ColumnBeside(params double[] heights)
+    {
+        var rects = new List<LayoutRect> { new(0, 0, 1088, 870) };
+        double y = 0;
+        foreach (double height in heights)
+        {
+            rects.Add(height > 0 ? new LayoutRect(1088, y, 42, height) : LayoutRect.Empty);
+            y += height;
+        }
+        return rects.ToArray();
+    }
+
+    [Fact]
+    public void ThinTailFindsLeftoversBesideOneLargeChild()
+    {
+        Assert.Equal(1, Grouping.ThinTail(ColumnBeside(306, 184, 153, 92, 61, 43, 31)));
+    }
+
+    [Fact]
+    public void ThinTailLeavesAColumnOfSquarishBoxesAlone()
+    {
+        // forty boxes of 42 by 21.75 are small, but none of them is a sliver
+        Assert.Equal(-1, Grouping.ThinTail(ColumnBeside(Enumerable.Repeat(21.75, 40).ToArray())));
+    }
+
+    [Fact]
+    public void ThinTailNeedsTwoBoxesToFold()
+    {
+        Assert.Equal(-1, Grouping.ThinTail(ColumnBeside(870)));
+        Assert.Equal(-1, Grouping.ThinTail(Array.Empty<LayoutRect>()));
+    }
+
+    [Fact]
+    public void ThinTailLeavesALargeShareAlone()
+    {
+        // the right column holds a third of the folder: a real part of it, not leftovers
+        LayoutRect[] rects = { new(0, 0, 800, 870), new(800, 0, 400, 500), new(800, 500, 400, 370) };
+        Assert.Equal(-1, Grouping.ThinTail(rects));
+    }
+
+    [Fact]
+    public void ThinTailSkipsAChildWithoutABox()
+    {
+        Assert.Equal(1, Grouping.ThinTail(ColumnBeside(400, 300, 170, 0)));
+    }
+
+    [Fact]
+    public void ThinTailIsTheSameAtAnyZoom()
+    {
+        LayoutRect[] rects = ColumnBeside(306, 184, 153, 92, 61, 43, 31);
+        LayoutRect[] zoomed = rects.Select(rect => new LayoutRect(rect.X * 7, rect.Y * 7, rect.Width * 7, rect.Height * 7)).ToArray();
+        Assert.Equal(Grouping.ThinTail(rects), Grouping.ThinTail(zoomed));
+    }
 }

@@ -84,7 +84,7 @@ public partial class MainWindow
         bool hasScans = recent.Count > 0;
         EmptyTitle.Text = Strings.Get(hasScans ? "Start_PickADriveOrContinue" : "Start_YourScans");
         EmptyText.Text = hasScans ? Strings.Get("Start_RecentHint") : KeptHint();
-        EmptyFastLine.Text = OperatingSystem.IsWindows() ? Strings.Get("Start_FastScanLine") : string.Empty;
+        EmptyFastLine.Text = OperatingSystem.IsWindows() ? Strings.Get("Start_FastTitle") : string.Empty;
         EmptyActions.IsVisible = hasScans;   // before the first scan the slot below carries the actions
 
         // The totals line sums the drives whose size is known.
@@ -105,10 +105,6 @@ public partial class MainWindow
         if (!hasScans)
         {
             RecentHost.Children.Add(FirstScanSlot());
-            if (OperatingSystem.IsWindows() && !IsElevated)
-            {
-                RecentHost.Children.Add(FastScanCard());
-            }
             return;
         }
         RecentHost.Children.Add(FeaturedScan(recent[0]));
@@ -205,28 +201,6 @@ public partial class MainWindow
         words.Children.Add(new TextBlock { Text = Strings.Get("Start_ScansWord"), FontSize = FontSizes.Detail, HorizontalAlignment = HorizontalAlignment.Center, Classes = { "dim" } });
         grid.Children.Add(words);
         return grid;
-    }
-
-    /// <summary>The card under the first-scan slot on Windows without administrator rights: what the fast scan is, and the button that restarts for it.</summary>
-    /// <returns>The card, ready to add to the recent list.</returns>
-    private Border FastScanCard()
-    {
-        var line = new DockPanel();
-        Icon icon = Icons.Make("Shield", 20, "Accent");
-        icon.Margin = new Thickness(0, 0, 14, 0);
-        line.Children.Add(icon);
-
-        var restartButton = new Button { Content = Strings.Get("Main_RestartAsAdministrator"), Classes = { "action" }, Height = 32, Margin = new Thickness(16, 0, 0, 0) };
-        restartButton.Click += RestartElevated_Click;
-        DockPanel.SetDock(restartButton, Dock.Right);
-        line.Children.Add(restartButton);
-
-        var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        words.Children.Add(new TextBlock { Text = Strings.Get("Start_FastTitle"), FontSize = FontSizes.Emphasis, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
-        words.Children.Add(new TextBlock { Text = Strings.Get("Start_FastText"), FontSize = FontSizes.Small, Margin = new Thickness(0, 2, 0, 0), TextWrapping = TextWrapping.Wrap, Classes = { "dim" } });
-        line.Children.Add(words);
-
-        return new Border { Child = line, Padding = new Thickness(18, 14), CornerRadius = new CornerRadius(10), Classes = { "start-panel" } };
     }
 
     /// <summary>The root of the drive the system runs from, the natural first scan.</summary>

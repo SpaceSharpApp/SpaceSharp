@@ -21,17 +21,18 @@ A few helpers are shared. `TestTree` builds folders and files in memory and sums
 
 | Area | Classes |
 |---|---|
-| The tree and the map | `FsNodeTests`, `SquarifyTests`, `LayoutRectTests`, `GroupingTests`, `FolderTreeTests`, `MiddleEllipsisTests`, `CrumbTrailTests`, `LabelWrapTests`, `HoverFactsTests`, `PathLoopsTests` |
+| The tree and the map | `FsNodeTests`, `SquarifyTests`, `LayoutRectTests`, `GroupingTests`, `FolderTreeTests`, `TreeColumnsTests`, `MiddleEllipsisTests`, `CrumbTrailTests`, `LabelWrapTests`, `HoverFactsTests`, `PathLoopsTests` |
 | Scanning | `MftScannerTests`, `LiveTreeTests`, `NamePatternsTests`, `ScanCardDockTests`, `SystemVolumesTests`, `DriftingBoxesTests`, `DotLatticeTests` |
-| Saved scans and comparing | `ScanFileTests`, `ScanCompareTests`, `ScanSwitchTests` |
+| Saved scans and comparing | `ScanFileTests`, `ScanCompareTests`, `ScanSwitchTests`, `ChangeDigestTests`, `ScanHistoryTests`, `ScanArchiveTests` |
 | The filter | `FilterSpecTests`, `FileFilterTests`, `FileTypesTests` |
 | Insights, Statistics and Inspect | `DriveInsightsTests`, `ExtraInsightsTests`, `StatisticsTests`, `InspectSummaryTests`, `DriveGaugeTests` |
 | Duplicates and empty folders | `DuplicateFinderTests`, `DuplicateGroupTests`, `EmptyFoldersTests` |
 | Deleting | `BasketTests`, `SystemProtectionTests` |
+| Notes | `NoteBookTests` |
 | Export | `TableExportTests`, `SizeFormatterTests` |
 | Colors and palettes | `PaletteTests`, `PaletteDraftTests`, `PaletteRecipeTests`, `ColorTextTests`, `ColorVisionTests` |
 | Languages | `StringsTests`, `LocalizationTests`, `KeyboardLayoutsTests` |
-| The app around it | `CommandLineTests`, `AppSettingsTests`, `RetiredSettingsTests`, `UiLooksTests`, `AuditPlanTests`, `VsCodeLocatorTests`, `AchievementsTests`, `AchievementMapTests`, `SupporterKeyTests`, `WhatsNewTests`, `MockSystemTests`, `FailuresTests` |
+| The app around it | `CommandLineTests`, `AppSettingsTests`, `RetiredSettingsTests`, `UiLooksTests`, `AuditPlanTests`, `VsCodeLocatorTests`, `VsCodeExtensionsTests`, `FileSpreadTests`, `AchievementsTests`, `AchievementMapTests`, `SupporterKeyTests`, `WhatsNewTests`, `MockSystemTests`, `FailuresTests` |
 | This document | `TestsDocumentTests` |
 
 ## AchievementMapTests
@@ -110,6 +111,20 @@ The basket that collects items before anything is deleted (`Basket` in Core). Th
 - `AnotherScanOrNoScanEmptiesTheBasket`: Pruning against a different scan, or against no scan at all, drops every item and says how many.
 - `PruningThatDropsNothingReportsNoChange`: When every item is still in the tree, pruning drops nothing, keeps the items and reports no change.
 
+## ChangeDigestTests
+
+The summary the Changes view opens with (`ChangeDigest` in Core): the few folders and files that explain what grew and what left, checked on the six sample places.
+
+- `TheListsAndWhatTheyLeaveOutAddUpToTheTotals`: On each side the listed items plus the rest come to exactly the total that grew or shrank, and the rest is never negative.
+- `EachListIsLargestFirstAndNoLongerThanAsked`: A list has at most as many items as asked for, sorted by the size of the change, all of one sign.
+- `TheDriveItselfAndItsFreeSpaceAreNeverAnAnswer`: No item is the scan root or the free-space box, and each is either a node of the scan or a gone item, never both.
+- `NoAnswerIsInsideAnotherOnTheSameList`: Two items on one list are never a folder and something inside it, so no change is counted twice.
+- `ADeletedFileDoesNotHideTheGrowthNextToIt`: On a drive that is smaller than yesterday on balance, the list of what grew is still filled.
+- `AGoneItemIsNamedWithTheFolderItWasIn`: A deleted file is listed as a gone item with the folder it used to be in and one gone file.
+- `AnAnswerGoesBelowTheTopLevelWhenOneThingExplainsIt`: At least one item is deeper than the drive's top-level folders.
+- `AFileSaysWhetherItIsNewOrGrew`: A file on the grew list counts as exactly one new file or one file that grew, matching whether it had an earlier size.
+- `TheFilesThatDidNotChangeAreCounted`: The count of unchanged files equals the files whose size is the same in both scans.
+
 ## ColorTextTests
 
 Colors as text in the settings file (`ColorText` in the app).
@@ -143,6 +158,7 @@ What the program makes of its arguments (`CommandLine` in Core).
 - `TheFirstBarePathOfEachKindWinsAndQuotesAreDropped`: Of two folders the first is scanned, and quotes around a path are removed.
 - `UnknownFlagsMissingPathsAndFlagsWithoutAValueAreIgnored`: An unknown flag, a path that does not exist and a trailing `--scan` with nothing after it set nothing.
 - `HelpIsAskedForInAnyOfItsSpellings`: `--help`, `-h`, `/?` and `--HELP` all ask for help.
+- `NoElevateIsParsedAndListedInTheHelp`: `--no-elevate` is off unless given, is read, and is in the help text.
 - `TheMockFlagIsParsedAndKeptOutOfTheHelp`: `--mock` is understood and is not in the help text, which does list `--scan`.
 - `ASceneImpliesTheMockAndIsLowercased`: `--scene Start` gives the scene "start" and turns the pretend PC on.
 - `AShotIsAFullPathAndDoesNotImplyTheMock`: `--shot` makes its path absolute and does not turn the pretend PC on by itself.
@@ -173,13 +189,15 @@ The dotted background shown during a file-table scan when the moving boxes are t
 
 ## DriftingBoxesTests
 
-The boxes that drift, split and fade in the map's place while a file-table scan has nothing to draw (`DriftingBoxes` in Core). These are checks of properties over a minute or two of frames at 60 a second, since the motion is random from a seed and has no single right picture.
+The boxes that drift and split in the map's place while a file-table scan has nothing to draw (`DriftingBoxes` in Core). These are checks of properties over a minute or two of frames at 60 a second, since the motion is random from a seed and has no single right picture.
 
 - `The_boxes_fill_the_area_exactly_at_every_moment`: In every frame the boxes' areas add up to the whole area, no box has a negative side or an opacity outside 0 to 1, and none reaches outside the area.
-- `The_number_of_boxes_stays_within_bounds_and_changes`: Over two minutes there are never fewer than 6 or more than 18 boxes, and the count takes at least three different values, so boxes do split and merge.
-- `Boxes_fade_in_at_the_start_and_some_fade_later`: Every box starts invisible; later on some box is caught partly faded, and at the end at least one is fully visible.
+- `A_box_never_goes_away_and_more_arrive`: Over two minutes the number of boxes never goes down from one frame to the next, and it ends more than five above where it started.
+- `The_boxes_stop_arriving_at_a_limit_and_go_on_moving`: After two and a half minutes there are at most 36 boxes; over the next half minute the count stays the same and the boxes still move.
+- `Boxes_fade_in_at_the_start_and_new_ones_fade_in_later`: Every box starts invisible; later on a new box is caught partly faded in, and at the end at least one is fully visible.
 - `No_box_covers_much_more_or_less_area_from_one_frame_to_the_next`: No box's area changes by more than 1.5% of the whole area in one frame, so nothing jumps.
-- `Everything_that_moves_in_a_frame_moves_along_one_axis`: In any one frame the boxes move sideways or up and down, never both, and both directions get at least 500 frames each.
+- `Boxes_arrive_one_at_a_time_at_uneven_intervals`: Over twenty seconds the count only ever goes up by one, at least twelve boxes arrive, and the longest wait between two is at least three times the shortest.
+- `A_box_keeps_its_number_and_no_two_share_one`: Every box has a number of its own, and a number once given out is in the picture in every later frame.
 - `A_settled_picture_is_fully_visible_and_the_same_for_the_same_seed`: The still picture, where nothing fades in, has every box fully visible and is identical for the same seed.
 
 ## DriveGaugeTests
@@ -330,6 +348,21 @@ Reading a filter from what the user types, writing it back as text, and keeping 
 - `RetypingLeavesWhatTheControlsSet`: Conditions set on the tiles and scales, or moved there after typing, are not taken back.
 - `RetypingWithNoEarlierTextOnlyAdds`: Text typed into an empty box adds to what the controls already hold.
 
+## FileSpreadTests
+
+The filter drawer's two charts (`FileSpreads` in Core): a scan's bytes by file size and by file age, and where the two handles under each chart stand for a filter's bounds.
+
+- `Bytes_are_added_up_by_the_size_of_each_file`: Each file's bytes land in the class its size falls in, through the folders, and the classes add up to the whole.
+- `Bytes_are_added_up_by_how_long_ago_each_file_changed`: Files changed today, months ago and years ago land in their age classes, the oldest in the last one, and a date in the future counts as now.
+- `A_file_with_no_date_counts_for_size_but_not_for_age`: A file whose date is unknown is in the size chart and left out of the age chart.
+- `A_stopped_walk_gives_no_spread`: A walk that is cancelled returns nothing, so a replaced scan's numbers are never shown.
+- `No_bounds_put_the_handles_at_the_two_ends`: With no bound the low handle is at the left end and the high one at the right end, for sizes and ages alike.
+- `A_bound_on_an_edge_puts_its_handle_on_that_edge`: A bound that is one of the chart's edges puts its handle exactly there.
+- `A_bound_between_two_edges_keeps_the_whole_class_it_falls_in`: A typed bound such as 500 MB, which is no edge, puts its handle so the class it falls in stays inside the range.
+- `The_high_handle_stays_right_of_the_low_one_whatever_the_bounds`: Bounds that cross, or lie past the last edge, still leave one class between the handles.
+- `Handle_places_give_back_the_edges_and_the_ends_give_no_bound`: A handle on an edge gives that edge as the bound, and a handle at an end gives none.
+- `Places_and_bounds_agree_for_every_pair_of_edges`: Every pair of handle places turns into bounds and back into the same places.
+
 ## FolderTreeTests
 
 The Tree view's lines: what a folder lists, each line's share of it, and the order (`FolderTree` in Core).
@@ -385,6 +418,12 @@ Which of a folder's children are drawn on the map and which are merged into one 
 - `OnScreenShowsTheLargestOnesWhenThereIsRoom`: The four large files are shown and the two tiny ones merged.
 - `OnScreenCutsOnlyWhenTheAreaDoubles`: The cut moves only when the box's area passes a power of two, so the map does not flicker while a window is resized.
 - `OnScreenWithNoRoomOrNoSizeGroupsEverything`: A box with no width, or a folder with no bytes, merges everything.
+- `ThinTailFindsLeftoversBesideOneLargeChild`: Small children squeezed into a thin column beside one large child are found, so the map can fold them into one block.
+- `ThinTailLeavesAColumnOfSquarishBoxesAlone`: A column of many small boxes that are not slivers is left as it is.
+- `ThinTailNeedsTwoBoxesToFold`: A strip with one box in it, or a folder with nothing laid out, has nothing to fold.
+- `ThinTailLeavesALargeShareAlone`: A column that holds a third of the folder is a real part of it and is not folded.
+- `ThinTailSkipsAChildWithoutABox`: A child that got no box does not hide the strip the others are in.
+- `ThinTailIsTheSameAtAnyZoom`: The answer depends on shapes only, so zooming never changes which children are folded.
 
 ## HoverFactsTests
 
@@ -559,6 +598,24 @@ The exclusion list from Settings: one name or wildcard pattern per line (`NamePa
 - `MatchesWildcardsCaseInsensitively`: Names and `*` patterns match the whole name in any case; blank lines and `#` comments are skipped.
 - `EmptyMatchesNothing`: An empty or missing list excludes nothing.
 
+## NoteBookTests
+
+The notes a user writes on folders and files (`NoteBook` in Core): finding them by path, which ones stand in the way of a delete, and how they are saved.
+
+- `ANoteIsFoundWhateverTheCaseOrTheTrailingSeparator`: A note written on `C:\Users\you\Models\` is found for the same path in another letter case and without the last separator, and not for its parent.
+- `ASecondNoteOnTheSameItemReplacesTheFirst`: Writing a note on an item that has one leaves a single note, the new one.
+- `RemovingANoteSaysWhetherThereWasOne`: Removing a note returns true the first time and false the second.
+- `AFolderWithALongerNameIsNotInsideTheShorterOne`: `C:\Users2\you` is not inside `C:\Users`, a folder is not inside itself, and another drive is not inside this one.
+- `AScanGetsTheNotesOnItsOwnDriveNewestFirst`: A scan of `C:` gets the notes on `C:` newest first and none from `D:`; a scan of a folder gets the note on that folder.
+- `AKeepNoteGuardsItsItemWhatIsInsideItAndWhatHoldsIt`: A Keep note is reported for its own item, a file inside it and a folder above it, and not for a neighbor.
+- `OnlyKeepNotesGuard`: Can go and Ask first notes do not stand in the way of a delete.
+- `ANoteOfSeveralLinesIsOneLineInTheFileAndReadsBackTheSame`: A note with a line break, a tab and a backslash is written as one line and reads back identical.
+- `ALineThatCannotBeReadIsSkipped`: Empty, short, non-numeric, unknown-tag and pathless lines are left out and the good line is kept.
+- `NotesAreWrittenToAFileAndReadBack`: A missing file reads as no notes, and saved notes read back the same.
+- `ANoteFindsItsItemInAScanAndNothingWhenTheItemIsGone`: A path resolves to its node whatever the letter case, the root resolves to the root, and a missing folder or another drive resolves to nothing.
+- `TheSampleNotesAreAllOnThingsTheSampleDrivesHave`: every note the pretend PC comes with sits on a folder one of its five drives really has, each drive has at least two, and all three tags are used.
+- `TheStampChangesWhenTheFileIsWrittenAndIsEmptyWithoutAFile`: The notes file's stamp is empty with no file, steady between writes and different after one, which is how a note written in Visual Studio Code is noticed.
+
 ## PaletteDraftTests
 
 A palette being edited in the palette editor (`PaletteDraft` in the app).
@@ -616,6 +673,24 @@ Spotting a folder that contains copies of itself over and over, and shortening a
 Settings saved by an older version that name something a later version removed (`AppSettings` in Core).
 
 - `TheEverythingDensityGoesBackToWhatWasUsedBefore`: A settings file with the removed "Everything" density takes the density that was in use before it; with none remembered, or one that is not a real density, it takes Maximum. Any other density is left alone, and the remembered one is cleared either way.
+- `KeysOfSettingsThatWereRemovedAreSkipped`: A settings file that still holds the filter rail's two keys, removed in 3.1, loads, and the settings it does know are read.
+
+## ScanArchiveTests
+
+The scans older than the last two, kept so the timeline can compare with them (`ScanArchive` in Core), and the progress a scan file reports while it is read.
+
+- `AnOlderScanIsNamedAfterItsSaveAndItsTime`: An older scan of `C` from a given second is `C.20261206T080300Z.sharpmap` in the `older` folder, and the time reads back from the name.
+- `AFileOfAnotherSaveOrWithoutATimeIsNotAnOlderScan`: A file of another drive, with no time in its name, or with another extension is not taken for one.
+- `ARecentDayKeepsItsLastTwoScans`: Of four scans in the last day, the two newest are kept.
+- `AfterAWeekEachWeekKeepsItsNewestScan`: Past the recent days, three scans in one week leave the newest, and a scan in the next week is kept too.
+- `NothingIsKeptPastTheLastWeek`: A scan in the last kept week stays; one a day older and one from long ago go.
+- `ADriveScannedManyTimesADayNeverKeepsMoreThanItsLimit`: Eight scans a day for 120 days leave at most two per recent day plus one per week.
+- `KeepingAScanMovesItInAndThinsTheRest`: The previous scan moves into the older scans, the day's third scan and a very old one are deleted, and the sizes add up.
+- `OlderScansGoWithTheirSaveOrPastTheCutoff`: Pruning deletes an older scan past the age limit and one whose drive has no save left, and keeps the rest.
+- `DeletingEverythingCountsWhatWent`: Deleting all older scans reports the files and bytes removed, and a second delete finds nothing.
+- `ReadingAScanSaysHowFarItIsAndEndsOnTheWholeCount`: Reading a scan of 10,000 files reports at 4,096, 8,192 and 10,000, and the tree and header agree on the count.
+- `ACancelledReadStopsAtTheNextReport`: With the read cancelled, it throws at its first report and reports nothing.
+- `AScanTooSmallToReportStillReadsWithACancelledToken`: A scan with fewer files than one report reads through.
 
 ## ScanCardDockTests
 
@@ -660,6 +735,23 @@ Saved scans (`ScanFile` in Core): writing a tree to a `.sharpmap` file, reading 
 - `TheEarlierCopyKeepsTheSavesOwnExtension`: The earlier copy of `C.sharpmap` is `C.prev.sharpmap`, and that of an old `.sscan` file stays `.prev.sscan`.
 - `SavesFromBefore3TakeTheNewExtension`: In the saves folder `C.sscan` and `C.prev.sscan` are renamed to `.sharpmap` with their contents; a `D.sscan` beside an existing `D.sharpmap` is left as it is so nothing is overwritten, and other files are not touched. Two files renamed is the count returned.
 - `AdoptingFromAFolderThatIsNotThereRenamesNothing`: A saves folder that does not exist gives zero and no error.
+
+## ScanHistoryTests
+
+How full a drive was at each scan, kept for the Changes view's timeline (`ScanHistory` in Core).
+
+- `ALineReadsBackTheSame`: A scan written as a line of text reads back identical.
+- `ALineThatCannotBeReadIsSkipped`: Empty, short, non-numeric and negative lines are left out and the good line is kept.
+- `ScansAreKeptOldestFirstWhateverOrderTheyArrive`: Scans added out of order end up sorted by time.
+- `AScanFromTheSameMomentReplacesTheOneThatWasThere`: Adding a scan with a time already in the history replaces that entry.
+- `AFullHistoryDropsItsOldestScan`: One scan more than the limit leaves the limit, without the oldest.
+- `TheRangeIsWiderThanTheSizesAndNeverEmpty`: The chart's range reaches below the lowest and above the highest size, also when every scan is the same size, and an empty history gives 0 to 1.
+- `TheChartRunsLeftToRightByTimeAndUpBySize`: Scans are placed across by their time and up by their size, all inside the chart.
+- `ASingleScanSitsInTheMiddle`: One scan is drawn in the middle, and no scans give no points.
+- `TheDaysUntilFullFollowThePaceOfTheHistory`: 20 GB of growth in 10 days with 100 GB free gives 50 days.
+- `NoPaceIsGivenWithoutADayOfHistoryOrWithoutGrowth`: One scan, less than a day of history, a drive that shrank, or no free space give no estimate.
+- `AHistoryIsWrittenToItsFileAndReadBack`: A missing file reads as empty, and scans added in two goes read back in order.
+- `TheSampleHistoryEndsWithTheTwoScansThatAreCompared`: The sample PC's history is in time order and its last two scans are the compared one and the one on screen, with their sizes.
 
 ## ScanSwitchTests
 
@@ -799,6 +891,30 @@ This document.
 - `EveryLineInTheTestsDocumentNamesARealTest`: Every line in this file names a test that exists, so a removed or renamed test does not leave a stale line behind.
 - `EveryLineSaysSomething`: Every line has an explanation after the test's name, not only the name.
 
+## TreeColumnsTests
+
+The Tree view's columns: their order and widths, what a press on the header row takes hold of, and how they are saved (`TreeColumns` in Core).
+
+- `TheColumnsStartInOrderWithTheShareNextToTheName`: A new table has name, share, size, files, folders and modified, in that order.
+- `TheShareColumnTakesTheRoomTheOthersLeave`: The share column gets all the width the other columns do not use, so the table fills its width exactly.
+- `InANarrowTableTheNameGivesWayBeforeTheShareBar`: When the table is too narrow, the name column shrinks and the share column keeps its narrowest width.
+- `BeforeTheFirstLayoutEveryColumnHasItsOwnWidth`: With no table width known yet, each column reports the width it was given.
+- `AResizeStaysBetweenTheNarrowestAndTheWidest`: A width asked for below the narrowest or above the widest is brought into range, and asking for the same width again changes nothing.
+- `AResizeLeavesTheShareBarItsRoom`: A column cannot be dragged so wide that the share column drops below its narrowest.
+- `TheShareColumnHasNoWidthToSet`: Resizing the share column itself does nothing.
+- `AnEdgeLeftOfTheShareColumnResizesTheColumnBeforeIt`: A press on the gap after the name column takes hold of the name column, and dragging right widens it.
+- `AnEdgeRightOfTheShareColumnResizesTheColumnAfterIt`: Right of the share column a gap belongs to the column after it, and dragging right narrows that column.
+- `TheMiddleOfAHeaderIsNoEdge`: A press away from every gap takes hold of no edge.
+- `APointBelongsToTheColumnItIsOver`: A point in the header row maps to its column, and points outside the table map to the first or the last.
+- `AColumnDropsBeforeTheFirstColumnWhoseMiddleIsPastThePointer`: The gap a dragged column lands in follows the middles of the columns.
+- `MovingAColumnPutsItInTheGapAndKeepsTheOthersInOrder`: A moved column lands in the chosen gap and the rest keep their order.
+- `TheGapsOnEitherSideOfAColumnLeaveItWhereItIs`: Dropping a column on either of its own edges changes nothing.
+- `TheDropMarkIsDrawnInTheMiddleOfAGapAndAtTheEdges`: The mark for a drop sits in the middle of a gap, and on the table's edge for the first and last gaps.
+- `TheColumnsComeBackFromTheirText`: An order and widths written to text read back the same.
+- `TheTextDoesNotDependOnTheLanguage`: The saved text is the same under a language that writes decimals with a comma.
+- `TextThatCannotBeReadStillGivesAWholeTable`: Unknown names, repeated columns and broken widths are skipped, and missing columns are added at the end.
+- `ResetPutsEveryColumnBack`: Reset restores the first order and widths.
+
 ## UiLooksTests
 
 The window looks from Settings: the colors of the app around the map (`UiLooks` in Core).
@@ -809,6 +925,17 @@ The window looks from Settings: the colors of the app around the map (`UiLooks` 
 - `AnUnknownNameOrOneFromTheOtherThemeGivesTheThemesDefault`: An unknown name, no name, or a dark look's name while the light theme is on gives that theme's default.
 - `EveryColorOfEveryLookIsAHexColor`: Every look, the secret Gold one included, has all its colors written as `#RRGGBB`.
 - `TheScrimIsTheBackgroundMadeTranslucent`: The dimming behind a dialog is the look's background with an alpha in front, stronger on dark looks.
+
+## VsCodeExtensionsTests
+
+Telling which version of the SpaceSharp extension Visual Studio Code has (`VsCodeExtensions` in Core), from the names in its extensions folder. The tests pass the names and the environment in, so they give the same answer on every PC.
+
+- `The_extensions_folder_is_under_the_users_own_folder`: The folder is `.vscode/extensions` under USERPROFILE on Windows and HOME elsewhere, and unknown when that variable is not set.
+- `Nothing_is_installed_when_no_folder_is_the_extensions`: An empty folder, other extensions, a name that only starts alike and a name with no version all mean not installed.
+- `The_installed_version_is_the_newest_of_the_extensions_folders`: With several versions left on disk the newest one counts, whatever the case of the folder name.
+- `A_folder_marked_obsolete_does_not_count`: A version VS Code lists in its .obsolete file is skipped, all of them listed means not installed, and a damaged file hides nothing.
+- `A_version_is_read_from_a_folder_name_with_a_system_after_it`: A name that ends in a system such as win32-x64 still gives its version, and one with a word for a version gives none.
+- `Older_means_installed_and_below_what_the_app_carries`: Only an installed version below the app's is older; equal, newer, not installed and an unreadable app version are not.
 
 ## VsCodeLocatorTests
 

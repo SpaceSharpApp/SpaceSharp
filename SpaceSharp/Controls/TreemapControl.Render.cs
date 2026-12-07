@@ -64,17 +64,59 @@ public sealed partial class TreemapControl
         double side = Math.Min(box.Width, box.Height);
         double scale = (modern ? Math.Clamp(MinModernScale + (side - 40) / 70 * (1 - MinModernScale), MinModernScale, 1) : 1) * _labelScale;
         double lineHeight = Math.Round(15 * scale);
-        if (box.Width < 60 * scale || box.Height < lineHeight * 2 + 6)
-        {
-            return;
-        }
         string more = Strings.Format("Group_More", node.GroupMembers?.Count ?? 0);
         string size = SizeLabel(node.SizeFor(_measure));
+        if (box.Width < 60 * scale || box.Height < lineHeight * 2 + 6)
+        {
+            DrawRemainderLabelUpright(dc, more, size, box, textBrush, scale, lineHeight);
+            return;
+        }
         double top = box.Y + (box.Height - lineHeight * 2) / 2;
         using (dc.PushOpacity(0.72))
         {
             DrawLabel(dc, more, _headerFace, textBrush, box.X + 4, top, box.Width - 8, TextAlignment.Center, TextSize * scale / _labelScale);
             DrawLabel(dc, size, _normalFace, textBrush, box.X + 4, top + lineHeight, box.Width - 8, TextAlignment.Center, TextSize * scale / _labelScale);
+        }
+    }
+
+    /// <summary>The same label for a remainder too narrow for two lines but tall: one line turned to read upward, "n more" with the
+    /// size when both fit, "n more" alone when only that does, and nothing otherwise. The text is never cut.</summary>
+    /// <param name="dc">The map layer's drawing context.</param>
+    /// <param name="more">The "n more" text.</param>
+    /// <param name="size">The group's size as text.</param>
+    /// <param name="box">The group's visible rectangle.</param>
+    /// <param name="textBrush">The label color of the group it sits in.</param>
+    /// <param name="scale">The label scale the box allows, <see cref="LabelScale"/> included.</param>
+    /// <param name="lineHeight">The height of one line at that scale, in pixels.</param>
+    private void DrawRemainderLabelUpright(DrawingContext dc, string more, string size, Rect box, IBrush textBrush, double scale, double lineHeight)
+    {
+        if (box.Width < lineHeight + 6)
+        {
+            return;
+        }
+
+        double room = box.Height - 16;
+        double fontSize = Math.Round(TextSize * scale * 4) / 4;
+        string line = more + "  \u00B7  " + size;
+        double length = Math.Ceiling(TextWidth(line, _headerFace, fontSize));
+        if (length > room)
+        {
+            line = more;
+            length = Math.Ceiling(TextWidth(line, _headerFace, fontSize));
+            if (length > room)
+            {
+                return;
+            }
+        }
+
+        // Turned a quarter counterclockwise about the box's center, so the line runs up its middle.
+        double centerX = box.X + box.Width / 2;
+        double centerY = box.Y + box.Height / 2;
+        Matrix turn = Matrix.CreateTranslation(-centerX, -centerY) * Matrix.CreateRotation(-Math.PI / 2) * Matrix.CreateTranslation(centerX, centerY);
+        using (dc.PushTransform(turn))
+        using (dc.PushOpacity(0.72))
+        {
+            DrawLabel(dc, line, _headerFace, textBrush, centerX - length / 2, centerY - lineHeight / 2, length, TextAlignment.Left, TextSize * scale / _labelScale);
         }
     }
 
@@ -295,7 +337,10 @@ public sealed partial class TreemapControl
             }
 
             IBrush barText = dimmed ? DimText : _folderText ?? _scheme.LabelFor(barFill);
-            double headerTextWidth = header.Width - 8;
+            // A noted folder's name starts after its note mark, which the overlay draws (TreemapControl.Notes).
+            double noteRoom = NoteMarkRoom(node, inner.Width);
+            double headerTextLeft = headerLeft + 4 + noteRoom;
+            double headerTextWidth = header.Width - 8 - noteRoom;
             if (headerTextWidth >= MinHeaderTextWidth)
             {
                 // The name sits at the left, the size and count at the right; the facts go first when the name would be left with too
@@ -311,13 +356,13 @@ public sealed partial class TreemapControl
                         nameWidth = headerTextWidth - factsWidth - HeaderFactsGap;
                         DrawLabel(
                             dc, facts, _normalFace, barText,
-                            headerLeft + 4 + headerTextWidth - factsWidth, inner.Y + _titlePadding, factsWidth, TextAlignment.Right);
+                            headerTextLeft + headerTextWidth - factsWidth, inner.Y + _titlePadding, factsWidth, TextAlignment.Right);
                     }
                 }
                 string headerText = HeaderText(item, nameWidth);
                 DrawLabel(
                     dc, headerText, _headerFace, barText,
-                    headerLeft + 4, inner.Y + _titlePadding, nameWidth, HeaderAlign);
+                    headerTextLeft, inner.Y + _titlePadding, nameWidth, HeaderAlign);
             }
             return;
         }
@@ -882,6 +927,7 @@ public sealed partial class TreemapControl
     private void DrawOverlayLayer(DrawingContext dc)
     {
         DrawAside(dc);
+        DrawNotes(dc);
         if (!_snapshotting && _hoveredNode is not null && !_selection.Contains(_hoveredNode) &&
             _index.TryGetValue(_hoveredNode, out TreemapItem hovered))
         {

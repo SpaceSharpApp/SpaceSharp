@@ -71,8 +71,8 @@ public sealed class AboutWindow : Window
         var logo = new Image { Source = new Bitmap(AssetLoader.Open(new Uri("avares://SpaceSharp/Assets/SpaceSharp-256.png"))), Width = 64, Height = 64, HorizontalAlignment = HorizontalAlignment.Left };
         RenderOptions.SetBitmapInterpolationMode(logo, BitmapInterpolationMode.HighQuality);
         intro.Children.Add(logo);
-        var name = new TextBlock { Text = "SpaceSharp", FontSize = FontSizes.Display, FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 10, 0, 0) };
-        Brand.SetWordmarkFont(name);
+        var name = new TextBlock { FontSize = FontSizes.Display, FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 10, 0, 0) };
+        Brand.SetWordmark(name, this);
         intro.Children.Add(name);
         string buildKind = Strings.Get(installed ? "About_BuildInstalled" : "About_BuildPortable");
         intro.Children.Add(new TextBlock { Text = Strings.Get("About_Tagline"), LineHeight = 19, TextWrapping = TextWrapping.Wrap });

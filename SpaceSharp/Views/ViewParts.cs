@@ -47,19 +47,21 @@ internal static class ViewParts
     /// <summary>A rounded track with a fill of the given fraction; star columns keep the fill proportional at any width.</summary>
     /// <param name="fraction">The filled share, 0..1; values outside are clamped.</param>
     /// <param name="fill">The fill color.</param>
-    /// <param name="height">Bar height in device-independent pixels; the corners are fully rounded.</param>
+    /// <param name="height">Bar height in device-independent pixels.</param>
+    /// <param name="corner">The corner radius; null rounds the ends fully, which suits a thin bar.</param>
     /// <returns>The bar in a vertically centered border.</returns>
-    public static Border Bar(double fraction, IBrush fill, double height = 6)
+    public static Border Bar(double fraction, IBrush fill, double height = 6, double? corner = null)
     {
+        var corners = new CornerRadius(corner ?? height / 2);
         fraction = Math.Clamp(fraction, 0, 1);
         var grid = new Grid { Height = height, VerticalAlignment = VerticalAlignment.Center };
-        var track = new Border { Height = height, CornerRadius = new CornerRadius(height / 2), Classes = { "track" } };
+        var track = new Border { Height = height, CornerRadius = corners, Classes = { "track" } };
         Grid.SetColumnSpan(track, 2);
 
         // Star values of 0 are not allowed, so an empty side still gets a hair of width.
         grid.ColumnDefinitions.Add(new ColumnDefinition(Math.Max(fraction, 0.001), GridUnitType.Star));
         grid.ColumnDefinitions.Add(new ColumnDefinition(Math.Max(1 - fraction, 0.001), GridUnitType.Star));
-        var fillBar = new Border { Height = height, CornerRadius = new CornerRadius(height / 2), Background = fill, MinWidth = fraction > 0 ? 2 : 0 };
+        var fillBar = new Border { Height = height, CornerRadius = corners, Background = fill, MinWidth = fraction > 0 ? 2 : 0 };
         grid.Children.Add(track);
         grid.Children.Add(fillBar);
 

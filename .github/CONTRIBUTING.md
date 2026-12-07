@@ -17,7 +17,7 @@ Thanks for your interest. SpaceSharp is a small project, so the process is light
 
 ## Setting up
 
-1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download). Windows 10 or 11 is what the app is released for and where everything works; it also builds and runs on macOS and Linux, without the fast NTFS scan.
+1. Install the [.NET 11 SDK](https://dotnet.microsoft.com/download). Windows 10 or 11 is what the app is released for and where everything works; it also builds and runs on macOS and Linux, without the fast NTFS scan.
 2. Clone the repository and open `SpaceSharp.sln` in JetBrains Rider or Visual Studio, or run `dotnet run --project .\SpaceSharp\SpaceSharp.csproj`.
 3. The NuGet packages (Avalonia 12 and Velopack) restore automatically; nothing else needs installing.
 4. `dotnet test` runs the unit tests in `SpaceSharp.Tests`, a few hundred of them in a few seconds. They cover everything in `SpaceSharp.Core` (the layout, scanning, scan files, the filter, insights, statistics, the tree table, duplicates, the color vision adjustment, the strings) and the window-free parts of the app (palettes, the NTFS reader against a made-up file table). [TESTS.md](../TESTS.md) lists every test with a sentence on what it holds; a new test needs a line there, and a test fails without it.

@@ -2,7 +2,7 @@ using SpaceSharp.Util;
 
 namespace SpaceSharp.Tests;
 
-/// <summary>The boxes that drift, split and fade while a file-table scan has nothing to draw.</summary>
+/// <summary>The boxes that drift and split while a file-table scan has nothing to draw.</summary>
 public class DriftingBoxesTests
 {
     private const double Width = 1200;
@@ -25,23 +25,46 @@ public class DriftingBoxesTests
     }
 
     [Fact]
-    public void The_number_of_boxes_stays_within_bounds_and_changes()
+    public void A_box_never_goes_away_and_more_arrive()
     {
         var boxes = new DriftingBoxes(3, Width, Height);
-        var counts = new HashSet<int>();
+        int atStart = boxes.Count;
+        int last = atStart;
         for (int frame = 0; frame < 7200; frame++)
         {
             boxes.Advance(Frame, Width, Height);
-            counts.Add(boxes.Count);
+            Assert.True(boxes.Count >= last);
+            last = boxes.Count;
         }
 
-        Assert.True(counts.Min() >= 6);
-        Assert.True(counts.Max() <= 18);
-        Assert.True(counts.Count >= 3);
+        Assert.True(last > atStart + 5);
     }
 
     [Fact]
-    public void Boxes_fade_in_at_the_start_and_some_fade_later()
+    public void The_boxes_stop_arriving_at_a_limit_and_go_on_moving()
+    {
+        var boxes = new DriftingBoxes(4, Width, Height);
+        for (int frame = 0; frame < 9000; frame++)
+        {
+            boxes.Advance(Frame, Width, Height);
+        }
+        int full = boxes.Count;
+        Assert.True(full <= 36);
+
+        List<DriftBox> before = boxes.Layout();
+        bool moved = false;
+        for (int frame = 0; frame < 1800; frame++)
+        {
+            boxes.Advance(Frame, Width, Height);
+            List<DriftBox> now = boxes.Layout();
+            moved |= !now.SequenceEqual(before);
+        }
+        Assert.Equal(full, boxes.Count);
+        Assert.True(moved);
+    }
+
+    [Fact]
+    public void Boxes_fade_in_at_the_start_and_new_ones_fade_in_later()
     {
         var boxes = new DriftingBoxes(11, Width, Height);
 
@@ -72,7 +95,7 @@ public class DriftingBoxesTests
             List<DriftBox> after = boxes.Layout();
             if (before.Count != after.Count)
             {
-                // A box was taken out, at next to no size, or one was added, at no size.
+                // A box was added, at no size.
                 continue;
             }
             for (int i = 0; i < before.Count; i++)
@@ -86,36 +109,46 @@ public class DriftingBoxesTests
     }
 
     [Fact]
-    public void Everything_that_moves_in_a_frame_moves_along_one_axis()
+    public void Boxes_arrive_one_at_a_time_at_uneven_intervals()
     {
         var boxes = new DriftingBoxes(9, Width, Height);
-        int sideways = 0;
-        int upAndDown = 0;
-        for (int frame = 0; frame < 7200; frame++)
+        var gaps = new List<int>();
+        int last = boxes.Count;
+        int lastFrame = 0;
+        for (int frame = 1; frame <= 1200; frame++)
         {
-            List<DriftBox> before = boxes.Layout();
             boxes.Advance(Frame, Width, Height);
-            List<DriftBox> after = boxes.Layout();
-            if (before.Count != after.Count)
+            int count = boxes.Count;
+            if (count == last)
             {
                 continue;
             }
-            bool movedSideways = false;
-            bool movedUpOrDown = false;
-            for (int i = 0; i < before.Count; i++)
-            {
-                movedSideways |= Math.Abs(before[i].X - after[i].X) > 0.0001 || Math.Abs(before[i].Width - after[i].Width) > 0.0001;
-                movedUpOrDown |= Math.Abs(before[i].Y - after[i].Y) > 0.0001 || Math.Abs(before[i].Height - after[i].Height) > 0.0001;
-            }
-
-            Assert.False(movedSideways && movedUpOrDown);
-            sideways += movedSideways ? 1 : 0;
-            upAndDown += movedUpOrDown ? 1 : 0;
+            Assert.Equal(last + 1, count);
+            gaps.Add(frame - lastFrame);
+            last = count;
+            lastFrame = frame;
         }
 
-        // Both directions get their turn.
-        Assert.True(sideways > 500);
-        Assert.True(upAndDown > 500);
+        // Twenty seconds bring a good many boxes, and the waits between them differ widely.
+        Assert.True(gaps.Count >= 12);
+        Assert.True(gaps.Skip(1).Max() >= 3 * gaps.Skip(1).Min());
+    }
+
+    [Fact]
+    public void A_box_keeps_its_number_and_no_two_share_one()
+    {
+        var boxes = new DriftingBoxes(6, Width, Height);
+        var seen = new HashSet<int>();
+        for (int frame = 0; frame < 3600; frame++)
+        {
+            boxes.Advance(Frame, Width, Height);
+            List<DriftBox> layout = boxes.Layout();
+            Assert.Equal(layout.Count, layout.Select(box => box.Id).Distinct().Count());
+            // A number once given out stays in the picture.
+            Assert.True(seen.All(id => layout.Any(box => box.Id == id)));
+            seen.UnionWith(layout.Select(box => box.Id));
+        }
+        Assert.Equal(boxes.Count, seen.Count);
     }
 
     [Fact]

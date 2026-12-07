@@ -44,6 +44,12 @@ public partial class MainWindow
             return;
         }
 
+        // A note that says Keep asks first, before the usual question.
+        if (!await ConfirmKeepNotesAsync(items))
+        {
+            return;
+        }
+
         SizeMeasure measure = Treemap.SizeMode;
         long total = items.Sum(node => node.SizeFor(measure));
         string size = SizeFormatter.Format(total);

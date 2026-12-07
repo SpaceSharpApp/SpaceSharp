@@ -65,8 +65,6 @@
   <data name="About_UpToDate" xml:space="preserve"><value>已是最新版本</value></data>
   <data name="About_UpdateFailed" xml:space="preserve"><value>更新失败</value></data>
   <data name="About_Version" xml:space="preserve"><value>版本 {0}</value></data>
-  <data name="Access_DeniedMany" xml:space="preserve"><value>有 {0:N0} 个受保护的文件夹无法读取，因此地图中缺少其内容。</value></data>
-  <data name="Access_DeniedOne" xml:space="preserve"><value>有 1 个受保护的文件夹无法读取，因此地图中缺少其内容。</value></data>
   <data name="Ago_Days" xml:space="preserve"><value>{0} 天前</value></data>
   <data name="Ago_Hours" xml:space="preserve"><value>{0} 小时前</value></data>
   <data name="Ago_OneHour" xml:space="preserve"><value>1 小时前</value></data>
@@ -169,30 +167,32 @@
   <data name="Drive_UsedOf" xml:space="preserve"><value>已用 {0}，共 {1} · {2}</value></data>
   <data name="Drive_NoLabel" xml:space="preserve"><value>本地磁盘</value></data>
   <data name="Drive_UsedOfShort" xml:space="preserve"><value>{0} / {1}</value></data>
-  <data name="Filter_1Month" xml:space="preserve"><value>1 个月</value></data>
-  <data name="Filter_1Year" xml:space="preserve"><value>1 年</value></data>
-  <data name="Filter_2Years" xml:space="preserve"><value>2 年</value></data>
-  <data name="Filter_3Months" xml:space="preserve"><value>3 个月</value></data>
-  <data name="Filter_5Years" xml:space="preserve"><value>5 年</value></data>
-  <data name="Filter_6Months" xml:space="preserve"><value>6 个月</value></data>
   <data name="Filter_AnySize" xml:space="preserve"><value>任意大小</value></data>
   <data name="Filter_AnyTime" xml:space="preserve"><value>任意时间</value></data>
   <data name="Filter_FilesAndFolders" xml:space="preserve"><value>文件和文件夹</value></data>
   <data name="Filter_FilesOnly" xml:space="preserve"><value>仅文件</value></data>
   <data name="Filter_FoldersOnly" xml:space="preserve"><value>仅文件夹</value></data>
-  <data name="Filter_LargerThan" xml:space="preserve"><value>大于</value></data>
   <data name="Filter_MatchCount" xml:space="preserve"><value>{0:N0} 个文件 · {1} 匹配</value></data>
   <data name="Filter_Matches" xml:space="preserve"><value>{0:N0} 个文件 · {1}：{2}</value></data>
-  <data name="Filter_Name" xml:space="preserve"><value>名称</value></data>
   <data name="Filter_NamePlaceholder" xml:space="preserve"><value>名称的一部分，或 *.iso 之类的模式</value></data>
   <data name="Filter_NoFilter" xml:space="preserve"><value>无筛选：显示全部</value></data>
-  <data name="Filter_NotModifiedFor" xml:space="preserve"><value>未修改时间超过</value></data>
   <data name="Filter_NothingMatches" xml:space="preserve"><value>没有匹配项：{0}</value></data>
   <data name="Filter_NothingMatchesShort" xml:space="preserve"><value>没有匹配项</value></data>
   <data name="Filter_QuickFilters" xml:space="preserve"><value>快速筛选</value></data>
   <data name="Filter_Show" xml:space="preserve"><value>显示</value></data>
-  <data name="Filter_SmallerThan" xml:space="preserve"><value>小于</value></data>
   <data name="Filter_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Filter_SizeOfFile" xml:space="preserve"><value>每个文件的大小</value></data>
+  <data name="Filter_LastChanged" xml:space="preserve"><value>上次更改</value></data>
+  <data name="Filter_Between" xml:space="preserve"><value>{0} 到 {1}</value></data>
+  <data name="Filter_Over" xml:space="preserve"><value>大于 {0}</value></data>
+  <data name="Filter_Under" xml:space="preserve"><value>小于 {0}</value></data>
+  <data name="Filter_AgoBetween" xml:space="preserve"><value>{0} 到 {1} 前</value></data>
+  <data name="Filter_AgoMore" xml:space="preserve"><value>{0} 以前</value></data>
+  <data name="Filter_AgoWithin" xml:space="preserve"><value>最近 {0} 内</value></data>
+  <data name="Filter_MoreTypes" xml:space="preserve"><value>再显示 {0} 种类型</value></data>
+  <data name="Filter_FewerTypes" xml:space="preserve"><value>显示较少类型</value></data>
+  <data name="Filter_LargestFirst" xml:space="preserve"><value>从大到小</value></data>
+  <data name="Filter_RangeTip" xml:space="preserve"><value>拖动手柄设置范围。使用键盘时，左右方向键移动下限手柄，按住 Shift 移动上限手柄。</value></data>
   <data name="Hover_AccessDenied" xml:space="preserve"><value>    ⚠ 部分内容无法读取</value></data>
   <data name="Hover_FileSize" xml:space="preserve"><value> （文件大小 {0}）</value></data>
   <data name="Hover_Files" xml:space="preserve"><value>    {0:N0} 个文件</value></data>
@@ -230,7 +230,7 @@
   <data name="Key_NextColor" xml:space="preserve"><value>下一种着色模式</value></data>
   <data name="Key_OpenScan" xml:space="preserve"><value>打开已保存的扫描</value></data>
   <data name="Key_Pan" xml:space="preserve"><value>放大时平移</value></data>
-  <data name="Key_Panel" xml:space="preserve"><value>最大文件、文件夹和类型面板</value></data>
+  <data name="Key_Panel" xml:space="preserve"><value>驱动器和备注面板</value></data>
   <data name="Key_Achievements" xml:space="preserve"><value>成就</value></data>
   <data name="Key_FreeSpace" xml:space="preserve"><value>显示或隐藏可用空间</value></data>
   <data name="Key_MapStyle" xml:space="preserve"><value>经典或现代地图样式</value></data>
@@ -285,11 +285,10 @@
   <data name="Main_CtrlS" xml:space="preserve"><value>Ctrl+S</value></data>
   <data name="Main_Del" xml:space="preserve"><value>Del</value></data>
   <data name="Main_Depth" xml:space="preserve"><value>深度</value></data>
-  <data name="Main_Dismiss" xml:space="preserve"><value>忽略</value></data>
   <data name="Main_Done" xml:space="preserve"><value>完成</value></data>
   <data name="Main_DoubleClick" xml:space="preserve"><value>双击</value></data>
   <data name="Main_Drives" xml:space="preserve"><value>驱动器</value></data>
-  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>驱动器和最大项目面板 (L)</value></data>
+  <data name="Main_DrivesAndLargestItems" xml:space="preserve"><value>驱动器和备注面板 (L)</value></data>
   <data name="Main_Enter" xml:space="preserve"><value>Enter</value></data>
   <data name="Main_EscAlsoCancels" xml:space="preserve"><value>按 Esc 也可取消</value></data>
   <data name="Main_EverythingThatDoesnT" xml:space="preserve"><value>不匹配的内容在地图上会变暗。</value></data>
@@ -305,6 +304,34 @@
   <data name="Main_Inspect" xml:space="preserve"><value>检查</value></data>
   <data name="Main_InstallAndRestart" xml:space="preserve"><value>安装并重启</value></data>
   <data name="Main_LargestItems" xml:space="preserve"><value>最大的项目</value></data>
+  <data name="Notes_Title" xml:space="preserve"><value>备注</value></data>
+  <data name="Notes_Hint" xml:space="preserve"><value>你对 {0} 的了解</value></data>
+  <data name="Notes_All" xml:space="preserve"><value>全部</value></data>
+  <data name="Notes_Keep" xml:space="preserve"><value>保留</value></data>
+  <data name="Notes_CanGo" xml:space="preserve"><value>可删除</value></data>
+  <data name="Notes_AskFirst" xml:space="preserve"><value>先询问</value></data>
+  <data name="Notes_Add" xml:space="preserve"><value>为所选项目写备注</value></data>
+  <data name="Notes_SelectFirst" xml:space="preserve"><value>请先在地图上选择文件夹或文件，然后再写备注。</value></data>
+  <data name="Notes_Noted" xml:space="preserve"><value>{0} · 备注于 {1}</value></data>
+  <data name="Notes_NotHere" xml:space="preserve"><value>不在此次扫描中</value></data>
+  <data name="Notes_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Notes_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Notes_EditTitle" xml:space="preserve"><value>{0} 的备注</value></data>
+  <data name="Notes_Placeholder" xml:space="preserve"><value>这是什么，可以删除吗？</value></data>
+  <data name="Notes_Save" xml:space="preserve"><value>保存备注</value></data>
+  <data name="Notes_MenuNote" xml:space="preserve"><value>备注…</value></data>
+  <data name="Notes_KeepTitle" xml:space="preserve"><value>此项标记为保留</value></data>
+  <data name="Notes_KeepAsk" xml:space="preserve"><value>{0} 有一条“保留”备注："{1}" 仍要删除吗？</value></data>
+  <data name="Notes_KeepAskPlain" xml:space="preserve"><value>{0} 标记为保留。仍要删除吗？</value></data>
+  <data name="Notes_DeleteAnyway" xml:space="preserve"><value>仍然删除</value></data>
+  <data name="Notes_What" xml:space="preserve"><value>该如何处理它</value></data>
+  <data name="Notes_Why" xml:space="preserve"><value>原因</value></data>
+  <data name="Notes_KeepWhat" xml:space="preserve"><value>删除前会询问两次。</value></data>
+  <data name="Notes_CanGoWhat" xml:space="preserve"><value>需要空间时可以放心删除。</value></data>
+  <data name="Notes_AskFirstWhat" xml:space="preserve"><value>删除前先查清楚，或问问别人。</value></data>
+  <data name="Notes_Count" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Notes_Where" xml:space="preserve"><value>显示在侧面板中，并在地图上标记。</value></data>
+  <data name="Notes_RemoveNote" xml:space="preserve"><value>删除备注</value></data>
   <data name="Main_MapAWholeDrive" xml:space="preserve"><value>几秒内绘制整个驱动器</value></data>
   <data name="Main_MoveToRecycleBin" xml:space="preserve"><value>移至回收站</value></data>
   <data name="Main_NoFilter" xml:space="preserve"><value>无筛选</value></data>
@@ -316,7 +343,6 @@
   <data name="Main_RescanF5" xml:space="preserve"><value>重新扫描 (F5)</value></data>
   <data name="Main_RescanThisFolder" xml:space="preserve"><value>重新扫描此文件夹</value></data>
   <data name="Main_CloseScan" xml:space="preserve"><value>关闭扫描</value></data>
-  <data name="Main_RestartAsAdministrator" xml:space="preserve"><value>以管理员身份重启</value></data>
   <data name="Main_SaveScanAs" xml:space="preserve"><value>扫描另存为…</value></data>
   <data name="Main_ScanFolder" xml:space="preserve"><value>扫描文件夹</value></data>
   <data name="Main_SelectEveryMatchingFile" xml:space="preserve"><value>选择所有匹配的文件 (Ctrl+A)，然后按 Del 将其移至回收站</value></data>
@@ -326,7 +352,6 @@
   <data name="Main_ShowInExplorer" xml:space="preserve"><value>在文件资源管理器中显示</value></data>
   <data name="Main_ShowOnlyThisFile" xml:space="preserve"><value>仅显示此文件类型</value></data>
   <data name="Main_ShowWholeMapHome" xml:space="preserve"><value>显示整个地图 (Home / Ctrl+0)</value></data>
-  <data name="Main_SpaceSharpCanReadThe" xml:space="preserve"><value>SpaceSharp 可以直接读取驱动器的文件表，而不必逐个遍历文件夹。这需要管理员权限，因此应用必须重启一次。无论如何，文件夹和其他文件系统都按常规方式扫描。</value></data>
   <data name="Main_StopComparing" xml:space="preserve"><value>停止比较</value></data>
   <data name="Main_Theme" xml:space="preserve"><value>主题</value></data>
   <data name="Main_TopFolder" xml:space="preserve"><value>顶层文件夹</value></data>
@@ -573,7 +598,7 @@
   <data name="Settings_PaletteAnyTheme" xml:space="preserve"><value>在两种主题中使用任意调色板</value></data>
   <data name="Settings_PaletteAnyTheme_Desc" xml:space="preserve"><value>关闭：选择为另一主题制作的调色板会切换到该主题，因此浅色调色板会带来浅色主题。开启：调色板按原样使用，深色主题可用浅色调色板，浅色主题可用深色调色板。</value></data>
   <data name="Settings_FastScan" xml:space="preserve"><value>快速 NTFS 扫描</value></data>
-  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>直接读取驱动器的文件表，几秒内即可绘制整个驱动器，而不必等上几分钟。Windows 每次扫描会请求一次管理员权限；应用本身保持不变。拒绝后将运行常规扫描，并且在 SpaceSharp 重启前不再询问。其他文件系统和单个文件夹始终使用常规扫描。</value></data>
+  <data name="Settings_FastScan_Desc" xml:space="preserve"><value>直接读取驱动器的文件表，整个驱动器几秒钟即可完成映射，而不是几分钟。关闭后改为逐个遍历文件夹，速度较慢，但在每个驱动器上的工作方式相同。其他文件系统和单个文件夹始终使用普通扫描。</value></data>
   <data name="Settings_HardLinks" xml:space="preserve"><value>硬链接只计一次</value></data>
   <data name="Settings_HardLinks_Desc" xml:space="preserve"><value>读取每个文件的链接计数，使拥有多个名称的数据（如 Windows 的 WinSxS 文件夹）只计算一次。在大容量驱动器上会较慢。</value></data>
   <data name="Settings_HoverDetails" xml:space="preserve"><value>悬停详细信息</value></data>
@@ -643,6 +668,13 @@
   <data name="Status_OpenedScan" xml:space="preserve"><value>{0} {1}：{2:N0} 个文件 · {3}。按 F5 重新扫描。</value></data>
   <data name="Status_OpenedVerb" xml:space="preserve"><value>已打开扫描，来自</value></data>
   <data name="Scan_Opening" xml:space="preserve"><value>正在打开扫描…</value></data>
+  <data name="Scan_OpeningName" xml:space="preserve"><value>正在打开 {0}</value></data>
+  <data name="Scan_OpeningFrom" xml:space="preserve"><value>{0} · 扫描于{1}</value></data>
+  <data name="Scan_OpeningFiles" xml:space="preserve"><value>{0:N0} / {1:N0} 个文件</value></data>
+  <data name="Scan_OpeningLeft" xml:space="preserve"><value>大约还需 {0:N0} 秒</value></data>
+  <data name="Scan_OpeningNote" xml:space="preserve"><value>不会重新扫描，只是读取已保存的地图。</value></data>
+  <data name="Changes_HistoryTip" xml:space="preserve"><value>单击实心点可与该次扫描比较</value></data>
+  <data name="Changes_HistoryLoading" xml:space="preserve"><value>正在读取 {0} 的扫描…</value></data>
   <data name="Status_PreviousScanDifferent" xml:space="preserve"><value>上次扫描的方式不同（{0} 与 {1}），因此不进行比较。下次同类扫描将会比较。</value></data>
   <data name="Status_RescanCancelled" xml:space="preserve"><value>已取消重新扫描</value></data>
   <data name="Status_Rescanned" xml:space="preserve"><value>已重新扫描 {0} · {1:N0} 个文件 · {2}</value></data>
@@ -708,8 +740,7 @@
   <data name="Update_Title" xml:space="preserve"><value>有可用更新</value></data>
   <data name="Update_Hint" xml:space="preserve"><value>安装大约需要一分钟，并会重启 SpaceSharp。您的设置和已保存的扫描会保留。</value></data>
   <data name="Update_WhatsNew" xml:space="preserve"><value>新增功能</value></data>
-  <data name="Update_YouHave" xml:space="preserve"><value>当前版本 {0}</value></data>
-  <data name="Update_Ready" xml:space="preserve"><value>SpaceSharp {0} 已就绪</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>版本 {0} 已就绪</value></data>
   <data name="Update_RemindLater" xml:space="preserve"><value>稍后提醒我</value></data>
   <data name="Update_WhatsNewIn" xml:space="preserve"><value>{0} 的新增功能</value></data>
   <data name="Update_Later" xml:space="preserve"><value>稍后</value></data>
@@ -783,7 +814,6 @@
   <data name="Start_RecentHint" xml:space="preserve"><value>已保存的扫描会立即打开，并与新扫描进行比较。</value></data>
   <data name="Start_ScanAFolder" xml:space="preserve"><value>扫描文件夹</value></data>
   <data name="Start_OpenASavedScan" xml:space="preserve"><value>打开已保存的扫描…</value></data>
-  <data name="Start_FastScanLine" xml:space="preserve"><value>有管理员权限时，几秒内即可扫描整个驱动器。</value></data>
   <data name="Start_ScannedSize" xml:space="preserve"><value>已扫描 {0}</value></data>
   <data name="Start_TotalsUsed" xml:space="preserve"><value>已用 {0}</value></data>
   <data name="Start_TotalsOf" xml:space="preserve"><value>已扫描驱动器共 {0}</value></data>
@@ -815,7 +845,6 @@
   <data name="Start_ScanDriveNow" xml:space="preserve"><value>立即扫描 {0}</value></data>
   <data name="Start_ScansWord" xml:space="preserve"><value>次扫描</value></data>
   <data name="Start_FastTitle" xml:space="preserve"><value>几秒钟扫描整个驱动器</value></data>
-  <data name="Start_FastText" xml:space="preserve"><value>拥有管理员权限时，SpaceSharp 会读取 NTFS 文件表，而不是逐个遍历文件夹。</value></data>
   <data name="Settings_KeepScans" xml:space="preserve"><value>保存的扫描保留</value></data>
   <data name="Settings_KeepScans_Desc" xml:space="preserve"><value>SpaceSharp 启动时会删除早于此时限的自动保存。您自己保存为文件的扫描不受影响。</value></data>
   <data name="Settings_SavedScans" xml:space="preserve"><value>已保存的扫描</value></data>
@@ -1012,7 +1041,7 @@
   <data name="Panel_TypeLargest" xml:space="preserve"><value> · 最大：{0}（{1}）</value></data>
   <data name="Panel_CleanupSummary" xml:space="preserve"><value>{0} 位于通常可以安全清空的位置。未经您确认，不会删除任何内容。</value></data>
   <data name="Panel_CleanupNone" xml:space="preserve"><value>没有明显可清理的内容。</value></data>
-  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>没有 Windows.old，没有较大的缓存，回收站和“下载”也没有积攒一年的灰尘。左侧的“最大的项目”是下一个值得查看的地方。</value></data>
+  <data name="Panel_CleanupNoneHint" xml:space="preserve"><value>没有 Windows.old，没有较大的缓存，回收站和“下载”也没有积攒一年的灰尘。</value></data>
   <data name="Panel_CleanupMore" xml:space="preserve"><value>另外：{0}</value></data>
   <data name="Panel_TimelineSummary" xml:space="preserve"><value>{0} 已超过一年未改动。悬停某个月份可在地图上查看，单击可筛选。</value></data>
   <data name="Panel_TimelineMonth" xml:space="preserve"><value>{0}：{1}，{2:N0} 个文件</value></data>
@@ -1054,35 +1083,13 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Panel_BandTip" xml:space="preserve"><value>筛选地图，仅显示最后更改于{0}的文件</value></data>
   <data name="Filter_ToggleTip" xml:space="preserve"><value>显示或隐藏筛选 (Ctrl+F)</value></data>
   <data name="Filter_ToggleCount" xml:space="preserve"><value>筛选 · {0}</value></data>
-  <data name="Rail_Type" xml:space="preserve"><value>类型</value></data>
-  <data name="Rail_Size" xml:space="preserve"><value>大小</value></data>
-  <data name="Rail_Age" xml:space="preserve"><value>时间</value></data>
-  <data name="Rail_Show" xml:space="preserve"><value>显示</value></data>
-  <data name="Rail_Try" xml:space="preserve"><value>试试</value></data>
-  <data name="Rail_Any" xml:space="preserve"><value>任意</value></data>
-  <data name="Rail_Over" xml:space="preserve"><value>大于 {0}</value></data>
-  <data name="Rail_Under" xml:space="preserve"><value>小于 {0}</value></data>
-  <data name="Rail_Untouched" xml:space="preserve"><value>{0} 未改动</value></data>
-  <data name="Rail_Within" xml:space="preserve"><value>{0} 内</value></data>
-  <data name="Rail_Files" xml:space="preserve"><value>文件</value></data>
-  <data name="Rail_Folders" xml:space="preserve"><value>文件夹</value></data>
-  <data name="Drawer_ShareOfScan" xml:space="preserve"><value>占扫描比例</value></data>
-  <data name="Filter_AnyShort" xml:space="preserve"><value>全部</value></data>
   <data name="Filter_1MonthShort" xml:space="preserve"><value>1 个月</value></data>
   <data name="Filter_3MonthsShort" xml:space="preserve"><value>3 个月</value></data>
   <data name="Filter_6MonthsShort" xml:space="preserve"><value>6 个月</value></data>
   <data name="Filter_1YearShort" xml:space="preserve"><value>1 年</value></data>
   <data name="Filter_2YearsShort" xml:space="preserve"><value>2 年</value></data>
   <data name="Filter_5YearsShort" xml:space="preserve"><value>5 年</value></data>
-  <data name="Drawer_Picked" xml:space="preserve"><value>已选 {0} · {1}</value></data>
-  <data name="Drawer_EveryType" xml:space="preserve"><value>未选择：所有类型</value></data>
-  <data name="Drawer_OfScanned" xml:space="preserve"><value>已扫描 {0} 中</value></data>
   <data name="Drawer_ClearAll" xml:space="preserve"><value>全部清除</value></data>
-  <data name="Settings_FilterLayout" xml:space="preserve"><value>筛选布局</value></data>
-  <data name="Settings_FilterLayout_Desc" xml:space="preserve"><value>地图右侧带完整控件的抽屉（默认），或路径下方每个条件一个标签的横栏。Ctrl+F 都可打开。</value></data>
-  <data name="FilterLayout_Rail" xml:space="preserve"><value>路径下方的横栏</value></data>
-  <data name="FilterLayout_Drawer" xml:space="preserve"><value>地图上的抽屉</value></data>
-  <data name="Rail_NamePlaceholder" xml:space="preserve"><value>名称或模式，例如 *.iso</value></data>
   <data name="Main_ViewMap" xml:space="preserve"><value>地图</value></data>
   <data name="Main_ViewMapTip" xml:space="preserve"><value>扫描的地图（B 切换视图）</value></data>
   <data name="Main_ViewTree" xml:space="preserve"><value>树形</value></data>
@@ -1091,6 +1098,8 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Tree_ColShare" xml:space="preserve"><value>占上级文件夹的比例</value></data>
   <data name="Tree_OpenLevel" xml:space="preserve"><value>展开第一级</value></data>
   <data name="Tree_OpenLevelTip" xml:space="preserve"><value>展开第一级的文件夹。更深的文件夹需逐个展开</value></data>
+  <data name="Tree_HeaderTip" xml:space="preserve"><value>单击可排序。拖动可移动列，拖动列边缘可调整宽度</value></data>
+  <data name="Tree_ResetColumns" xml:space="preserve"><value>重置列</value></data>
   <data name="Tree_CloseAll" xml:space="preserve"><value>全部折叠</value></data>
   <data name="Tree_Footer" xml:space="preserve"><value>{0:N0} 个文件夹 · {1:N0} 个文件 · {2}</value></data>
   <data name="Main_ViewInsights" xml:space="preserve"><value>洞察</value></data>
@@ -1098,18 +1107,13 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Insights_Title" xml:space="preserve"><value>洞察</value></data>
   <data name="Insights_Scanning" xml:space="preserve"><value>正在扫描… 完成后将显示汇总。</value></data>
   <data name="Insights_Scanned" xml:space="preserve"><value>已扫描</value></data>
-  <data name="Insights_ScannedDetail" xml:space="preserve"><value>{0:N0} 个文件 · {1:N0} 个文件夹 · {2}</value></data>
   <data name="Insights_FromFileTable" xml:space="preserve"><value>来自文件表</value></data>
   <data name="Insights_FromWalk" xml:space="preserve"><value>文件夹遍历</value></data>
-  <data name="Insights_FreeOn" xml:space="preserve"><value>{0} 的可用空间</value></data>
-  <data name="Insights_FreeOf" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Insights_FreeDetail" xml:space="preserve"><value>已用 {0} · {1}</value></data>
   <data name="Insights_Free" xml:space="preserve"><value>可用空间</value></data>
-  <data name="Insights_ClearDetail" xml:space="preserve"><value>{0} 个位置 · 已勾选 {1}</value></data>
   <data name="Insights_Untouched" xml:space="preserve"><value>一年未改动</value></data>
   <data name="Insights_UntouchedDetail" xml:space="preserve"><value>占扫描的 {0} · {1:N0} 个文件</value></data>
   <data name="Insights_SinceLast" xml:space="preserve"><value>自上次扫描以来</value></data>
-  <data name="Insights_SinceLastDetail" xml:space="preserve"><value>{0} · {1:N0} 个新文件</value></data>
   <data name="Insights_NoBaseline" xml:space="preserve"><value>没有之前的扫描</value></data>
   <data name="Insights_NoBaselineHint" xml:space="preserve"><value>改天再扫描一次即可查看变化</value></data>
   <data name="Insights_TypesReading" xml:space="preserve"><value>{0}占扫描的 {1}，主要位于 {2}。其次是{3}，占 {4}。</value></data>
@@ -1122,9 +1126,7 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Insights_After" xml:space="preserve"><value>清理后</value></data>
   <data name="Insights_Fill" xml:space="preserve"><value>已用 {0} · 可用 {1}</value></data>
   <data name="Insights_AfterTip" xml:space="preserve"><value>上方进度条的琥珀色部分是勾选位置目前占用的空间；下方进度条是清理后的驱动器。</value></data>
-  <data name="Insights_TimelineSub" xml:space="preserve"><value>{0} 已超过一年未改动 · 单击某个月份或区段可筛选</value></data>
   <data name="Insights_OldestLargest" xml:space="preserve"><value>最大且一年以上未改动</value></data>
-  <data name="Insights_AnywhereInScan" xml:space="preserve"><value>扫描范围内的任意位置</value></data>
   <data name="Insights_NoBaselineLong" xml:space="preserve"><value>改天再扫描一次此驱动器，此卡片就会显示期间增大、缩小和新增的内容。也可以通过“扫描文件 › 与已保存的扫描比较”来比较已保存的扫描。</value></data>
   <data name="Insights_Grew" xml:space="preserve"><value>增大</value></data>
   <data name="Insights_Shrank" xml:space="preserve"><value>缩小</value></data>
@@ -1286,7 +1288,6 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Insights_CompareSaved" xml:space="preserve"><value>与已保存的扫描比较…</value></data>
   <data name="Insights_FactNew" xml:space="preserve"><value>{0:N0} 个新文件</value></data>
   <data name="Meta_MachineTranslated" xml:space="preserve"><value>true</value></data>
-  <data name="Scan_Handover" xml:space="preserve"><value>正在从管理员助手接收目录树</value></data>
   <data name="About_GroupVersion" xml:space="preserve"><value>此版本</value></data>
   <data name="About_GroupHelp" xml:space="preserve"><value>帮助与反馈</value></data>
   <data name="About_GroupProject" xml:space="preserve"><value>项目</value></data>
@@ -1294,10 +1295,6 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="About_BuildInstalled" xml:space="preserve"><value>已安装</value></data>
   <data name="Credits_Title" xml:space="preserve"><value>SpaceSharp 建立在开放成果之上</value></data>
   <data name="Credits_Thanks" xml:space="preserve"><value>感谢这些成果背后的人们。</value></data>
-  <data name="Credits_MapHeading" xml:space="preserve"><value>地图</value></data>
-  <data name="Credits_MapText" xml:space="preserve"><value>布局采用 [Bruls、Huizing 和 van Wijk](https://www.win.tue.nl/~vanwijk/stm.pdf) 于 2000 年发表的 squarified treemap 算法。把磁盘显示为地图的想法来自 Sean Werkema 的 [SpaceMonger](https://www.stardock.com/products/spacemonger/)，treemap 本身则来自 Ben Shneiderman（1991 年）。</value></data>
-  <data name="Credits_SoftwareHeading" xml:space="preserve"><value>软件</value></data>
-  <data name="Credits_SoftwareText" xml:space="preserve"><value>以 C# 编写，运行于 [.NET 10](https://dotnet.microsoft.com)。界面使用 [Avalonia UI](https://avaloniaui.net)，由 [SkiaSharp](https://github.com/mono/SkiaSharp) 绘制，字体为 Rasmus Andersson 的 [Inter](https://rsms.me/inter/)。图标来自 [Lucide](https://lucide.dev)，它延续了 Cole Bemis 的 Feather。Windows 安装程序和更新由 Caelan Sayler 的 [Velopack](https://velopack.io) 提供。除 Lucide（ISC）和 Inter（SIL Open Font License）外，均为 MIT 许可。</value></data>
   <data name="Credits_LanguagesHeading" xml:space="preserve"><value>语言</value></data>
   <data name="Credits_LanguagesText" xml:space="preserve"><value>挪威语由作者本人翻译；其他 16 种为机器翻译，尚待母语者校对。如果你的语言中有不通顺之处，请[在 GitHub 上告诉我们](https://github.com/SpaceSharpApp/SpaceSharp/issues)。</value></data>
   <data name="Credits_Licenses" xml:space="preserve"><value>完整许可证文本</value></data>
@@ -1367,6 +1364,26 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Ach_Collector_Name" xml:space="preserve"><value>收藏家</value></data>
   <data name="Ach_Collector_Hint" xml:space="preserve"><value>解锁了其他所有成就。没有什么可找的了，这正是这个应用的意义。</value></data>
   <data name="Changes_MadeDifferently" xml:space="preserve"><value>方式不同 ({0} 与 {1})：差异包含只有一种方式能看到的文件。</value></data>
+  <data name="Changes_ViewSummary" xml:space="preserve"><value>摘要</value></data>
+  <data name="Changes_ViewEvery" xml:space="preserve"><value>所有更改</value></data>
+  <data name="Changes_Fuller" xml:space="preserve"><value>{0} 比{2}多占用了 {1}。</value></data>
+  <data name="Changes_Emptier" xml:space="preserve"><value>{0} 比{2}少占用了 {1}。</value></data>
+  <data name="Changes_SameSize" xml:space="preserve"><value>{0} 与{1}大小相同。</value></data>
+  <data name="Changes_InOut" xml:space="preserve"><value>增加了 {0}，减少了 {1}。未更改的文件：{2:N0}。</value></data>
+  <data name="Changes_WhereItWent" xml:space="preserve"><value>空间去了哪里</value></data>
+  <data name="Changes_WhatLeft" xml:space="preserve"><value>什么不见了</value></data>
+  <data name="Changes_NothingIn" xml:space="preserve"><value>没有增长。</value></data>
+  <data name="Changes_NothingOut" xml:space="preserve"><value>没有减少。</value></data>
+  <data name="Changes_Rest" xml:space="preserve"><value>另有 {0} 来自较小的更改。</value></data>
+  <data name="Changes_CountNew" xml:space="preserve"><value>新增 {0:N0}</value></data>
+  <data name="Changes_CountGrew" xml:space="preserve"><value>增长 {0:N0}</value></data>
+  <data name="Changes_CountGone" xml:space="preserve"><value>消失 {0:N0}</value></data>
+  <data name="Changes_CountShrank" xml:space="preserve"><value>缩小 {0:N0}</value></data>
+  <data name="Changes_FileNew" xml:space="preserve"><value>新文件</value></data>
+  <data name="Changes_FileWas" xml:space="preserve"><value>原为 {0}</value></data>
+  <data name="Changes_History" xml:space="preserve"><value>已用空间（按扫描）</value></data>
+  <data name="Changes_HistoryOne" xml:space="preserve"><value>每次扫描都会补充这里。目前只有一次扫描。</value></data>
+  <data name="Changes_Pace" xml:space="preserve"><value>按此速度，{0} 约 {1:N0} 天后将满。</value></data>
   <data name="Delete_Program" xml:space="preserve"><value>位于程序文件夹内：{0:N0} 项（Windows、Program Files、ProgramData、AppData 或游戏、构建文件夹）。需要它们的程序会停止工作，直到从回收站还原。</value></data>
   <data name="Delete_ProgramForGood" xml:space="preserve"><value>位于程序文件夹内：{0:N0} 项（Windows、Program Files、ProgramData、AppData 或游戏、构建文件夹）。需要它们的程序会停止工作，而且没有回收站可以还原。</value></data>
   <data name="Dup_Warning" xml:space="preserve"><value>位于程序文件夹内：勾选的副本中有 {0:N0} 项（Windows、Program Files、ProgramData、AppData 或游戏、构建文件夹）。需要该副本的程序会停止工作。请保留这些副本，改为勾选其他位置的副本。</value></data>
@@ -1470,10 +1487,6 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Stats_Cleanup" xml:space="preserve"><value>临时文件和缓存</value></data>
   <data name="Stats_CleanupDetail" xml:space="preserve"><value>洞察中清理列表所含的内容</value></data>
   <data name="Stats_LargestSub" xml:space="preserve"><value>范围内最大的文件和文件夹。单击其中一项可在地图上查看。</value></data>
-  <data name="Insights_TileDupHint" xml:space="preserve"><value>搜索后可查看副本占用的空间</value></data>
-  <data name="Insights_TileRebuild" xml:space="preserve"><value>可重新生成</value></data>
-  <data name="Insights_TileRebuildNone" xml:space="preserve"><value>未找到项目</value></data>
-  <data name="Insights_TileRebuildDetail" xml:space="preserve"><value>node_modules、.git 和生成输出</value></data>
   <data name="Insights_FactZeroByte" xml:space="preserve"><value>{0:N0} 个零字节文件</value></data>
   <data name="Insights_InStatistics" xml:space="preserve"><value>文件类型、文件时间以及最大的文件和文件夹都在“统计”中。</value></data>
   <data name="Insights_OpenStatistics" xml:space="preserve"><value>打开统计</value></data>
@@ -1556,6 +1569,27 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Credits_SupportersHeading" xml:space="preserve"><value>支持者</value></data>
   <data name="Credits_SupportersText" xml:space="preserve"><value>SpaceSharp 免费，并将一直免费。以下人士通过[支持者密钥](https://spacesharp.app/supporter/)提供了支持：</value></data>
   <data name="Credits_SupportersNone" xml:space="preserve"><value>SpaceSharp 免费，并将一直免费。[支持者密钥](https://spacesharp.app/supporter/)是表达感谢的一种方式，你的名字也会出现在这里。</value></data>
+  <data name="Credits_BuiltWith" xml:space="preserve"><value>构建所用</value></data>
+  <data name="Credits_Typefaces" xml:space="preserve"><value>字体</value></data>
+  <data name="Credits_Idea" xml:space="preserve"><value>创意来源</value></data>
+  <data name="Credits_RoleDotNet" xml:space="preserve"><value>应用运行所依赖的运行时</value></data>
+  <data name="Credits_RoleAvalonia" xml:space="preserve"><value>窗口、按钮以及你点击的一切</value></data>
+  <data name="Credits_RoleSkia" xml:space="preserve"><value>绘制地图</value></data>
+  <data name="Credits_RoleVelopack" xml:space="preserve"><value>安装程序和更新</value></data>
+  <data name="Credits_RoleLucide" xml:space="preserve"><value>图标</value></data>
+  <data name="Credits_RoleInter" xml:space="preserve"><value>界面字体</value></data>
+  <data name="Credits_RoleAtkinson" xml:space="preserve"><value>可选的阅读字体，在“设置”中</value></data>
+  <data name="Credits_RoleBricolage" xml:space="preserve"><value>用于 SpaceSharp 名称</value></data>
+  <data name="Credits_Treemaps" xml:space="preserve"><value>树状图</value></data>
+  <data name="Credits_Squarified" xml:space="preserve"><value>正方化树状图</value></data>
+  <data name="Credits_IdeaTreemaps" xml:space="preserve"><value>用嵌套方块绘制的层级结构</value></data>
+  <data name="Credits_IdeaSquarified" xml:space="preserve"><value>让方块接近正方形的布局</value></data>
+  <data name="Credits_IdeaSpaceMonger" xml:space="preserve"><value>把磁盘显示为地图</value></data>
+  <data name="Credits_BySkia" xml:space="preserve"><value>Microsoft，基于 Google 的 Skia</value></data>
+  <data name="Credits_ByLucide" xml:space="preserve"><value>Lucide 贡献者，源自 Cole Bemis 的 Feather</value></data>
+  <data name="Window_Minimize" xml:space="preserve"><value>最小化</value></data>
+  <data name="Window_Maximize" xml:space="preserve"><value>最大化</value></data>
+  <data name="Window_Restore" xml:space="preserve"><value>还原</value></data>
   <data name="Tip_LargestHere" xml:space="preserve"><value>此处 {0:N0} 个文件中最大</value></data>
   <data name="Tip_GrewSince" xml:space="preserve"><value>自上次扫描以来增大 {0}</value></data>
   <data name="Tip_ShrankSince" xml:space="preserve"><value>自上次扫描以来缩小 {0}</value></data>
@@ -1599,4 +1633,6 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="VsCode_NotFound" xml:space="preserve"><value>在这台电脑上找不到 Visual Studio Code。请安装它，或确认其“code”命令位于 PATH 中，然后重试。</value></data>
   <data name="VsCode_Failed" xml:space="preserve"><value>Visual Studio Code 无法安装该扩展。</value></data>
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>重新安装</value></data>
+  <data name="VsCode_Older" xml:space="preserve"><value>已安装版本 {0}</value></data>
+  <data name="VsCode_Update" xml:space="preserve"><value>更新到 {0}</value></data>
 </root>

@@ -4,7 +4,7 @@
 # Windows certificate store:
 #
 #   .\installer\sign-test.ps1 -Sign 0123456789ABCDEF0123456789ABCDEF01234567
-#   .\installer\sign-test.ps1 -Sign <thumbprint> -File .\SpaceSharp\bin\Release\net10.0-windows\SpaceSharp.exe
+#   .\installer\sign-test.ps1 -Sign <thumbprint> -File .\SpaceSharp\bin\Release\net11.0-windows\SpaceSharp.exe
 #
 # Without -File it publishes a portable SpaceSharp.exe into publish\sign-test\ and signs a copy of it, so nothing
 # you keep gets touched. It signs with SHA-256 and an RFC 3161 timestamp from Certum, the same parameters release.ps1

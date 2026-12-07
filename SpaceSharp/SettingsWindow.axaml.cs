@@ -147,8 +147,9 @@ public partial class SettingsWindow : Window
         });
     }
 
-    /// <summary>What the Visual Studio Code row offers: a button to install the extension shipped inside the app, or, once this
-    /// version's extension is in, the word "Installed" with a quiet way to install it again.</summary>
+    /// <summary>What the Visual Studio Code row offers, from what VS Code really has: a button to install the extension shipped
+    /// inside the app; when an older one is installed, its version and a button to update it; and once this version's extension
+    /// is in, the word "Installed" with a quiet way to install it again.</summary>
     /// <returns>A panel whose content follows the state; while VS Code works the button is disabled.</returns>
     private StackPanel VsCodeControl()
     {
@@ -162,7 +163,12 @@ public partial class SettingsWindow : Window
     private void ShowVsCodeState(StackPanel panel)
     {
         panel.Children.Clear();
-        bool installed = _settings.VsCodeExtensionVersion == AppInfo.Version;
+        string shipped = VsCodeExtension.ShippedVersion;
+        (bool known, Version? has) = VsCodeExtension.Installed();
+        // VS Code's own extensions folder says what is installed. Where there is no such folder to read, the note made at the
+        // last install from here stands in.
+        bool older = known && VsCodeExtensions.IsOlder(has, shipped);
+        bool installed = known ? has is not null && !older : _settings.VsCodeExtensionVersion == shipped;
         if (installed)
         {
             // A statement, not a button: there is nothing left to do.
@@ -170,10 +176,14 @@ public partial class SettingsWindow : Window
             done.VerticalAlignment = VerticalAlignment.Center;
             panel.Children.Add(done);
         }
+        else if (older && has is not null)
+        {
+            panel.Children.Add(new TextBlock { Text = Strings.Format("VsCode_Older", has.ToString()), VerticalAlignment = VerticalAlignment.Center, Classes = { "dim" } });
+        }
         var button = new Button
         {
             Classes = { installed ? "link" : "action" },
-            Content = Strings.Get(installed ? "VsCode_InstallAgain" : "VsCode_Install"),
+            Content = installed ? Strings.Get("VsCode_InstallAgain") : older ? Strings.Format("VsCode_Update", shipped) : Strings.Get("VsCode_Install"),
             VerticalAlignment = VerticalAlignment.Center
         };
         if (!installed)
@@ -188,7 +198,7 @@ public partial class SettingsWindow : Window
             switch (result)
             {
                 case VsCodeInstall.Installed:
-                    Change(() => _settings.VsCodeExtensionVersion = AppInfo.Version);
+                    Change(() => _settings.VsCodeExtensionVersion = VsCodeExtension.ShippedVersion);
                     ShowVsCodeState(panel);
                     break;
                 case VsCodeInstall.NotFound:
@@ -584,24 +594,20 @@ public partial class SettingsWindow : Window
         Row(Strings.Get("Settings_MergeChains"), Strings.Get("Settings_MergeChains_Desc"),
             Switch(_settings.MergeChains, enabled => _settings.MergeChains = enabled));
 
-        string[] filterLayoutNames = { Strings.Get("FilterLayout_Drawer"), Strings.Get("FilterLayout_Rail") };
-        int filterLayoutIndex = string.Equals(_settings.FilterLayout, "Rail", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
-        Row(Strings.Get("Settings_FilterLayout"), Strings.Get("Settings_FilterLayout_Desc"),
-            Combo(filterLayoutNames, filterLayoutIndex, index =>
-            {
-                _settings.FilterLayout = index == 1 ? "Rail" : "Drawer";
-                _settings.ShowFilterRail = true;
-            }));
-
         Row(Strings.Get("Settings_SidePanel"), Strings.Get("Settings_SidePanel_Desc"),
             Switch(_settings.ShowSidePanel, enabled => _settings.ShowSidePanel = enabled));
     }
 
-    /// <summary>Exclusion patterns, hidden files and hard-link detection.</summary>
+    /// <summary>Exclusion patterns, the fast scan, hidden files and hard-link detection.</summary>
     private void BuildScanningTab()
     {
         Section(Strings.Get("Settings_Scanning"), Strings.Get("Settings_Scanning_Desc"));
         Row(Strings.Get("Settings_LeaveOut"), Strings.Get("Settings_LeaveOut_Desc"), ExclusionsEditor());
+        if (OperatingSystem.IsWindows())
+        {
+            Row(Strings.Get("Settings_FastScan"), Strings.Get("Settings_FastScan_Desc"),
+                Switch(_settings.FastNtfsScan, enabled => _settings.FastNtfsScan = enabled));
+        }
         Row(Strings.Get("Settings_IncludeHidden"), Strings.Get("Settings_IncludeHidden_Desc"),
             Switch(_settings.IncludeHidden, enabled => _settings.IncludeHidden = enabled));
         Row(Strings.Get("Settings_HardLinks"), Strings.Get("Settings_HardLinks_Desc"),

@@ -20,7 +20,7 @@ namespace SpaceSharp;
 public partial class MainWindow
 {
     private MenuItem _menuDuplicatesIn = null!;
-    private MenuItem _menuCompare = null!, _menuStopCompare = null!, _menuOpen = null!, _menuReveal = null!, _menuProperties = null!, _menuShowInTree = null!, _menuFocus = null!, _menuCopy = null!, _menuCopyName = null!, _menuFilterType = null!, _menuSelectFolder = null!, _menuSelectType = null!, _menuCopies = null!, _menuChangedHere = null!, _menuLeaveOut = null!, _menuRescan = null!, _menuExport = null!, _menuMore = null!, _menuBasket = null!, _menuDelete = null!, _menuDeleteForever = null!;
+    private MenuItem _menuCompare = null!, _menuStopCompare = null!, _menuOpen = null!, _menuReveal = null!, _menuProperties = null!, _menuShowInTree = null!, _menuFocus = null!, _menuCopy = null!, _menuCopyName = null!, _menuFilterType = null!, _menuSelectFolder = null!, _menuSelectType = null!, _menuCopies = null!, _menuChangedHere = null!, _menuLeaveOut = null!, _menuRescan = null!, _menuExport = null!, _menuMore = null!, _menuBasket = null!, _menuDelete = null!, _menuDeleteForever = null!, _menuNote = null!;
 
     /// <summary>The right-click menu's width cap: the header's facts wrap inside it, and every row fits with its shortcut.</summary>
     private const double MenuWidth = 400;
@@ -72,6 +72,8 @@ public partial class MainWindow
         menu.Items.Add(_menuOpen);
         menu.Items.Add(_menuReveal);
         menu.Items.Add(_menuCopy);
+        _menuNote = MenuRow("Notes_MenuNote", null, WriteNoteOnSelection, "Note");
+        menu.Items.Add(_menuNote);
         menu.Items.Add(new Separator());
         menu.Items.Add(_menuSelectFolder);
         menu.Items.Add(_menuFilterType);
@@ -205,7 +207,7 @@ public partial class MainWindow
         _menuDeleteForever = MenuRow("Main_DeletePermanently", null, () => DeletePermanentlyAsync(Treemap.SelectedNodes.ToList()).Detach(), "Delete", "Danger");
         _menuDeleteForever.Classes.Add("danger");
         ToolTip.SetTip(_menuDeleteForever, Strings.Get("Main_DeletePermanentlyTip"));
-        _menuMore = new MenuItem { Header = Strings.Get("Menu_More"), Icon = Icons.Make("Notes", 14, "TextDim") };
+        _menuMore = new MenuItem { Header = Strings.Get("Menu_More"), Icon = Icons.Make("More", 14, "TextDim") };
         _menuMore.Items.Add(_menuProperties);
         _menuMore.Items.Add(_menuCopyName);
         _menuMore.Items.Add(new Separator());
@@ -253,16 +255,22 @@ public partial class MainWindow
 
         // Zoom: the folder itself, or a file's folder by name.
         _menuFocus.IsVisible = node is not null && !node.IsFreeSpace;
-        _menuFocus.Header = file && node!.Parent is { } parent
-            ? Strings.Format("Menu_ZoomToParent", DisplayName(parent.FullPath))
-            : Strings.Get("Main_ZoomToFolder");
+        // In the Tree view the map is not on screen: the row takes the item to the map, and the rows that mark boxes on the map are left out.
+        bool onMap = !TreeShowing;
+        _menuFocus.Header = !onMap
+            ? Strings.Get("Changes_ShowOnMap")
+            : file && node!.Parent is { } parent
+                ? Strings.Format("Menu_ZoomToParent", DisplayName(parent.FullPath))
+                : Strings.Get("Main_ZoomToFolder");
         _menuOpen.IsVisible = _menuReveal.IsVisible = _menuCopy.IsVisible = real && one;
-        _menuShowInTree.IsVisible = real && one && _root is not null;
+        // Enter belongs to the Tree view's own table, where it opens a folder or goes to the map.
+        _menuOpen.InputGesture = onMap ? KeyGesture.Parse("Enter") : null;
+        _menuShowInTree.IsVisible = onMap && real && one && _root is not null;
 
-        _menuSelectFolder.IsVisible = (file || folder) && !node!.IsFreeSpace;
+        _menuSelectFolder.IsVisible = onMap && (file || folder) && !node!.IsFreeSpace;
         bool typed = file && node!.Extension.Length > 0;
-        _menuFilterType.IsVisible = typed;
-        _menuSelectType.IsVisible = typed;
+        _menuFilterType.IsVisible = typed && onMap;
+        _menuSelectType.IsVisible = typed && onMap;
         if (typed)
         {
             _menuFilterType.Header = Strings.Format("Menu_ShowOnlyExt", node!.Extension);
@@ -279,6 +287,7 @@ public partial class MainWindow
         // What cannot be done to the thing clicked is left out, not grayed: free space and a cluster have no properties, no name
         // worth copying and nothing to delete.
         _menuProperties.IsVisible = OperatingSystem.IsWindows() && real && one;
+        _menuNote.IsVisible = real && one;
         _menuCopyName.IsVisible = real && one;
         _menuRescan.IsEnabled = _scanRoot is not null && !scanning;
         _menuCompare.IsEnabled = _root is not null && !scanning;
@@ -549,10 +558,16 @@ public partial class MainWindow
     /// <summary>Zooms the map to the selected node, if any.</summary>
     private void FocusSelected()
     {
-        if (Treemap.SelectedNode is { } node)
+        if (Treemap.SelectedNode is not { } node)
         {
-            Treemap.FocusOn(node);
+            return;
         }
+        if (TreeShowing)
+        {
+            ShowOnMap(node);
+            return;
+        }
+        Treemap.FocusOn(node);
     }
 
     /// <summary>Sets the filter to the selected file's extension ("*.ext"); nothing for a folder or a file without one.</summary>
