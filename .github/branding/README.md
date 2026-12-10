@@ -98,3 +98,12 @@ The gradients are plain `linearGradient` elements in user space, with no filters
 - Do not recolor it, and do not flatten it: every face keeps its gradient. On light backgrounds use `mark-light.svg`; where only one color is possible use `mark-mono.svg`.
 - Do not outline it, tilt it, or give it a shadow.
 - Do not set the name in another typeface.
+
+## The icon set
+
+`icons/` holds the app's own interface icons, one SVG per icon, named as the app asks for it (`Folder.svg`, `ScanFolder.svg`). They are the source: `tools/make-facet-icons.py` writes them into the app.
+
+- A 24 x 24 artboard, plain paths only: no groups, masks, gradients or effects.
+- Three colors and nothing else: `#E6EDF3` for the main lines, `#8B949E` for supporting parts, `#F5B82E` for the one amber detail. The app swaps them for the theme's colors, and draws the amber in the main tone on a disabled control and on an amber surface.
+- A path is filled, or stroked 2 units wide. Line ends and joins are read from the file as they are set.
+- Draw order is back to front as the paths stand in the file.

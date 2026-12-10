@@ -517,9 +517,8 @@ public partial class MainWindow
             ScanFileInfo? chosenInfo = ScanFile.Peek(scanFilePath);
             if (chosenInfo is not null && IsThisScan(chosenInfo, root))
             {
-                // Its own save, the automatic one or one the user made: nothing can have changed, so the reward is an achievement.
-                Achievements.Current.Unlock(Achievement.MirrorMirror);
-                await Dialog.Card(this, AchievementName(Achievement.MirrorMirror), AchievementCard(Achievement.MirrorMirror, MirrorBadgeText(DisplayName(root.FullPath))), Strings.Get("Dialog_CompareSelfMessage"));
+                // Its own save, the automatic one or one the user made: nothing can have changed, so there is nothing to compare.
+                await Dialog.Info(this, Strings.Get("Dialog_CompareScan"), Strings.Get("Dialog_CompareSelfMessage"));
                 return;
             }
             if (chosenInfo is not null && !Comparable(chosenInfo.Method, currentSignature))

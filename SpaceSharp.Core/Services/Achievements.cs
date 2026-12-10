@@ -8,8 +8,6 @@ namespace SpaceSharp.Services;
 /// <summary>The achievements, all worth +0 XP. The order is the order the list shows them in.</summary>
 public enum Achievement
 {
-    /// <summary>Compared a scan with its own save.</summary>
-    MirrorMirror,
     /// <summary>A file-table scan of a whole drive in under five seconds.</summary>
     Speedrun,
     /// <summary>Walked a whole NTFS drive folder by folder when the file table was available.</summary>
@@ -58,6 +56,8 @@ public enum Achievement
     Housekeeper,
     /// <summary>Saved a palette of one's own.</summary>
     Painter,
+    /// <summary>Switched the icons from the app's own set back to Lucide.</summary>
+    OldFlame,
     /// <summary>Unlocked every other achievement.</summary>
     Collector
 }

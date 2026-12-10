@@ -20,7 +20,7 @@ namespace SpaceSharp;
 public partial class MainWindow
 {
     private MenuItem _menuDuplicatesIn = null!;
-    private MenuItem _menuCompare = null!, _menuStopCompare = null!, _menuOpen = null!, _menuReveal = null!, _menuProperties = null!, _menuShowInTree = null!, _menuFocus = null!, _menuCopy = null!, _menuCopyName = null!, _menuFilterType = null!, _menuSelectFolder = null!, _menuSelectType = null!, _menuCopies = null!, _menuChangedHere = null!, _menuLeaveOut = null!, _menuRescan = null!, _menuExport = null!, _menuMore = null!, _menuBasket = null!, _menuDelete = null!, _menuDeleteForever = null!, _menuNote = null!;
+    private MenuItem _menuCompare = null!, _menuStopCompare = null!, _menuOpen = null!, _menuReveal = null!, _menuProperties = null!, _menuShowInTree = null!, _menuFocus = null!, _menuCopy = null!, _menuCopyName = null!, _menuFilterType = null!, _menuSelectFolder = null!, _menuSelectType = null!, _menuCopies = null!, _menuChangedHere = null!, _menuLeaveOut = null!, _menuRescan = null!, _menuExport = null!, _menuReport = null!, _menuMore = null!, _menuBasket = null!, _menuDelete = null!, _menuDeleteForever = null!, _menuNote = null!;
 
     /// <summary>The right-click menu's width cap: the header's facts wrap inside it, and every row fits with its shortcut.</summary>
     private const double MenuWidth = 400;
@@ -29,7 +29,7 @@ public partial class MainWindow
     private TextBlock _menuInspectHint = null!;
     private DockPanel _menuShareRow = null!;
     // The scan actions once more, for a menu that would otherwise hold nothing but More: they then stand in the menu itself.
-    private MenuItem _flatRescan = null!, _flatSave = null!, _flatOpen = null!, _flatCompare = null!, _flatStopCompare = null!, _flatExport = null!;
+    private MenuItem _flatRescan = null!, _flatSave = null!, _flatOpen = null!, _flatCompare = null!, _flatStopCompare = null!, _flatExport = null!, _flatReport = null!;
     private TextBlock _menuTitle = null!, _menuFacts = null!, _menuShareLeft = null!, _menuShareRight = null!;
     private Controls.Icon _menuKindIcon = null!;
     private Grid _menuShareBar = null!;
@@ -204,6 +204,7 @@ public partial class MainWindow
         _menuCompare = MenuRow("Main_CompareWithASaved", null, () => CompareWithAsync().Detach(), "Sync");
         _menuStopCompare = MenuRow("Main_StopComparing", null, StopComparing);
         _menuExport = MenuRow("Menu_Export", null, () => OpenExportAsync(ExportHome()).Detach(), "Export");
+        _menuReport = MenuRow("Menu_Report", null, () => OpenReportAsync().Detach(), "File");
         _menuDeleteForever = MenuRow("Main_DeletePermanently", null, () => DeletePermanentlyAsync(Treemap.SelectedNodes.ToList()).Detach(), "Delete", "Danger");
         _menuDeleteForever.Classes.Add("danger");
         ToolTip.SetTip(_menuDeleteForever, Strings.Get("Main_DeletePermanentlyTip"));
@@ -218,6 +219,7 @@ public partial class MainWindow
         _menuMore.Items.Add(_menuStopCompare);
         _menuMore.Items.Add(new Separator());
         _menuMore.Items.Add(_menuExport);
+        _menuMore.Items.Add(_menuReport);
         _menuMore.Items.Add(new Separator());
         _menuMore.Items.Add(_menuDeleteForever);
     }
@@ -232,7 +234,8 @@ public partial class MainWindow
         _flatCompare = MenuRow("Main_CompareWithASaved", null, () => CompareWithAsync().Detach(), "Sync");
         _flatStopCompare = MenuRow("Main_StopComparing", null, StopComparing);
         _flatExport = MenuRow("Menu_Export", null, () => OpenExportAsync(ExportHome()).Detach(), "Export");
-        return new[] { _flatRescan, _flatSave, _flatOpen, _flatCompare, _flatStopCompare, _flatExport };
+        _flatReport = MenuRow("Menu_Report", null, () => OpenReportAsync().Detach(), "File");
+        return new[] { _flatRescan, _flatSave, _flatOpen, _flatCompare, _flatStopCompare, _flatExport, _flatReport };
     }
 
     /// <summary>Shows the rows that apply to the current selection, names the ones that take the item's folder or type, and fills the header.</summary>
@@ -293,6 +296,7 @@ public partial class MainWindow
         _menuCompare.IsEnabled = _root is not null && !scanning;
         _menuStopCompare.IsVisible = HasBaseline;
         _menuExport.IsEnabled = _root is not null;
+        _menuReport.IsEnabled = _root is not null && !scanning;
         bool deletable = Treemap.SelectedNodes.Any(selected => selected.IsReal && selected.Parent is not null);
         _menuBasket.IsVisible = _menuDelete.IsVisible = _menuDeleteForever.IsVisible = deletable;
         _menuDelete.IsEnabled = _menuDeleteForever.IsEnabled = deletable && !scanning;
@@ -304,11 +308,12 @@ public partial class MainWindow
             _menuDuplicatesIn, _menuChangedHere, _menuLeaveOut, _menuDelete
         }.Any(item => item.IsVisible);
         _menuMore.IsVisible = !onlyMore;
-        _flatRescan.IsVisible = _flatSave.IsVisible = _flatOpen.IsVisible = _flatCompare.IsVisible = _flatExport.IsVisible = onlyMore;
+        _flatRescan.IsVisible = _flatSave.IsVisible = _flatOpen.IsVisible = _flatCompare.IsVisible = _flatExport.IsVisible = _flatReport.IsVisible = onlyMore;
         _flatStopCompare.IsVisible = onlyMore && HasBaseline;
         _flatRescan.IsEnabled = _menuRescan.IsEnabled;
         _flatCompare.IsEnabled = _menuCompare.IsEnabled;
         _flatExport.IsEnabled = _menuExport.IsEnabled;
+        _flatReport.IsEnabled = _menuReport.IsEnabled;
 
         if (Treemap.ContextMenu is { } menu)
         {

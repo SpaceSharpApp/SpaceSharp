@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="gray-1" fill="#8B949E" stroke="none" d="M8.6 8h6.8a0.6 0.6 0 0 1 0.6 0.6v3.8a0.6 0.6 0 0 1-0.6 0.6h-6.8a0.6 0.6 0 0 1-0.6-0.6v-3.8a0.6 0.6 0 0 1 0.6-0.6z"/>
+  <path id="gray-2" fill="#8B949E" stroke="none" d="M7.25 5.75a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0-1.5 0z"/>
+  <path id="gray-3" fill="#8B949E" stroke="none" d="M15.25 5.75a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0-1.5 0z"/>
+  <path id="main-4" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6.5 3h11.0a1.5 1.5 0 0 1 1.5 1.5v15.0a1.5 1.5 0 0 1-1.5 1.5h-11.0a1.5 1.5 0 0 1-1.5-1.5v-15.0a1.5 1.5 0 0 1 1.5-1.5z"/>
+  <path id="amber-5" fill="#F5B82E" stroke="none" d="M7.75 16.5h1.5V20h-1.5z"/>
+  <path id="amber-6" fill="#F5B82E" stroke="none" d="M10.25 16.5h1.5V20h-1.5z"/>
+  <path id="amber-7" fill="#F5B82E" stroke="none" d="M12.75 16.5h1.5V20h-1.5z"/>
+  <path id="amber-8" fill="#F5B82E" stroke="none" d="M15.25 16.5h1.5V20h-1.5z"/>
+</svg>

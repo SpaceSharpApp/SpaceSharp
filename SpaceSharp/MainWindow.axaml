@@ -18,8 +18,8 @@
     <!-- ============================================================ top bar -->
     <Border x:Name="TopBar" DockPanel.Dock="Top" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,0,1" Padding="10,8" SizeChanged="TopBar_SizeChanged">
       <DockPanel>
-        <!-- when the two groups do not fit side by side, FitToolbar drops the labels, then the view buttons' text, then the palette's name;
-             Color by and Palette show with the map only -->
+        <!-- when the two groups do not fit side by side, FitToolbar drops the labels, then the view buttons' text, then the palette's name,
+             then the zoom buttons, then the Scan folder button's text; Color by and Palette show with the map only -->
         <StackPanel x:Name="ToolbarRight" DockPanel.Dock="Right" Orientation="Horizontal">
           <TextBlock x:Name="ColorLabel" Classes="dim" VerticalAlignment="Center" Margin="0,0,8,0" />
           <ComboBox x:Name="ColorCombo" Classes="flat" Width="130" SelectionChanged="ColorMode_Changed" />
@@ -47,7 +47,7 @@
           <Button x:Name="InsightsButton" Classes="tool" Margin="0,0,2,0" Padding="10,0" Click="InsightsView_Click" />
           <Button x:Name="StatisticsButton" Classes="tool" Margin="0,0,2,0" Padding="10,0" Click="StatisticsView_Click" />
           <Button x:Name="ChangesButton" Classes="tool" Margin="0,0,6,0" Padding="10,0" Click="ChangesView_Click" />
-          <Border Classes="divider" />
+          <Border x:Name="ZoomDivider" Classes="divider" />
           <Button x:Name="ZoomOutButton" Classes="tool" Margin="0,0,6,0" Click="ZoomOut_Click"><controls:Icon Glyph="{StaticResource Icon.ZoomOut}" Width="15" Height="15" /></Button>
           <TextBlock x:Name="ZoomLabel" Width="64" TextAlignment="Center" VerticalAlignment="Center" Classes="dim" Text="—" Margin="0,0,6,0" />
           <Button x:Name="ZoomInButton" Classes="tool" Margin="0,0,6,0" Click="ZoomIn_Click"><controls:Icon Glyph="{StaticResource Icon.ZoomIn}" Width="15" Height="15" /></Button>
@@ -131,14 +131,16 @@
       <!-- start screen: pick a drive, or pick up where you left off -->
       <Grid x:Name="EmptyHint">
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-          <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Center" MaxWidth="900" Margin="40,32">
+          <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Center" MaxWidth="980" Margin="40,32">
             <!-- the header: the mark, the title and hint, the totals of the scanned drives on the right -->
-            <DockPanel Margin="4,0">
+            <!-- no side margin: the totals end where the panel under them ends -->
+            <DockPanel>
               <StackPanel x:Name="EmptyTotalsPanel" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="24,0,0,0">
                 <TextBlock x:Name="EmptyTotalsUsed" FontSize="18" FontWeight="SemiBold" TextAlignment="Right" />
                 <TextBlock x:Name="EmptyTotals" Classes="dim" FontSize="12.5" TextAlignment="Right" Margin="0,2,0,0" />
               </StackPanel>
-              <Image DockPanel.Dock="Left" Source="avares://SpaceSharp/Assets/SpaceSharp-256.png" Width="52" Height="52" Margin="0,0,16,0" VerticalAlignment="Center" />
+              <!-- the picture has 7 px of clear space around the mark at this size; the negative margin puts the mark itself on the panel's edge -->
+              <Image DockPanel.Dock="Left" Source="avares://SpaceSharp/Assets/SpaceSharp-256.png" Width="52" Height="52" Margin="-7,0,12,0" VerticalAlignment="Center" />
               <StackPanel VerticalAlignment="Center">
                 <TextBlock x:Name="EmptyTitle" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <TextBlock x:Name="EmptyText" Classes="dim" FontSize="13.5" Margin="0,4,0,0" TextWrapping="Wrap" />
@@ -196,25 +198,23 @@
         </Border>
       </Canvas>
 
-      <!-- the achievement toast: bottom right of the map for seven seconds; a click opens the Achievements window; filled by ShowNextToast -->
-      <Border x:Name="AchievementToast" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,18" Width="340"
-              Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="10" ClipToBounds="True"
+      <!-- the achievement toast: bottom right of the map for seven seconds, drawn as an entry of the Achievements window's journal; a click opens that window; filled by ShowNextToast -->
+      <Border x:Name="AchievementToast" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,18" Width="360"
+              Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" CornerRadius="8" Padding="16,14"
               BoxShadow="0 6 24 0 #80000000" Cursor="Hand">
-        <StackPanel>
-          <!-- the banner rounds its top corners itself: the frame's clip is rectangular -->
-          <Border Background="{DynamicResource Accent}" Padding="14,6" CornerRadius="9,9,0,0">
-            <TextBlock x:Name="ToastKicker" FontSize="11" FontWeight="Bold" LetterSpacing="1.2" Foreground="{DynamicResource AccentText}" TextTrimming="CharacterEllipsis" />
-          </Border>
-          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="14,10,14,12">
-            <Border Width="40" Height="40" CornerRadius="8" BorderThickness="2" BorderBrush="{DynamicResource Accent}" VerticalAlignment="Center">
-              <controls:Icon x:Name="ToastIcon" Width="20" Height="20" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
-            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-              <TextBlock x:Name="ToastName" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
-              <TextBlock x:Name="ToastHint" Classes="dim" FontSize="12" LineHeight="16" Margin="0,2,0,0" TextWrapping="Wrap" />
-            </StackPanel>
+        <Grid ColumnDefinitions="18,*" ColumnSpacing="12">
+          <!-- the journal's marker on its line -->
+          <Grid RowDefinitions="Auto,*">
+            <Border Width="12" Height="12" CornerRadius="3" Margin="0,3,0,0" HorizontalAlignment="Center" Background="{DynamicResource Accent}" />
+            <Border Grid.Row="1" Width="2" Margin="0,4,0,0" HorizontalAlignment="Center" Background="{DynamicResource Stroke}" />
           </Grid>
-        </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock x:Name="ToastWhen" Classes="dim" FontSize="12" TextWrapping="Wrap" />
+            <TextBlock x:Name="ToastName" FontSize="15" FontWeight="SemiBold" Margin="0,3,0,0" TextWrapping="Wrap" />
+            <TextBlock x:Name="ToastHint" Classes="dim" FontSize="12.5" LineHeight="17" Margin="0,2,0,0" TextWrapping="Wrap" />
+            <TextBlock x:Name="ToastLink" FontSize="12.5" FontWeight="SemiBold" Margin="0,9,0,0" Foreground="{DynamicResource Link}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Grid>
       </Border>
 
       <!-- the filter drawer (the default filter layout): a sheet over the right of the map -->

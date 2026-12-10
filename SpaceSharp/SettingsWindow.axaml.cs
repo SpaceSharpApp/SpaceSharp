@@ -316,6 +316,18 @@ public partial class SettingsWindow : Window
                 _main?.ApplySettings();
             }));
 
+        string[] iconSets = { FacetIcons.SetName, FacetIcons.LucideName };
+        Row(Strings.Get("Settings_Icons"), Strings.Get("Settings_Icons_Desc"),
+            Combo(iconSets, FacetIcons.IsChosen(_settings.IconSet) ? 0 : 1, index =>
+            {
+                _settings.IconSet = iconSets[index];
+                IconSet.Refresh();
+                if (!FacetIcons.IsChosen(_settings.IconSet))
+                {
+                    Achievements.Current.Unlock(Achievement.OldFlame);
+                }
+            }));
+
         Row(Strings.Get("Settings_LookDark"), Strings.Get("Settings_LookDark_Desc"), LookCombo(dark: true));
         Row(Strings.Get("Settings_LookLight"), Strings.Get("Settings_LookLight_Desc"), LookCombo(dark: false));
         Row(Strings.Get("Settings_DialogDim"), Strings.Get("Settings_DialogDim_Desc"),

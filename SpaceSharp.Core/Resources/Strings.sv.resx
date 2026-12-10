@@ -1321,8 +1321,6 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Låst. Hur du får den är hemligt tills du har den.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>Alla prestationer upplåsta</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>Det var alla. Appen har inget mer att dela ut, så från och med nu visar den bara din disk. Nåja, en sak: Inställningar › Utseende har nu ett Guld-tema.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Spegel, spegel</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Frågade enheten vad som ändrats sedan den själv. Enheten, som är en enhet, sa ingenting.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Speedrun</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>En hel enhet läst från filtabellen på under fem sekunder.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>Den långa vägen</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys och swapfile.sys är virtuellt minne. Deras storlek anges under Sys
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Installera igen</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>Version {0} är installerad</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>Uppdatera till {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Enhetsrapport (PDF) …</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Enhetsrapport</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>En PDF om {0}, gjord för att skrivas ut eller skickas vidare. Den är alltid skriven på engelska.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Karta och största objekt</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>Filtyper</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Filernas ålder</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>Största filer</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>Vad som kan rensas</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Ändringar sedan den jämförda skanningen</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Anteckningar</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Mörk framsida</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Papper</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>Spara PDF …</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>Skriver rapporten …</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Rapporten sparades i {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Öppna rapporten när den har sparats</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{0} av {1} valda</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Ikoner</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>SpaceSharps egna ikoner, eller Lucide-ikonerna som appen använde tidigare.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Gammal låga</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Bytte tillbaka till de gamla ikonerna. De hade inte förändrats.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Just nu</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Öppna journalen</value></data>
 </root>

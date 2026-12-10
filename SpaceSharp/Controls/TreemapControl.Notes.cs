@@ -51,11 +51,30 @@ public partial class TreemapControl
 
     /// <summary>How much of a noted folder's title bar the mark takes before the name: none when the folder has no note or its bar
     /// is too narrow, in which case the mark goes in the corner of the box like a file's.</summary>
-    /// <param name="node">The folder.</param>
+    /// <param name="item">The folder's box. A box that shows a chain of folders counts as noted when any folder in the chain is.</param>
     /// <param name="barWidth">The title bar's width.</param>
     /// <returns>The room in pixels, the mark and the gap after it.</returns>
-    private double NoteMarkRoom(FsNode node, double barWidth) =>
-        barWidth >= NoteMarkMinHeader && _noted.ContainsKey(node) ? NoteMarkHeaderSize + 5 : 0;
+    private double NoteMarkRoom(TreemapItem item, double barWidth) =>
+        barWidth >= NoteMarkMinHeader && IsNoted(item) ? NoteMarkHeaderSize + 5 : 0;
+
+    /// <summary>Whether a box carries a note: on its own folder, or on a folder merged into the chain its title bar names.</summary>
+    /// <param name="item">The box.</param>
+    /// <returns>True when the folder or one of the chain's folders above it has a note.</returns>
+    private bool IsNoted(TreemapItem item)
+    {
+        for (FsNode? folder = item.Node; folder is not null; folder = folder.Parent)
+        {
+            if (_noted.ContainsKey(folder))
+            {
+                return true;
+            }
+            if (item.ChainTop is null || ReferenceEquals(folder, item.ChainTop))
+            {
+                break;
+            }
+        }
+        return false;
+    }
 
     /// <summary>Draws a note icon in the tag's color on every noted item that is on screen and large enough: before the name in a
     /// folder's title bar, and in the top corner at the start of the line on a file, the corner the basket's tag does not use.</summary>
@@ -75,7 +94,7 @@ public partial class TreemapControl
                 continue;
             }
 
-            if (item.HasHeader && NoteMarkRoom(node, box.Width) > 0)
+            if (item.HasHeader && NoteMarkRoom(item, box.Width) > 0)
             {
                 // A title bar cut off at the left edge keeps its mark at the visible edge, with its name.
                 double size = NoteMarkHeaderSize;

@@ -55,7 +55,7 @@ The map is a snapshot, so before anything is sent each selected file is checked 
 SpaceSharp.Core/                  the half that knows nothing about a window or an OS (plain net11.0)
 ├── Models/FsNode.cs              the file and folder tree
 ├── Layout/                       Squarify.cs, Grouping.cs, LayoutRect.cs (a Rect with no UI framework behind it)
-├── Services/                     saved scans (ScanFile), compare (ScanCompare), the table export (TableExport), the filter (FileFilter), insights (DriveInsights, ExtraInsights), statistics (Statistics), the tree table (FolderTree), inspect (InspectSummary), duplicates (DuplicateFinder), empty folders, achievements, the supporter key, the color vision adjustment (ColorVision), the pretend PC (MockSystem)
+├── Services/                     saved scans (ScanFile), compare (ScanCompare), the table export (TableExport), the drive report (DriveReportBuilder gathers it, DriveReportLayout lays it out as rectangles and text, ReportPage holds the result), the filter (FileFilter), insights (DriveInsights, ExtraInsights), statistics (Statistics), the tree table (FolderTree), inspect (InspectSummary), duplicates (DuplicateFinder), empty folders, achievements, the supporter key, the color vision adjustment (ColorVision), the pretend PC (MockSystem)
 ├── Scanning/                     FolderWalker (the System.IO scan every platform has), LiveTree (the tree so far, for the live map), IPlatformFiles (what it asks the OS)
 ├── Util/                         strings, languages, sizes, name patterns, command line, app info, settings, the looks
 └── Resources/                    Strings*.resx (UI text: English, Norwegian bokmål and sixteen machine-made translations), FileTypes.txt, Supporters.txt
@@ -93,6 +93,10 @@ SpaceSharp/                       the app (Avalonia, Skia), references SpaceShar
 ├── MainWindow.Switcher.cs        the side panel's list of saved scans while a scan is open
 ├── MainWindow.Tabs.cs            several scans open at once: a tab's stored state, switching, the strip under the toolbar
 ├── ExportWindow.cs               the Export window: the options strip, the preview table, Copy and Save
+├── MainWindow.Report.cs          the drive report's source in the open scan
+├── ReportWindow.cs               the Drive report window: the pages to include, paper, Save
+├── ReportWindow.Pages.cs         the strip of small pages in it, each a sketch with a check box
+├── Services/ReportPdf.cs         writes a laid-out report as a PDF with Skia; ReportFonts measures and draws its text, ReportFontFiles opens the bundled fonts
 ├── MainWindow.Tooltip.cs         the hover tooltip on the map
 ├── MainWindow.Minimap.cs         the minimap card and the edge markers shown while the map is zoomed in
 ├── SettingsWindow*.cs            the seven pages (axaml.cs), the row and picker builders (Controls), sliders and color choices (Editors), the sample map (Preview)
@@ -114,6 +118,7 @@ SpaceSharp.Tests/                 xUnit tests for Core and the window-free parts
 tools/screenshots.ps1             the README's pictures (docs/shot-*.png); screenshots_docs.ps1 the docs site's (into the folder given with -Out)
 tools/make-mobile-shots.py        docs/m/*.webp (not committed), the screenshots at 1800 px for the website's phone gallery
 tools/make-icons.py               Themes/Icons.axaml from Lucide
+tools/make-facet-icons.py         Core's FacetIcons.Data.cs from the SVG icons in .github/branding/icons
 tools/layout-audit.ps1            the layout audit in every language
 tools/vsix.py                     vscode/spacesharp.vsix from the files in vscode/
 vscode/                           the Visual Studio Code extension: package.json, extension.js, and the packed spacesharp.vsix the app embeds
@@ -137,7 +142,7 @@ Until 2.3.0 the Windows app was a separate WPF project; git history has it. Next
 
 **Add a setting.** A property with a default in `SpaceSharp.Core/Util/AppSettings.cs` (and in `ResetToDefaults`), a row in the page's builder in `SettingsWindow.axaml.cs` (the pages are General, Behavior, Appearance, Accessibility, Treemap, Map and Scanning), its effect in `MainWindow.ApplySettings()` or `ApplyLook()` if it changes the map, and a row in `pages/Settings-Reference.md` in SpaceSharp-Docs. A setting that would make one PC's screenshots differ from another's also goes in `MockSystem.UseNeutralSettings`. Map settings also show in the Settings preview, which runs through the same `ApplyLook`. Setting the property is enough to keep it: the app saves the settings on a timer and at exit.
 
-**Add or change an icon.** The icons are Lucide, as path geometry in `SpaceSharp/Themes/Icons.axaml`, which `tools/make-icons.py` generates: add a line to its `ICONS` table (app name, Lucide name) or a path to `CUSTOM`, run it, then use `{StaticResource Icon.Name}` on a `ToolButton`'s `Tag` or a `controls:Icon`'s `Glyph` in XAML, or `Icons.Get("Name")` / `Icons.Make("Name", size, "TextDim")` in code. `Controls/Icon.cs` draws any of them at any size with the stroke scaled along.
+**Add or change an icon.** There are two sets, and an icon has to be in both. The app's own set is the SVG files in `.github/branding/icons`, one per icon on a 24 x 24 artboard in three colors (`#E6EDF3` main, `#8B949E` quiet, `#F5B82E` accent), each path filled or stroked 2 units wide; `tools/make-facet-icons.py` writes them into `SpaceSharp.Core/Util/FacetIcons.Data.cs`, and it reads files saved by Illustrator as they are. `Controls/Icon.cs` draws an icon from that set whenever the set is on and has the name (`Controls/IconSet.cs` matches the glyph to its drawing), so call sites do not change. The other set is Lucide, as path geometry in `SpaceSharp/Themes/Icons.axaml`, which `tools/make-icons.py` generates: add a line to its `ICONS` table (app name, Lucide name) or a path to `CUSTOM`, run it, then use `{StaticResource Icon.Name}` on a `ToolButton`'s `Tag` or a `controls:Icon`'s `Glyph` in XAML, or `Icons.Get("Name")` / `Icons.Make("Name", size, "TextDim")` in code. `Controls/Icon.cs` draws any of them at any size with the stroke scaled along.
 
 **Add a shortcut.** One line in the table in `MainWindow.ShortcutFor` (the first line that matches wins, so a shortcut with modifiers goes above the bare key it shares), the list in `ShortcutsWindow.cs`, and the table in `pages/Keyboard-Shortcuts.md` in SpaceSharp-Docs.
 

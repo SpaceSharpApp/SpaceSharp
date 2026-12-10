@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:c2pa="http://c2pa.org/manifest" viewBox="0 0 24 24"><metadata><?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 6.0.0"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmpMM:DocumentID="xmp.did:cb9f5498-bb58-4572-8043-8c369e6bfb9b" xmpMM:InstanceID="xmp.iid:cb9f5498-bb58-4572-8043-8c369e6bfb9b" dcterms:provenance="https://cai-manifests.adobe.com/manifests/urn-c2pa-16ec7453-e8ba-42c8-8a39-724d02b04060-adobe"> </rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="w"?></metadata>
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #f5b82e;
+      }
+
+      .st1 {
+        stroke: #e6edf3;
+      }
+
+      .st1, .st2 {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+
+      .st2 {
+        stroke: #8b949e;
+      }
+    </style>
+  </defs>
+  <path id="gray-1" class="st2" d="M15.5,9h4c.55,0,1,.45,1,1v4c0,.55-.45,1-1,1h-4"/>
+  <path id="gray-2" class="st2" d="M6,12h4.5"/>
+  <path id="main-3" class="st1" d="M4,7.5h9c.83,0,1.5.67,1.5,1.5v6c0,.83-.67,1.5-1.5,1.5H4c-.83,0-1.5-.67-1.5-1.5v-6C2.5,8.17,3.17,7.5,4,7.5Z"/>
+  <path id="amber-4" class="st0" d="M16.75,10.38h1.5v1.24h-1.5V10.38Z"/>
+  <path id="amber-5" class="st0" d="M16.75,12.38h1.5v1.24h-1.5V12.38Z"/>
+</svg>

@@ -1321,8 +1321,6 @@ pagefile.sys і swapfile.sys — це віртуальна пам'ять. Їхн
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Закрито. Як його отримати, залишиться секретом, доки ви його не отримаєте.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>Усі досягнення відкрито</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>Це були всі. Застосунку більше нічого роздавати, тож відтепер він просто показуватиме ваш диск. Ну, одне все ж є: у Налаштування › Вигляд з'явилася тема Золото.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Дзеркальце, дзеркальце</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Запитали в диска, що змінилося від нього самого. Диск, як і належить диску, промовчав.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Спідран</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>Цілий диск прочитано з таблиці файлів швидше ніж за п'ять секунд.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>Довгий шлях</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys і swapfile.sys — це віртуальна пам'ять. Їхн
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Установити знову</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>Встановлено версію {0}</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>Оновити до {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Звіт про диск (PDF)…</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Звіт про диск</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>PDF про {0}, який можна роздрукувати або передати далі. Він завжди написаний англійською.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Карта й найбільші елементи</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>Типи файлів</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Вік файлів</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>Найбільші файли</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>Що можна очистити</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Зміни з часу порівнюваного сканування</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Нотатки</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Темна обкладинка</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Папір</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>Зберегти PDF…</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>Запис звіту…</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Звіт збережено в {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Відкрити звіт після збереження</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>Вибрано {0} з {1}</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Значки</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>Власні значки SpaceSharp або значки Lucide, які застосунок використовував раніше.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Старе кохання</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Повернулися до старих значків. Вони не змінилися.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Щойно</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Відкрити журнал</value></data>
 </root>

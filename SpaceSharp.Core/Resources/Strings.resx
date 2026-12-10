@@ -1322,8 +1322,6 @@ pagefile.sys and swapfile.sys are virtual memory. Their size is set under System
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Locked. How you earn it stays a secret until you do.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>All achievements unlocked</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>That was all of them. The app has nothing left to hand out, so from here on it will just show you your disk. Well, one thing: Settings › Appearance now has a Gold theme.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Mirror, Mirror</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Asked the drive what changed since itself. The drive, being a drive, said nothing.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Speedrun</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>A whole drive read from the file table in under five seconds.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>The Long Way Round</value></data>
@@ -1636,4 +1634,27 @@ pagefile.sys and swapfile.sys are virtual memory. Their size is set under System
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Install again</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>Version {0} is installed</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>Update to {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Drive report (PDF)…</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Drive report</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>A PDF about {0}, made to be printed or passed on. It is always written in English.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Map and largest items</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>File types</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Age of the files</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>Largest files</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>What could be cleared</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Changes since the compared scan</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Dark cover page</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Paper</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>Save PDF…</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>Writing the report…</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Report saved to {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Open the report when it is saved</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{0} of {1} chosen</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Icons</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>SpaceSharp's own icons, or the Lucide icons the app used before.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Old Flame</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Went back to the old icons. They had not changed.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Just now</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Open the journal</value></data>
 </root>

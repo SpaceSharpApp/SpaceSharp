@@ -1321,8 +1321,6 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="Ach_HiddenHint" xml:space="preserve"><value>未解除。取り方は、取るまで秘密です。</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>すべての実績を解除</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>これで全部です。アプリにはもう配るものがないので、これからはただディスクを見せるだけです。いや、ひとつだけ: 設定 › 外観にゴールドテーマが加わりました。</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>鏡よ鏡</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>ドライブに「自分自身から何が変わった？」と尋ねました。ドライブはドライブなので、何も答えませんでした。</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>スピードラン</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>ドライブ全体をファイルテーブルから五秒未満で読み取りました。</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>遠回り</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys と swapfile.sys は仮想メモリです。サイズは「シス�
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>もう一度インストール</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>バージョン {0} がインストールされています</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>{0} に更新</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>ドライブレポート (PDF)…</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>ドライブレポート</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>{0} についての PDF です。印刷したり人に渡したりするためのもので、常に英語で書かれます。</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>マップと最大の項目</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>ファイルの種類</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>ファイルの古さ</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>最大のファイル</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>消去できるもの</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>比較したスキャン以降の変更</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>暗い表紙ページ</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>用紙</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>PDF を保存…</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>レポートを書き出しています…</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>レポートを {0} に保存しました</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>保存後にレポートを開く</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{1} 件中 {0} 件を選択</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>アイコン</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>SpaceSharp 独自のアイコン、またはこれまで使っていた Lucide のアイコン。</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>昔の恋</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>昔のアイコンに戻しました。何も変わっていませんでした。</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>たった今</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>記録を開く</value></data>
 </root>

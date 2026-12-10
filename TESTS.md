@@ -30,9 +30,10 @@ A few helpers are shared. `TestTree` builds folders and files in memory and sums
 | Deleting | `BasketTests`, `SystemProtectionTests` |
 | Notes | `NoteBookTests` |
 | Export | `TableExportTests`, `SizeFormatterTests` |
+| The drive report | `DriveReportTextTests`, `DriveReportBuilderTests`, `DriveReportLayoutTests`, `ReportPdfTests` |
 | Colors and palettes | `PaletteTests`, `PaletteDraftTests`, `PaletteRecipeTests`, `ColorTextTests`, `ColorVisionTests` |
 | Languages | `StringsTests`, `LocalizationTests`, `KeyboardLayoutsTests` |
-| The app around it | `CommandLineTests`, `AppSettingsTests`, `RetiredSettingsTests`, `UiLooksTests`, `AuditPlanTests`, `VsCodeLocatorTests`, `VsCodeExtensionsTests`, `FileSpreadTests`, `AchievementsTests`, `AchievementMapTests`, `SupporterKeyTests`, `WhatsNewTests`, `MockSystemTests`, `FailuresTests` |
+| The app around it | `FacetIconsTests`, `CommandLineTests`, `AppSettingsTests`, `RetiredSettingsTests`, `UiLooksTests`, `AuditPlanTests`, `VsCodeLocatorTests`, `VsCodeExtensionsTests`, `FileSpreadTests`, `AchievementsTests`, `AchievementMapTests`, `SupporterKeyTests`, `WhatsNewTests`, `MockSystemTests`, `FailuresTests` |
 | This document | `TestsDocumentTests` |
 
 ## AchievementMapTests
@@ -47,7 +48,7 @@ The map the locked achievements are drawn as in the Achievements window (`Achiev
 - `ARepeatedAchievementIsDrawnOnce`: An achievement passed twice gets one box.
 - `TheMoreFramesShareARowTheFewerBoxesSitSideBySide`: A frame alone in its row has up to three boxes side by side, one of two frames has two, one of three has one, so a name always has room.
 - `NoRowOfBoxesIsWiderThanItsFrameAllowsAndNoneIsEmpty`: No row of boxes holds more than its frame allows, and none is empty.
-- `BoxesRunHeaviestFirstThenInDeclaredOrder`: The six about two scans come out as Spring Cleaning, Breathing Room, Nothing Happened, Archaeologist, Plot Twist, Mirror Mirror, three to a row: heaviest first, ties in the order they are declared.
+- `BoxesRunHeaviestFirstThenInDeclaredOrder`: The five about two scans come out as Spring Cleaning, Breathing Room, Nothing Happened, Archaeologist, Plot Twist, three in the first row and two in the second: heaviest first, ties in the order they are declared.
 - `AGroupWithNothingLockedHasNoFrameAndTheOthersGetItsRoom`: A group with nothing locked has no frame; the one group left in the last row gets the row to itself and three boxes across.
 - `WithNothingLockedThereIsNoMap`: With nothing locked there are no rows at all.
 
@@ -231,6 +232,58 @@ The Insights figures (`DriveInsights` in Core): bytes by type and by month, what
 - `DriftOnASmallDriveNeedsHalfAGigabyte`: On a small drive the limit is 500 MB, since one percent would be too little to mean anything.
 - `DriftIsUnknownWithoutTheNumbers`: An old scan file without free space, or a drive that is not there, gives no drift.
 
+## DriveReportBuilderTests
+
+What a drive report says (`DriveReportBuilder` in Core): the title, the opening sentences and every section's facts, taken from a scan.
+
+- `ADriveRootIsALetterAndAColon`: "C:\" and "d:" are drives; a folder, a network share and an empty path are not.
+- `ADriveIsCalledByItsLabelAndLetter`: A drive is "Local Disk (C:)" with its label, and "Drive C:" without one.
+- `AFolderIsCalledByItsOwnNameAndSaysWhatItHolds`: A folder scan is a folder report named after the folder, its headline says what it holds, and the drive's size is left out.
+- `TheHeadlineSaysHowFullTheDriveIs`: A drive with 1600 of 4096 MB in use is "39% full".
+- `TheLeadGivesTheTotalsWhereMostOfItIsAndWhatCouldGo`: The sentences under the headline give used and free, name the folder holding more than half, and say how much is usually safe to clear.
+- `TheFiguresCountFilesFoldersTheLargestFileAndExtensions`: The four figures are the files, the folders, the largest file's size and the number of extensions.
+- `FreeSpaceIsNotPartOfWhatTheScanHolds`: The free-space box is not counted in the bytes, the items or the map.
+- `ItemsAreLargestFirstWithTheirShare`: The items under the root come largest first, each with its bytes, share and file count.
+- `ItemsBeyondTheEighthAreFoldedIntoOneLine`: Ten items give eight lines and "2 smaller items" with their sum.
+- `TheLargestFilesComeWithTheirFolderBelowTheRoot`: The largest files are listed with the folder they are in, equal sizes by name, and a file in the root has no folder.
+- `TheLargestFilesAreCappedAndSkipEmptyFiles`: Twenty files give the fifteen largest, and an empty file is never one of them.
+- `TheMapOpensTheFolderInsideAWrapper`: A folder that only wraps another shows the inner folder's contents as its boxes.
+- `TheMapFoldsTheSmallItemsIntoOneBox`: Items under 1.2% of the scan become one "5 more" box.
+- `OnlyWhatIsSafeToClearIsCounted`: Windows.old counts toward the clearable total and comes first; the page file is listed as managed by Windows and is not counted.
+- `WithoutAComparedScanThereAreNoChanges`: A scan that is not compared has no changes section.
+- `ChangesComeFromTheComparedScan`: A file that grew by 100 MB is the one change listed, and the fourth figure becomes the change since the older scan.
+- `NotesComeWithTheItemsSizeAndAShortPath`: A note carries its tag, the path below the root and the item's size; a note on something the scan lacks keeps its full path and has no size.
+- `NotesBeyondTheCapAreCountedNotListed`: Twenty-three notes give twenty lines and three left out.
+- `DatesAreInTheReadersTimeZone`: The scan time is written in the given time zone, and "MFT" reads as "file table".
+- `TypesExtensionsAndAgesAddUpToTheScan`: The types and the seven age classes each add up to the whole scan, and the extensions come largest first.
+
+## DriveReportLayoutTests
+
+The drive report's pages (`DriveReportLayout` in Core), checked on the rectangles and text lines it produces, with every character counted as half the font size wide.
+
+- `TheCoverIsAnExtraFirstPageOnTheBrandsDarkGround`: The cover adds one page in front, filled with Graphite, that says "DRIVE REPORT" and has no page number.
+- `EveryPageHasThePapersSize`: Every page is 595.28 x 841.89 points on A4 and 612 x 792 on Letter.
+- `ContentPagesAreNumberedOutOfTheirCount`: Each content page says "Page n of N".
+- `NothingOnAContentPageIsOutsideTheMargins`: With sixty files and thirty notes, no text and no box crosses a margin on any page.
+- `ASectionThatIsLeftOutHasNoHeading`: With every section the seven headings are there; with none the report is one page with the answer alone.
+- `ASectionWithNothingToSayIsSkipped`: Without a compared scan and without notes, those two headings are not drawn.
+- `ATableThatRunsOverContinuesUnderItsHeadOnTheNextPage`: Sixty files are all listed, and the table's head is repeated on each page it reaches.
+- `ANameTooLongForItsColumnKeepsBothEnds`: A 400-character file name is shortened with one ellipsis and keeps its start and its end.
+- `ALongNoteWrapsAndKeepsEveryWord`: A note of sixty words wraps onto several lines with every word in order.
+- `TheMapNamesAnOpenedFolderAndWhatIsInside`: The map writes the opened folder's name in its title strip and names a box inside it.
+- `AFolderReportSaysSoAndHasNoDriveGauge`: A folder report is titled "Folder report" and has no used and free line.
+
+## DriveReportTextTests
+
+The drive report's numbers and dates (`DriveReportText` in Core), which are English whatever language the app is in.
+
+- `SizeKeepsFewerDecimalsAsTheNumberGrows`: Two decimals below 10, one below 100, none above, and whole bytes below 1 KB.
+- `SizeHasADecimalPointOnAPcThatWritesACommaElsewhere`: Under a French culture a size still has a decimal point and a count still has commas.
+- `SignedWritesAPlusOrATrueMinus`: A change is "+2 KB" or "−2 KB", and no change is "0 B".
+- `PercentIsAWholeNumberAndASliverIsNotZero`: A share rounds to a whole percentage, under half a percent reads "<1%", and nothing is above 100%.
+- `CountedUsesTheSingularForOne`: "1 file", "1,200 files" and "0 files".
+- `DatesAreWrittenOutInEnglishOnThe24HourClock`: "8 December 2026", "8 Dec 2026" and "8 December 2026, 17:05".
+
 ## DuplicateFinderTests
 
 Finding files with identical contents, against real temporary files (`DuplicateFinder` in Core).
@@ -284,6 +337,16 @@ The extra Insights rows (`ExtraInsights` in Core): games, media, developer folde
 - `SmallAndEmptyCountsTinyFilesSlackAndNearEmptyFolders`: Files under 4 KB, empty files, wasted cluster space, empty folders and folders holding a single file are each counted, on a tree small enough to add up by hand.
 - `DeepAndLongFindsTheDeepestFolderAndThePathsOverTheLimit`: The deepest folder is found, and the paths over 260 characters are counted and listed longest first.
 - `APathIsLongFromTwoHundredSixtyOneCharacters`: A path of exactly 260 characters is not long and one of 261 is.
+
+## FacetIconsTests
+
+The app's own icon set as data (`FacetIcons` in Core, written by `tools/make-facet-icons.py`): what the set holds and that every path is one the icon control can read.
+
+- `TheSetHasEveryIconTheAppAsksFor`: The set has 66 icons, and a sample of the names the app uses (Folder, ScanFolder, File, Drive, DriveNvme, Treemap, Tree, Statistics, Settings, Close) are all there.
+- `AnUnknownNameHasNoIcon`: A name the set does not have gives no icon, and names are matched exactly: "folder" is not "Folder".
+- `EveryPathIsPlainPathData`: Every path of every icon starts with a move and holds only path commands, digits, dots, minus signs and spaces, the form the tool writes and the control parses.
+- `EveryIconHasItsMainTone`: Every icon has at least one path in the main tone, so none can vanish where the quiet and accent tones are not drawn apart.
+- `OnlyLucideTurnsTheOwnSetOff`: Of the values the IconSet setting can hold, only "Lucide" (in any letter case) picks the Lucide icons; "SpaceSharp", nothing, an empty value and anything unknown all pick the own set.
 
 ## FailuresTests
 
@@ -587,7 +650,7 @@ The pretend PC behind `--mock` (`MockSystem` in Core), used for screenshots and 
 - `TwoDrivesHaveNoSavedScan`: D: and G: have no saved scan, so the scan switcher's "Not scanned yet" list is never empty on the pretend PC.
 - `TheDrivesAreTheMockupsFive`: There are five drives starting with C:, each with less used than its size.
 - `RecentScansAreNewestFirstWithADriveAndAFolder`: The recent scans are newest first, start with a drive and include a folder.
-- `TheMockAchievementsShowAFewUnlocksAndNoneOfTheRareOnes`: Four achievements show as unlocked, and not Collector or Mirror Mirror.
+- `TheMockAchievementsShowAFewUnlocksAndNoneOfTheRareOnes`: Four achievements show as unlocked, and not Collector or Whale.
 - `UnlockingInTheMockStoreLeavesTheRealFileAlone`: Unlocking on the pretend PC raises the toast and does not touch the real achievements file.
 - `ThePretendPcHasNoSettingsOfItsOwner`: Text size, reading font, motion, contrast, color vision and the supporter key are reset, so screenshots do not show the developer's own settings.
 
@@ -667,6 +730,14 @@ Spotting a folder that contains copies of itself over and over, and shortening a
 - `CompactKeepsBothEndsUnderTheLimit`: A long path is shortened to the limit by dropping folders from the middle, keeping the start and the last name.
 - `CompactLeavesAPathThatFitsAlone`: A path at or under the limit is returned unchanged.
 - `CompactCutsTheEndWhenThereAreTooFewFoldersToDropAny`: A long path of only a few very long names is cut at the end, to exactly the limit.
+
+## ReportPdfTests
+
+The drive report as a file (`ReportPdf` and `ReportFonts` in the app), with system fonts standing in for the bundled ones.
+
+- `AReportIsWrittenAsAPdfAndTheStreamIsLeftOpen`: A small report with its cover is written as a PDF that starts with "%PDF-" and ends with "%%EOF", and the stream stays open.
+- `TextTwiceAsLargeIsTwiceAsWide`: A line measured at 20 points is twice as wide as at 10, and an empty text has no width.
+- `TextInAScriptTheFontLacksStillHasAWidth`: Japanese text set in the wordmark's typeface, which lacks it, still takes up room.
 
 ## RetiredSettingsTests
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:c2pa="http://c2pa.org/manifest" viewBox="0 0 24 24"><metadata><?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="XMP Core 6.0.0"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmpMM:DocumentID="xmp.did:cb9f5498-bb58-4572-8043-8c369e6bfb9b" xmpMM:InstanceID="xmp.iid:cb9f5498-bb58-4572-8043-8c369e6bfb9b" dcterms:provenance="https://cai-manifests.adobe.com/manifests/urn-c2pa-5a884e88-5a54-44e5-9280-6abd32564268-adobe"> </rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="w"?></metadata>
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #f5b82e;
+      }
+
+      .st1 {
+        fill: #8b949e;
+      }
+
+      .st2 {
+        fill: none;
+        stroke: #e6edf3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <path id="gray-1" class="st1" d="M6.12,14v-4c0-.28.23-.5.5-.5h1.5c.28,0,.5.22.5.5v4c0,.28-.22.5-.5.5h-1.5C6.35,14.5,6.12,14.28,6.12,14Z"/>
+  <path id="gray-2" class="st1" d="M9.62,14v-4c0-.28.23-.5.51-.5h1.5c.27,0,.5.22.5.5v4c0,.28-.23.5-.5.5h-1.5C9.85,14.5,9.62,14.28,9.62,14Z"/>
+  <path id="gray-3" class="st1" d="M13.12,14v-4c0-.28.23-.5.51-.5h1.5c.27,0,.5.22.5.5v4c0,.28-.23.5-.5.5h-1.5C13.35,14.5,13.12,14.28,13.12,14Z"/>
+  <path id="main-4" class="st2" d="M2.38,15.5v-2c.82,0,1.5-.67,1.5-1.5s-.68-1.5-1.5-1.5v-2c0-.83.67-1.5,1.5-1.5h13c.82,0,1.5.67,1.5,1.5v7c0,.83-.68,1.5-1.5,1.5H3.88C3.05,17,2.38,16.33,2.38,15.5Z"/>
+  <path id="amber-5" class="st0" d="M19.38,15.5v-2h2.25v2H19.38Z"/>
+  <path id="amber-6" class="st0" d="M19.38,13v-2h2.25v2H19.38Z"/>
+  <path id="amber-7" class="st0" d="M19.38,10.5v-2h2.25v2H19.38Z"/>
+</svg>

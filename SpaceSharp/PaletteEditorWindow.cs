@@ -351,12 +351,6 @@ public sealed class PaletteEditorWindow : Window
     private (Slider, TextBlock) RecipeSlider(StackPanel column, string label, double min, double max, Action<double> set, IBrush? track = null, double valueWidth = 48)
     {
         var slider = new Slider { Minimum = min, Maximum = max, SmallChange = 1, LargeChange = (max - min) / 12, VerticalAlignment = VerticalAlignment.Center };
-        if (track is not null)
-        {
-            slider.Classes.Add("hue");
-            slider.Resources["SliderTrackFill"] = track;
-            slider.Resources["SliderTrackValueFill"] = Brushes.Transparent;
-        }
         slider.ValueChanged += (_, _) =>
         {
             if (_updating)
@@ -371,9 +365,39 @@ public sealed class PaletteEditorWindow : Window
         var row = new DockPanel();
         DockPanel.SetDock(valueText, Dock.Right);
         row.Children.Add(valueText);
-        row.Children.Add(slider);
+        row.Children.Add(track is null ? slider : OverTrack(slider, track));
         column.Children.Add(LabeledRow(label, row));
         return (slider, valueText);
+    }
+
+    /// <summary>The theme's resources for a slider's track, at rest, under the pointer, pressed and disabled, on both sides of the thumb.</summary>
+    private static readonly string[] SliderTrackResources =
+    {
+        "SliderTrackFill", "SliderTrackFillPointerOver", "SliderTrackFillPressed", "SliderTrackFillDisabled",
+        "SliderTrackValueFill", "SliderTrackValueFillPointerOver", "SliderTrackValueFillPressed", "SliderTrackValueFillDisabled"
+    };
+
+    /// <summary>Gives a slider a track of its own: one bar painted across the slider's whole width, with the slider's own track made
+    /// clear on top of it. Painting the slider's track itself does not work for a gradient: the part before the thumb is filled
+    /// with the accent color and the part after it gets the whole gradient squeezed into what is left.</summary>
+    /// <param name="slider">The slider.</param>
+    /// <param name="track">The brush for the bar, such as the hue ring.</param>
+    /// <returns>The bar with the slider over it, to place where the slider would go.</returns>
+    private static Panel OverTrack(Slider slider, IBrush track)
+    {
+        // Clear in every state, so nothing covers the bar when the pointer is over the slider or it is pressed.
+        foreach (string key in SliderTrackResources)
+        {
+            slider.Resources[key] = Brushes.Transparent;
+        }
+        slider.Background = Brushes.Transparent;
+        slider.Foreground = Brushes.Transparent;
+
+        var bar = new Border { Height = 4, CornerRadius = new CornerRadius(2), Background = track, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
+        var both = new Panel { VerticalAlignment = VerticalAlignment.Center };
+        both.Children.Add(bar);
+        both.Children.Add(slider);
+        return both;
     }
 
     /// <summary>The hue slider's track: the color wheel unrolled.</summary>
@@ -643,11 +667,6 @@ public sealed class PaletteEditorWindow : Window
     private (Slider, TextBlock) SelectedSlider(StackPanel panel, string label, int max, IBrush? track = null)
     {
         var slider = new Slider { Minimum = 0, Maximum = max, SmallChange = 1, LargeChange = max / 12, VerticalAlignment = VerticalAlignment.Center };
-        if (track is not null)
-        {
-            slider.Resources["SliderTrackFill"] = track;
-            slider.Resources["SliderTrackValueFill"] = Brushes.Transparent;
-        }
         slider.ValueChanged += (_, _) =>
         {
             if (_updating)
@@ -660,7 +679,7 @@ public sealed class PaletteEditorWindow : Window
         var row = new DockPanel();
         DockPanel.SetDock(valueText, Dock.Right);
         row.Children.Add(valueText);
-        row.Children.Add(slider);
+        row.Children.Add(track is null ? slider : OverTrack(slider, track));
         panel.Children.Add(LabeledRow(label, row));
         return (slider, valueText);
     }

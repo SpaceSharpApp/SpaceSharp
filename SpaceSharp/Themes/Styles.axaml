@@ -224,6 +224,16 @@
   <Style Selector="ComboBox.flat">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
+    <!-- the theme's own padding is 5 above and 7 below, which sets the choice a pixel higher than the label beside it and than the
+         palette's name; even padding centers it, and 10 at the start is the palette button's -->
+    <Setter Property="Padding" Value="10,0,0,0" />
+  </Style>
+  <!-- the chevron of Color by is the theme's and the chevron of Palette is built in code (BuildPaletteButtonFace): both are this
+       glyph at this size in the dim text color, so the two choosers read as a pair -->
+  <Style Selector="ComboBox.flat /template/ PathIcon#DropDownGlyph">
+    <Setter Property="Width" Value="10" />
+    <Setter Property="Height" Value="10" />
+    <Setter Property="Foreground" Value="{DynamicResource TextDim}" />
   </Style>
   <Style Selector="ComboBox.flat:pointerover /template/ Border#Background">
     <Setter Property="Background" Value="{DynamicResource Control}" />

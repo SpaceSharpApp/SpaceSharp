@@ -2,6 +2,40 @@
 
 What changed in each SpaceSharp release from 2.9 on, newest first. Releases 2.0.0 through 2.8.0 are in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md); the 1.x releases are on the [releases page](https://github.com/SpaceSharpApp/SpaceSharp/releases). A section marked unreleased is what the next version will say; the marker comes off when it ships, since the release script and the in-app What's new read the `## version` heading.
 
+## 3.2.0
+
+### Drive report
+
+A scan can now be saved as a report: a PDF about the drive that reads well on paper and can be passed on to someone who was not at the PC. Right-click › More › **Drive report (PDF)…** asks what to include and writes the file. Its window shows the report as a strip of small pages, the cover first, each a sketch of what that page holds with a check box on its corner; a page that is left out fades, and the line at the bottom counts how many are chosen. The report opens with one sentence, how full the drive is, and a few more on where most of it sits and what could be cleared, over the drive's fill as a bar and four figures. Under that is the map, with the large folders opened one level, and the largest items as a table. The pages after it are the sections you ticked: file types and extensions, the files by age, the largest files with their folders, what is usually safe to clear with the drive before and after, what changed since the compared scan, and your notes. A dark cover page in the brand's look can go first; it is on by default and one tick away from off, since it takes ink. The paper is A4 or Letter, and the choices are remembered. Ctrl+P opens the window from anywhere, and the finished report opens in the PC's PDF viewer unless that is unticked.
+
+The report is white with near-black text whatever theme the app is in, the map is drawn in Earth, the light theme's default palette, and amber is a fill and never text, so it prints as it looks. It is always written in English, so a report sent to someone else reads the same on their PC. A folder scan gets a folder report: the same pages without the drive's fill. The file is small and sharp at any zoom, since the pages are vectors with the fonts embedded, and its text can be selected and searched. A name in a script the report's fonts lack, Japanese or Cyrillic for instance, is set in a system font that has it.
+
+### Look and feel
+
+The window suits smaller screens better. On a screen with no room for the default 1920 x 1080 window, a 1080p screen or most laptops, it used to open shrunk to a 16:9 rectangle that nearly filled the screen and left a strip of desktop on each side; it now opens maximized, and restoring it gives a window over most of the screen. The toolbar gives way in two more steps before anything is cut off: a narrow window first loses the zoom buttons, which the mouse wheel and the plus and minus keys stand in for, and then the words on Scan folder. Color by and Palette in the toolbar are drawn as a pair, with the same chevron and their text on one line; the first had the theme's larger chevron and sat a pixel high. On the start screen the heading and the totals line up with the edges of the panel under them, the last scan's line of facts no longer breaks in the middle of "59.56 GB free", and its buttons move under the text when the window is too narrow to hold them beside it.
+
+The title bar is redesigned. The main window's is in the toolbar's color, so the two read as the window's head: the logo and the SpaceSharp wordmark, the folder the map shows, the version at the far end, and Minimize, Maximize and Close as small rounded squares. Every other window has a quieter bar in its own color: the logo and the title centered on the window, fainter while the window is behind another.
+
+The main window remembers where it stood: its size, its position and whether it was maximized are kept when the app closes and put back when it opens. A position on a screen that has since been unplugged is not used, so the window is never out of sight.
+
+The toast that announces an achievement is redrawn as an entry from the Achievements window's journal: the amber marker on its line, "Just now" with how many are unlocked so far, the name, what earned it, and a link to open the journal. When several unlock at once, the count goes up with each toast.
+
+### Its own icons
+
+SpaceSharp has its own icon set now, 66 icons drawn for the app in three flat tones: the text color for the main lines, a quieter version of it for the supporting parts, and one amber detail. A folder has an amber back behind a white front, a document an amber folded corner, a drive an amber light. The amber is left out in two places only: on a disabled control, and on an amber surface such as the active toolbar button, where it would not show. The set is on from the start; Settings › Appearance › Icons switches back to the Lucide icons the app used before, and the change shows at once without a restart. Scan folder is a folder with a lens now instead of an open folder. There is a new achievement for going back to the old icons, Old Flame. Mirror, Mirror is gone: it was earned by comparing a scan with its own save, which hardly anyone reaches now that scans open from the Scans panel. Picking a scan's own save to compare with still gets a plain note that there is nothing to compare.
+
+### Under the hood
+
+The drive report is gathered and laid out in Core (`DriveReportBuilder`, `DriveReportLayout`) as a list of rectangles and lines of text, which the tests check without a drawing surface. The app only replays that list into a PDF with Skia, which Avalonia already brings, so the report added no package.
+
+### Fixed
+
+The Hue slider in the palette editor shows the whole color wheel along its track. The part before the thumb was painted amber, and the wheel was squeezed into the part after it, so the colors under the thumb were not the hue it stood on.
+
+In the Achievements window, a long name such as "Encyclopedia" is no longer broken in the middle of the word when its box is narrow; a box is always at least as wide as its name's longest word. With nothing unlocked yet, the window is a single column, the count over the map, where it used to be mostly an empty left half.
+
+On the map, a note on a folder that shares its title bar with its only subfolder ("Game One › content") no longer has its mark drawn over the first letter of the name; the name moves over for the mark as it does on any other folder.
+
 ## 3.1.0
 
 ### Runs as administrator

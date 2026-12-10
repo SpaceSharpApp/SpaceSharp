@@ -23,28 +23,54 @@ public partial class MainWindow
 {
     private int _dimDepth;
 
-    /// <summary>Shrinks the window to the screen's working area when the default size is taller or wider than the screen, keeping its 16:9
-    /// shape and keeping it centered.</summary>
+    /// <summary>The room kept between a window that is not maximized and the edges of the screen's working area.</summary>
+    private const double ScreenGap = 32;
+    /// <summary>The part of the working area the window takes when it is restored from the maximized state it opened in.</summary>
+    private const double RestoredShare = 0.86;
+
+    /// <summary>Makes the window suit the screen it opens on. A screen with room for the default size keeps it. On a smaller one, a
+    /// 1080p screen or a laptop for instance, the default would be a window almost as large as the screen with a strip of desktop
+    /// around it, so the window opens maximized; restored, it takes most of the working area, centered. A posed screenshot or a
+    /// layout audit is never maximized: it shrinks to the screen in its 16:9 shape, as it always did.</summary>
     private void FitToScreen()
     {
         if (WindowState != WindowState.Normal || Screens.ScreenFromWindow(this) is not { } screen)
         {
             return;
         }
-        double maxWidth = screen.WorkingArea.Width / RenderScaling - 32;
-        double maxHeight = screen.WorkingArea.Height / RenderScaling - 32;
-        double scale = Math.Min(1, Math.Min(maxWidth / Bounds.Width, maxHeight / Bounds.Height));
-        double width = Math.Max(MinWidth, Math.Round(Bounds.Width * scale));
-        double height = Math.Max(MinHeight, Math.Round(Bounds.Height * scale));
-        if (Math.Abs(width - Bounds.Width) < 1 && Math.Abs(height - Bounds.Height) < 1)
+
+        double workWidth = screen.WorkingArea.Width / RenderScaling;
+        double workHeight = screen.WorkingArea.Height / RenderScaling;
+        if (Bounds.Width <= workWidth - ScreenGap && Bounds.Height <= workHeight - ScreenGap)
         {
             return;
         }
+
+        bool posed = App.Args.Scene is not null || App.Args.Audit is not null;
+        double width;
+        double height;
+        if (posed)
+        {
+            double scale = Math.Min(1, Math.Min((workWidth - ScreenGap) / Bounds.Width, (workHeight - ScreenGap) / Bounds.Height));
+            width = Math.Max(MinWidth, Math.Round(Bounds.Width * scale));
+            height = Math.Max(MinHeight, Math.Round(Bounds.Height * scale));
+        }
+        else
+        {
+            width = Math.Max(MinWidth, Math.Round(Math.Min(Bounds.Width, workWidth * RestoredShare)));
+            height = Math.Max(MinHeight, Math.Round(Math.Min(Bounds.Height, workHeight * RestoredShare)));
+        }
+
         Width = width;
         Height = height;
         Position = new PixelPoint(
             screen.WorkingArea.X + (int)((screen.WorkingArea.Width - width * RenderScaling) / 2),
             screen.WorkingArea.Y + (int)((screen.WorkingArea.Height - height * RenderScaling) / 2));
+        if (!posed)
+        {
+            // The size above is what the window returns to; it opens filling the screen.
+            WindowState = WindowState.Maximized;
+        }
     }
 
     /// <summary>Dims the window while a dialog is open over it; nested calls are counted.</summary>

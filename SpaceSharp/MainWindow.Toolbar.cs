@@ -28,7 +28,11 @@ public partial class MainWindow
 
     private void TopBar_SizeChanged(object? sender, SizeChangedEventArgs e) => FitToolbar();
 
-    /// <summary>Makes the toolbar's two groups fit side by side: drops the labels, then the view buttons' text, then the palette's name.</summary>
+    /// <summary>The tightest fit the toolbar has.</summary>
+    private const int LastToolbarStage = 5;
+
+    /// <summary>Makes the toolbar's two groups fit side by side: drops the labels, then the view buttons' text, then the palette's name,
+    /// then the zoom buttons, then the Scan folder button's text, so nothing is cut off down to the window's smallest width.</summary>
     private void FitToolbar()
     {
         double width = TopBar.Bounds.Width - TopBar.Padding.Left - TopBar.Padding.Right;
@@ -36,7 +40,7 @@ public partial class MainWindow
         {
             return;
         }
-        for (int stage = 0; stage <= 3; stage++)
+        for (int stage = 0; stage <= LastToolbarStage; stage++)
         {
             ApplyToolbarStage(stage);
             ToolbarLeft.Measure(Size.Infinity);
@@ -48,8 +52,9 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>Puts the toolbar in one of its four fits.</summary>
-    /// <param name="stage">0 shows everything; 1 drops the "Color by" and "Palette" labels; 2 also reduces the view buttons to icons; 3 also hides the palette's name.
+    /// <summary>Puts the toolbar in one of its six fits.</summary>
+    /// <param name="stage">0 shows everything; 1 drops the "Color by" and "Palette" labels; 2 also reduces the view buttons to icons; 3 also hides the palette's name;
+    /// 4 also hides the zoom buttons, which the mouse wheel and the plus and minus keys stand in for; 5 also reduces Scan folder to its icon.
     /// On any view but the map, Color by and Palette are hidden at every stage.</param>
     private void ApplyToolbarStage(int stage)
     {
@@ -72,6 +77,13 @@ public partial class MainWindow
             _paletteName.IsVisible = stage < 3;
         }
         PaletteButton.Width = stage < 3 ? 250 : 150;
+
+        ZoomDivider.IsVisible = ZoomOutButton.IsVisible = ZoomLabel.IsVisible = ZoomInButton.IsVisible = stage < 4;
+
+        bool showScanText = stage < 5;
+        ScanFolderButton.Content = showScanText ? Icons.WithText("ScanFolder", Strings.Get("Main_ScanFolder")) : Icons.Make("ScanFolder", 15);
+        // Without its text the button says what it does in a tooltip.
+        ToolTip.SetTip(ScanFolderButton, showScanText ? null : Strings.Get("Main_ScanFolder"));
     }
 
     // ------------------------------------------------------------------ toolbar
@@ -266,6 +278,7 @@ public partial class MainWindow
             Key.W when control => () => CloseTab(_tab),
             Key.F when control => () => FocusFilter(),
             Key.D when control && !typing => () => OpenDuplicatesAsync().Detach(),
+            Key.P when control && !typing => () => OpenReportAsync().Detach(),
             Key.A when control && !typing => () => SelectMatches_Click(null, new RoutedEventArgs()),
             Key.OemComma when control => () => Settings_Click(null, new RoutedEventArgs()),
             Key.F1 => () => About_Click(null, new RoutedEventArgs()),

@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Generates SpaceSharp.Core/Util/FacetIcons.Data.cs from the SVG files in .github/branding/icons.
+
+Each SVG is one icon on a 24 x 24 artboard, drawn in three colors: #E6EDF3 (the main tone), #8B949E (the quiet tone) and
+#F5B82E (the accent). A path is either filled or stroked 2 units wide. Files saved by Illustrator (colors in a style block)
+and files with the color on each path are both read. Run it after adding or changing an icon:
+
+    python tools/make-facet-icons.py
+"""
+import pathlib
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SOURCE = ROOT / '.github' / 'branding' / 'icons'
+TARGET = ROOT / 'SpaceSharp.Core' / 'Util' / 'FacetIcons.Data.cs'
+TONES = {'#e6edf3': 'Main', '#8b949e': 'Quiet', '#f5b82e': 'Accent'}
+ENDS = {'round': 'Round', 'square': 'Square', 'butt': 'Flat'}
+CORNERS = {'round': 'Round', 'miter': 'Sharp', 'bevel': 'Cut'}
+ARGUMENTS = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'S': 4, 'Q': 4, 'T': 2, 'A': 7, 'Z': 0}
+TOKEN = re.compile(r'[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?')
+
+
+def number(text):
+    """A number as short as it can be written without changing it."""
+    value = f'{float(text):.4f}'.rstrip('0').rstrip('.')
+    return '0' if value in ('', '-0') else value
+
+
+def normalized(data):
+    """Path data with one command per group and a space between every value, which every path reader agrees on."""
+    tokens = TOKEN.findall(data)
+    out = []
+    index = 0
+    command = None
+    while index < len(tokens):
+        token = tokens[index]
+        if token.isalpha():
+            command = token
+            index += 1
+            if command.upper() == 'Z':
+                out.append('Z')
+                continue
+        elif command is None:
+            raise ValueError('path data does not start with a command')
+        elif command.upper() == 'M':
+            command = 'L' if command == 'M' else 'l'   # more pairs after a move are lines
+        count = ARGUMENTS[command.upper()]
+        values = tokens[index:index + count]
+        if len(values) != count or any(value.isalpha() for value in values):
+            raise ValueError(f'{command} needs {count} numbers')
+        if command.upper() == 'A' and not all(flag in ('0', '1') for flag in values[3:5]):
+            raise ValueError('arc flags must be written apart')
+        out.append(command + ' '.join(number(value) for value in values))
+        index += count
+    return ' '.join(out)
+
+
+def styles(root):
+    """The properties each class sets in the file's style block."""
+    found = {}
+    for element in root.iter():
+        if element.tag.endswith('style') and element.text:
+            for names, body in re.findall(r'([^{}]+)\{([^{}]*)\}', element.text):
+                properties = dict((key.strip(), value.strip()) for key, value in re.findall(r'([\w-]+)\s*:\s*([^;]+);?', body))
+                for name in names.split(','):
+                    found.setdefault(name.strip().lstrip('.'), {}).update(properties)
+    return found
+
+
+def layers(path):
+    """The icon's paths in drawing order, as lines of C#."""
+    root = ET.fromstring(re.sub(r'<metadata>.*?</metadata>', '', path.read_text(encoding='utf-8'), flags=re.S))
+    classes = styles(root)
+    lines = []
+    for element in root.iter():
+        if not element.tag.endswith('path'):
+            continue
+        look = {}
+        for name in element.get('class', '').split():
+            look.update(classes.get(name, {}))
+        look.update((key, value) for key, value in element.attrib.items() if key not in ('id', 'class', 'd'))
+        fill = look.get('fill', '#000').lower()
+        stroke = look.get('stroke', 'none').lower()
+        if stroke != 'none':
+            if float(look.get('stroke-width', '1').replace('px', '')) != 2:
+                raise ValueError('strokes are 2 units wide')
+            tone, filled = TONES[stroke], False
+        else:
+            tone, filled = TONES[fill], True
+        parts = [f'IconTone.{tone}', 'true' if filled else 'false', f'"{normalized(element.get("d"))}"']
+        end = ENDS[look.get('stroke-linecap', 'butt')]
+        corner = CORNERS[look.get('stroke-linejoin', 'miter')]
+        if not filled and (end, corner) != ('Round', 'Round'):
+            parts += [f'IconEnd.{end}', f'IconCorner.{corner}']
+        lines.append(f'new({", ".join(parts)})')
+    if not lines:
+        raise ValueError('no paths')
+    return lines
+
+
+def main():
+    entries = []
+    for path in sorted(SOURCE.glob('*.svg'), key=lambda item: item.stem.lower()):
+        try:
+            body = ',\n            '.join(layers(path))
+        except (ValueError, KeyError) as problem:
+            sys.exit(f'{path.name}: {problem}')
+        entries.append(f'        ["{path.stem}"] =\n        [\n            {body}\n        ]')
+    text = ('// <auto-generated>\n// Written by tools/make-facet-icons.py from the SVG files in .github/branding/icons. Change an icon there and run the tool.\n'
+            '// </auto-generated>\n\nnamespace SpaceSharp.Util;\n\npublic static partial class FacetIcons\n{\n'
+            '    private static readonly Dictionary<string, IconLayer[]> Layers = new(StringComparer.Ordinal)\n    {\n'
+            + ',\n'.join(entries) + '\n    };\n}\n')
+    TARGET.write_text(text, encoding='utf-8', newline='\n')
+    print(f'{len(entries)} icons -> {TARGET.relative_to(ROOT)}')
+
+
+if __name__ == '__main__':
+    main()

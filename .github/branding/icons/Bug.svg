@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="gray-1" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 12.5L4 11"/>
+  <path id="gray-2" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 15.5H3.5"/>
+  <path id="gray-3" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 18.5l-2.5 2"/>
+  <path id="gray-4" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 12.5l3-1.5"/>
+  <path id="gray-5" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 15.5h3.5"/>
+  <path id="gray-6" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 18.5l2.5 2"/>
+  <path id="gray-7" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 5.25L8.5 3.25"/>
+  <path id="gray-8" fill="none" stroke="#8B949E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 5.25l1.5-2"/>
+  <path id="main-9" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 10.5h10V15a5 5 0 0 1-10 0z"/>
+  <path id="main-10" fill="none" stroke="#E6EDF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 10.5V20"/>
+  <path id="amber-11" fill="#F5B82E" stroke="none" d="M8.75 8.25a3.25 3.25 0 0 1 6.5 0z"/>
+</svg>

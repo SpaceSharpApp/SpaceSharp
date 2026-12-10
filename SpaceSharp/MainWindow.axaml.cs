@@ -61,6 +61,7 @@ public partial class MainWindow : Window
         _deleteBusy.Bind(BorderBrushProperty, this.GetResourceObservable("Stroke"));
         _deleteBusy.Stopped += (_, _) => _deleteStop?.Cancel();
         MapHost.Children.Add(_deleteBusy);
+        RestorePlacement();
         TitleBarTheme.Attach(this);
         BuildStatusRight();   // before Build and ApplyLook, which refresh it
         ChangesView.Attach(this);
@@ -99,7 +100,12 @@ public partial class MainWindow : Window
             }
         };
         KeyDown += OnKeyDown;
-        Closing += (_, _) => { _scanCts?.Cancel(); _settings.Save(); };
+        Closing += (_, _) =>
+        {
+            _scanCts?.Cancel();
+            KeepPlacement();
+            _settings.Save();
+        };
         UpdateNavigation();
 
         Opened += async (_, _) =>
@@ -187,7 +193,7 @@ public partial class MainWindow : Window
     /// <summary>The window title: the focused folder's path before the app name and version ("C: - SpaceSharp 2.10.0"), or the app alone without a map.</summary>
     private void UpdateTitle()
     {
-        string app = $"SpaceSharp {AppInfo.Version}";
+        string app = WindowBar.AppTitle;   // the title bar reads the folder back out of the title by this ending
         string? path = Treemap.FocusedFolder?.FullPath;
         if (!string.IsNullOrEmpty(path))
         {

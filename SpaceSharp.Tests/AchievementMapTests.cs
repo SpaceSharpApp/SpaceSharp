@@ -23,6 +23,7 @@ public class AchievementMapTests
     [InlineData(Achievement.Whale, AchievementGroup.Finds)]
     [InlineData(Achievement.Housekeeper, AchievementGroup.CleaningUp)]
     [InlineData(Achievement.Painter, AchievementGroup.AroundTheApp)]
+    [InlineData(Achievement.OldFlame, AchievementGroup.AroundTheApp)]
     [InlineData(Achievement.Collector, AchievementGroup.Last)]
     public void AnAchievementIsInTheGroupItIsAbout(Achievement achievement, AchievementGroup group)
     {
@@ -88,13 +89,13 @@ public class AchievementMapTests
     [Fact]
     public void BoxesRunHeaviestFirstThenInDeclaredOrder()
     {
-        // The six about two scans: Spring Cleaning is the one 5; then the three 4s in the order they are declared; then the 3; then the 2.
+        // The five about two scans: Spring Cleaning is the one 5; then the three 4s in the order they are declared; then the 3.
         AchievementMap.Frame frame = AchievementMap.Rows(All)[0][0];
 
         Assert.Equal(
-            new[] { Achievement.SpringCleaning, Achievement.BreathingRoom, Achievement.NothingHappened, Achievement.Archaeologist, Achievement.PlotTwist, Achievement.MirrorMirror },
+            new[] { Achievement.SpringCleaning, Achievement.BreathingRoom, Achievement.NothingHappened, Achievement.Archaeologist, Achievement.PlotTwist },
             frame.Rows.SelectMany(boxes => boxes));
-        Assert.Equal(new[] { 3, 3 }, frame.Rows.Select(boxes => boxes.Count));
+        Assert.Equal(new[] { 3, 2 }, frame.Rows.Select(boxes => boxes.Count));
     }
 
     [Fact]

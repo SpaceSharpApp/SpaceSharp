@@ -22,7 +22,7 @@ Bricolage Grotesque, in `SpaceSharp/Assets/Fonts/BricolageGrotesque-ExtraBold.tt
 
 ### Lucide icons
 
-The interface icons in `SpaceSharp/Themes/Icons.axaml` are from Lucide, https://lucide.dev, release 0.468.0, converted to path geometry by `tools/make-icons.py`. A few drawn in the same style (the SSD and USB stick pictures) are SpaceSharp's own.
+The interface icons in `SpaceSharp/Themes/Icons.axaml` are from Lucide, https://lucide.dev, release 0.468.0, converted to path geometry by `tools/make-icons.py`. A few drawn in the same style (the drive kinds, the lock, Files, Treemap, Statistics and Steady) are SpaceSharp's own. They are what Settings › Appearance › Icons calls Lucide; the app's default icons are its own set, drawn for it and kept as SVG files in `.github/branding/icons`.
 
 ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
 
@@ -30,7 +30,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 ### .NET, Avalonia and SkiaSharp
 
-The app is built on .NET 11, https://github.com/dotnet/runtime, MIT license, Copyright (c) .NET Foundation and Contributors. The interface is Avalonia UI, https://avaloniaui.net (NuGet packages `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`, all 12.2.1), MIT license, Copyright (c) AvaloniaUI OÜ and contributors. Avalonia draws through SkiaSharp (3.119, the version Avalonia brings with it), https://github.com/mono/SkiaSharp, MIT license, Copyright (c) Microsoft Corporation, which wraps Google's Skia graphics library (BSD 3-Clause license, Copyright (c) Google LLC). The portable and Setup builds carry the runtime inside them (self-contained); the Small build expects the .NET Runtime to be installed.
+The app is built on .NET 11, https://github.com/dotnet/runtime, MIT license, Copyright (c) .NET Foundation and Contributors. The interface is Avalonia UI, https://avaloniaui.net (NuGet packages `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`, all 12.2.1), MIT license, Copyright (c) AvaloniaUI OÜ and contributors. Avalonia draws through SkiaSharp (3.119, the version Avalonia brings with it), https://github.com/mono/SkiaSharp, MIT license, Copyright (c) Microsoft Corporation, which wraps Google's Skia graphics library (BSD 3-Clause license, Copyright (c) Google LLC). The drive report is written as a PDF with the same SkiaSharp, and embeds the parts of Inter and of the wordmark font that it uses, which their licenses below allow. The portable and Setup builds carry the runtime inside them (self-contained); the Small build expects the .NET Runtime to be installed.
 
 ### Inter
 

@@ -19,6 +19,10 @@ public sealed class AchievementsWindow : Window
 {
     /// <summary>The map's width; with the window's width this leaves the journal room for its lines.</summary>
     private const double MapWidth = 548;
+    /// <summary>The window's left and right margin, and the padding of the panel around the map.</summary>
+    private const double SidePadding = 24, PanelPadding = 16;
+    /// <summary>What a box takes beside its name: its padding on both sides, the lock and the gap after it.</summary>
+    private const double BoxChrome = 9 + 9 + 12 + 7;
 
     /// <summary>The text on a box, which is fixed with the box colors of the theme: light on the dark themes' boxes, dark on the light theme's.</summary>
     private readonly IBrush _boxInk = new SolidColorBrush(App.IsDark ? Color.Parse("#E6EDF3") : Color.Parse("#1F2328"));
@@ -55,16 +59,25 @@ public sealed class AchievementsWindow : Window
             : Strings.Get("Ach_AllFound");
         _peekText.Text = _restingHint;
 
-        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 24 };   // the panel is as wide as its map
-        columns.Children.Add(Journal(unlocked, all.Length));
-        Border stillOut = StillOut(locked);
-        Grid.SetColumn(stillOut, 1);
-        columns.Children.Add(stillOut);
-
         var closeButton = new Button { Content = Strings.Get("Main_Close"), Classes = { "primary" }, IsDefault = true, IsCancel = true, MinWidth = 88, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
         closeButton.Click += (_, _) => Close();
 
-        Content = new StackPanel { Margin = new Thickness(24, 20, 24, 16), Children = { columns, closeButton } };
+        StackPanel journal = Journal(unlocked, all.Length);
+        Border stillOut = StillOut(locked);
+        if (unlocked.Count == 0)
+        {
+            // With nothing unlocked there is no journal to show, so the window is one column as wide as the map: the count over the map.
+            Width = MapWidth + 2 * (PanelPadding + SidePadding) + 2;
+            journal.Margin = new Thickness(0, 0, 0, 16);
+            Content = new StackPanel { Margin = new Thickness(SidePadding, 20, SidePadding, 16), Children = { journal, stillOut, closeButton } };
+            return;
+        }
+
+        var columns = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 24 };   // the panel is as wide as its map
+        columns.Children.Add(journal);
+        Grid.SetColumn(stillOut, 1);
+        columns.Children.Add(stillOut);
+        Content = new StackPanel { Margin = new Thickness(SidePadding, 20, SidePadding, 16), Children = { columns, closeButton } };
     }
 
     /// <summary>The left column: the count, the intro line, and one dated entry per unlocked achievement.</summary>
@@ -174,7 +187,7 @@ public sealed class AchievementsWindow : Window
         Grid.SetColumn(words, 1);
         peek.Children.Add(words);
         panel.Children.Add(peek);
-        return new Border { Child = panel, Padding = new Thickness(16, 14), VerticalAlignment = VerticalAlignment.Top, Classes = { "start-panel" } };
+        return new Border { Child = panel, Padding = new Thickness(PanelPadding, 14), VerticalAlignment = VerticalAlignment.Top, Classes = { "start-panel" } };
     }
 
     /// <summary>The map: rows of frames in a dark well, as <see cref="AchievementMap.Rows"/> arranges them.</summary>
@@ -244,13 +257,23 @@ public sealed class AchievementsWindow : Window
         var row = new Grid { ColumnSpacing = 3 };
         for (int column = 0; column < achievements.Count; column++)
         {
-            row.ColumnDefinitions.Add(new ColumnDefinition(AchievementMap.Weight(achievements[column]), GridUnitType.Star));
+            // Never narrower than the name's longest word, so a name wraps between words and is not broken inside one.
+            row.ColumnDefinitions.Add(new ColumnDefinition(AchievementMap.Weight(achievements[column]), GridUnitType.Star)
+            {
+                MinWidth = LongestWordWidth(MainWindow.AchievementName(achievements[column])) + BoxChrome
+            });
             Button box = Box(achievements[column], fill);
             Grid.SetColumn(box, column);
             row.Children.Add(box);
         }
         return row;
     }
+
+    /// <summary>How wide the longest word of a name is as a box draws it.</summary>
+    /// <param name="name">An achievement's name.</param>
+    /// <returns>The width in pixels, with a little room so rounding never tips the word onto two lines.</returns>
+    private static double LongestWordWidth(string name) =>
+        Math.Ceiling(name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Max(word => Fit.TextWidth(word, FontSizes.Body, FontWeight.Medium))) + 6;
 
     /// <summary>The box of one locked achievement: a lock and its name on the group's color, with the map's sheen. It brightens under
     /// the pointer; a click shows its hint and turns it amber, a second click puts it back.</summary>
@@ -264,7 +287,8 @@ public sealed class AchievementsWindow : Window
         icon.VerticalAlignment = VerticalAlignment.Center;
         icon.Opacity = 0.75;
         content.Children.Add(icon);
-        var name = new TextBlock { Text = MainWindow.AchievementName(achievement), FontSize = FontSizes.Body, FontWeight = FontWeight.Medium, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+        // Wraps between words only: a word wider than the box runs into the box's padding instead of being broken in two.
+        var name = new TextBlock { Text = MainWindow.AchievementName(achievement), FontSize = FontSizes.Body, FontWeight = FontWeight.Medium, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.WrapWithOverflow };
         Grid.SetColumn(name, 1);
         content.Children.Add(name);
 

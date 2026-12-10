@@ -1321,8 +1321,6 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Bloqueada. Como se consegue fica em segredo até a ter.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>Todas as conquistas desbloqueadas</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>Foram todas. A app não tem mais nada para dar, por isso a partir de agora limita-se a mostrar-lhe o seu disco. Bem, uma coisa: Definições › Aspeto tem agora um tema Ouro.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Espelho, espelho meu</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Perguntou à unidade o que tinha mudado desde ela própria. A unidade, sendo uma unidade, não disse nada.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Speedrun</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>Uma unidade inteira lida da tabela de ficheiros em menos de cinco segundos.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>O caminho mais longo</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys e swapfile.sys são memória virtual. O tamanho deles é definido e
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Instalar de novo</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>A versão {0} está instalada</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>Atualizar para {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Relatório da unidade (PDF)…</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Relatório da unidade</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>Um PDF sobre {0}, feito para imprimir ou partilhar. É sempre escrito em inglês.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Mapa e maiores itens</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>Tipos de ficheiro</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Idade dos ficheiros</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>Maiores ficheiros</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>O que pode ser limpo</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Alterações desde a verificação comparada</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Notas</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Capa escura</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Papel</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>Salvar PDF…</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>A escrever o relatório…</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Relatório salvo em {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Abrir o relatório depois de salvar</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{0} de {1} escolhidas</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Ícones</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>Os ícones próprios do SpaceSharp ou os ícones Lucide que a aplicação usava antes.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Velha chama</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Voltou aos ícones antigos. Não tinham mudado.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Agora mesmo</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Abrir o diário</value></data>
 </root>

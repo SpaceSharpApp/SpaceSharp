@@ -338,7 +338,7 @@ public sealed partial class TreemapControl
 
             IBrush barText = dimmed ? DimText : _folderText ?? _scheme.LabelFor(barFill);
             // A noted folder's name starts after its note mark, which the overlay draws (TreemapControl.Notes).
-            double noteRoom = NoteMarkRoom(node, inner.Width);
+            double noteRoom = NoteMarkRoom(item, inner.Width);
             double headerTextLeft = headerLeft + 4 + noteRoom;
             double headerTextWidth = header.Width - 8 - noteRoom;
             if (headerTextWidth >= MinHeaderTextWidth)

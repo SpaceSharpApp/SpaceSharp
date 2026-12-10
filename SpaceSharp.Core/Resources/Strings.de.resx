@@ -1321,8 +1321,6 @@ pagefile.sys und swapfile.sys sind virtueller Arbeitsspeicher. Ihre Größe wird
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Gesperrt. Wie man ihn bekommt, bleibt geheim, bis man ihn hat.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>Alle Erfolge freigeschaltet</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>Das waren alle. Die App hat nichts mehr zu vergeben und zeigt Ihnen von jetzt an einfach nur Ihre Festplatte. Na gut, eines noch: Einstellungen › Darstellung hat jetzt ein Gold-Thema.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Spieglein, Spieglein</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Hat das Laufwerk gefragt, was sich seit ihm selbst geändert hat. Das Laufwerk, ein Laufwerk eben, sagte nichts.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Speedrun</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>Ein ganzes Laufwerk in unter fünf Sekunden aus der Dateitabelle gelesen.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>Der lange Weg</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys und swapfile.sys sind virtueller Arbeitsspeicher. Ihre Größe wird
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Erneut installieren</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>Version {0} ist installiert</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>Auf {0} aktualisieren</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Laufwerksbericht (PDF) …</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Laufwerksbericht</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>Ein PDF über {0}, zum Drucken oder Weitergeben. Es ist immer auf Englisch verfasst.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Karte und größte Elemente</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>Dateitypen</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Alter der Dateien</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>Größte Dateien</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>Was bereinigt werden kann</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Änderungen seit dem verglichenen Scan</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Notizen</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Dunkles Deckblatt</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Papier</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>PDF speichern …</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>Bericht wird geschrieben …</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Bericht gespeichert unter {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Bericht nach dem Speichern öffnen</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{0} von {1} gewählt</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Symbole</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>Die eigenen Symbole von SpaceSharp oder die Lucide-Symbole, die die App bisher verwendet hat.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Alte Liebe</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Zu den alten Symbolen zurückgekehrt. Sie hatten sich nicht verändert.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Gerade eben</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Journal öffnen</value></data>
 </root>

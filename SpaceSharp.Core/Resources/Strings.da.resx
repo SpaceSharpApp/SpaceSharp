@@ -1321,8 +1321,6 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Låst. Hvordan du får den, er hemmeligt, indtil du har den.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>Alle præstationer låst op</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>Det var dem alle. Appen har ikke mere at dele ud, så fra nu af viser den dig bare din disk. Nå ja, én ting: Indstillinger › Udseende har nu et Guld-tema.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Spejl, spejl</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Spurgte drevet, hvad der var ændret siden det selv. Drevet, som er et drev, sagde ingenting.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Speedrun</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>Et helt drev læst fra filtabellen på under fem sekunder.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>Den lange vej</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys og swapfile.sys er virtuel hukommelse. Deres størrelse indstilles 
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Installer igen</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>Version {0} er installeret</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>Opdater til {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Drevrapport (PDF) …</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Drevrapport</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>En PDF om {0}, lavet til at blive udskrevet eller sendt videre. Den er altid skrevet på engelsk.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Kort og største elementer</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>Filtyper</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Filernes alder</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>Største filer</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>Hvad der kan ryddes</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Ændringer siden den sammenlignede scanning</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Noter</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Mørk forside</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Papir</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>Gem PDF …</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>Skriver rapporten …</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Rapporten er gemt i {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Åbn rapporten, når den er gemt</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{0} af {1} valgt</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Ikoner</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>SpaceSharps egne ikoner eller de Lucide-ikoner, appen brugte før.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Gammel flamme</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Skiftede tilbage til de gamle ikoner. De havde ikke ændret sig.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Lige nu</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Åbn journalen</value></data>
 </root>

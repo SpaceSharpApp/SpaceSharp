@@ -37,6 +37,9 @@ public partial class MainWindow
         }
     }
 
+    /// <summary>The down chevron the theme draws on a ComboBox, so the palette button's is the same shape.</summary>
+    private static readonly Geometry ChooserChevron = Geometry.Parse("M1939 486L2029 576L1024 1581L19 576L109 486L1024 1401L1939 486Z");
+
     /// <summary>The toolbar button's content: a narrow color strip, the palette name and a chevron.</summary>
     /// <param name="currentScheme">The palette in use on the map; its folder colors fill the strip and its name is the label.</param>
     /// <returns>The panel to set as the button's content; also stores the name block in <c>_paletteName</c> so the toolbar can hide it when narrow.</returns>
@@ -44,9 +47,17 @@ public partial class MainWindow
     {
         var face = new DockPanel { VerticalAlignment = VerticalAlignment.Center };
 
-        Icon chevron = Icons.Make("ChevronDown", 12, "TextDim");
-        chevron.Margin = new Thickness(8, 1, 0, 0);
-        chevron.VerticalAlignment = VerticalAlignment.Center;
+        // The glyph, size and color of the Color by chooser's chevron (ComboBox.flat in Styles.axaml), so the two match.
+        var chevron = new PathIcon
+        {
+            Data = ChooserChevron,
+            Width = 10,
+            Height = 10,
+            Margin = new Thickness(8, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            UseLayoutRounding = false
+        };
+        chevron.Bind(TemplatedControl.ForegroundProperty, this.GetResourceObservable("TextDim"));
         DockPanel.SetDock(chevron, Dock.Right);
         face.Children.Add(chevron);
 

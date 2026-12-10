@@ -1,0 +1,19 @@
+<Project>
+
+  <!-- Settings every project in the solution shares. MSBuild imports this file into each project before the
+       project's own lines, so a project can still override any of them. What differs per project stays in
+       its .csproj: the output type, the version, the analyzers (off for the tests) and the packages. -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NeutralLanguage>en</NeutralLanguage>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <Product>SpaceSharp</Product>
+    <Authors>ClearanceClarence</Authors>
+    <Company>ClearanceClarence</Company>
+    <Copyright>© 2026 ClearanceClarence</Copyright>
+  </PropertyGroup>
+
+</Project>

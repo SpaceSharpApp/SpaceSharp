@@ -38,7 +38,7 @@ public partial class MainWindow
         });
         _toastTimer.Tick += (_, _) => DismissToast();
         AchievementToast.PointerPressed += (_, _) => OpenAchievementsFromToast();
-        ToastIcon.Glyph = Icons.Get("Trophy");
+        ToastLink.Text = Strings.Get("Ach_OpenJournal");
     }
 
     /// <summary>The localized name of an achievement.</summary>
@@ -58,10 +58,6 @@ public partial class MainWindow
         await Dialog.Card(this, AchievementName(Achievement.Collector), AchievementCard(Achievement.Collector), Strings.Get("Ach_CollectorMessage"));
     }
 
-    /// <summary>The text in the Mirror, Mirror badge: the scan's name equal to itself.</summary>
-    /// <param name="scanName">The drive letter or folder name.</param>
-    /// <returns>"C:=C:" for a short name, "=" alone for a long one.</returns>
-    internal static string MirrorBadgeText(string scanName) => scanName.Length <= 3 ? scanName + "=" + scanName : "=";
 
     /// <summary>An achievement as a card: an amber banner, a badge, the name and the hint. The one the dialogs and the list open.</summary>
     /// <param name="achievement">The achievement to show.</param>
@@ -174,7 +170,7 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>Shows the next queued unlock for seven seconds, or nothing when the queue is empty.</summary>
+    /// <summary>Shows the next queued unlock for seven seconds as a journal entry: "Just now" and the count over the name and the hint; nothing when the queue is empty.</summary>
     private void ShowNextToast()
     {
         if (_toastQueue.Count == 0)
@@ -182,7 +178,10 @@ public partial class MainWindow
             return;
         }
         Achievement achievement = _toastQueue.Dequeue();
-        ToastKicker.Text = Strings.Get("Dialog_AchievementUnlocked").ToUpper(System.Globalization.CultureInfo.CurrentCulture);
+        // Unlocks still waiting for their own toast are not counted yet, so several at once count up one by one.
+        int unlockedSoFar = Math.Max(1, Store.UnlockedAt.Count - _toastQueue.Count);
+        int total = Enum.GetValues<Achievement>().Length;
+        ToastWhen.Text = Strings.Get("Ach_JustNow") + " · " + Strings.Format("Ach_Count", unlockedSoFar, total);
         ToastName.Text = AchievementName(achievement);
         ToastHint.Text = AchievementHint(achievement);
         AchievementToast.IsVisible = true;

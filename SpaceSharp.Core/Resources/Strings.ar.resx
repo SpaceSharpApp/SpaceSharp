@@ -1322,8 +1322,6 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="Ach_HiddenHint" xml:space="preserve"><value>مقفل. طريقة الحصول عليه تبقى سرًا حتى تحصل عليه.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>فُتحت كل الإنجازات</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>كان هذا آخرها. لم يبقَ لدى التطبيق ما يوزعه، فمن الآن سيكتفي بعرض قرصك. حسنًا، شيء واحد: الإعدادات › المظهر فيها الآن سمة ذهبية.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>مرآتي، يا مرآتي</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>سألنا القرص عمّا تغيّر منذ نفسه. القرص، وهو قرص، لم يقل شيئًا.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>سباق سرعة</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>قُرئ محرك أقراص كامل من جدول الملفات في أقل من خمس ثوانٍ.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>الطريق الطويل</value></data>
@@ -1636,4 +1634,27 @@ pagefile.sys وswapfile.sys هما الذاكرة الافتراضية. يُضب
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>تثبيت مرة أخرى</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>الإصدار {0} مثبت</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>التحديث إلى {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>تقرير القرص (PDF)…</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>تقرير القرص</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>ملف PDF عن {0}، مُعدّ للطباعة أو لإرساله إلى غيرك. يُكتب دائمًا بالإنجليزية.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>الخريطة وأكبر العناصر</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>أنواع الملفات</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>عمر الملفات</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>أكبر الملفات</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>ما يمكن تنظيفه</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>التغييرات منذ الفحص المُقارَن</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>صفحة غلاف داكنة</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>الورق</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>حفظ PDF…</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>جارٍ كتابة التقرير…</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>تم حفظ التقرير في {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>فتح التقرير بعد حفظه</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>تم اختيار {0} من {1}</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>الأيقونات</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>أيقونات SpaceSharp الخاصة، أو أيقونات Lucide التي كان التطبيق يستخدمها من قبل.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>حب قديم</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>عدت إلى الأيقونات القديمة. لم تتغير.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>الآن</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>فتح السجل</value></data>
 </root>

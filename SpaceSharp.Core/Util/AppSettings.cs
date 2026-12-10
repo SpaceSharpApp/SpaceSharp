@@ -228,6 +228,24 @@ internal sealed class AppSettings
     public bool ExportSeparators { get; set; } = true;
     /// <summary>The most rows an export writes; 0 for all.</summary>
     public int ExportLimit { get; set; }
+    /// <summary>The Drive report window's last sections, as the flags enum's names.</summary>
+    public string ReportSections { get; set; } = "All";
+    /// <summary>True puts the dark cover page first in a drive report.</summary>
+    public bool ReportCover { get; set; } = true;
+    /// <summary>The drive report's paper: "A4" or "Letter".</summary>
+    public string ReportPaper { get; set; } = "A4";
+    /// <summary>True opens a drive report in the PC's PDF viewer once it is saved.</summary>
+    public bool ReportOpen { get; set; } = true;
+    /// <summary>The main window's width while it is not maximized, in the app's own units; 0 until the app has closed once with a size of its own.</summary>
+    public double WindowWidth { get; set; }
+    /// <summary>The main window's height while it is not maximized; 0 like <see cref="WindowWidth"/>.</summary>
+    public double WindowHeight { get; set; }
+    /// <summary>The main window's left edge while it is not maximized, in screen pixels.</summary>
+    public int WindowX { get; set; }
+    /// <summary>The main window's top edge while it is not maximized, in screen pixels.</summary>
+    public int WindowY { get; set; }
+    /// <summary>True when the main window was maximized as the app closed.</summary>
+    public bool WindowMaximized { get; set; }
     /// <summary>True draws each file's icon in the Modern map style and in Inspect; false leaves the icons out everywhere.</summary>
     public bool FileIcons { get; set; } = true;
     /// <summary>True writes sizes on the map as exact bytes ("534,312 bytes") instead of rounded units.</summary>
@@ -278,6 +296,8 @@ internal sealed class AppSettings
     public int TextScale { get; set; } = 100;
     /// <summary>The font the interface is set in: "Default" for Inter, "Atkinson" for Atkinson Hyperlegible; anything else counts as "Default".</summary>
     public string ReadingFont { get; set; } = "Default";
+    /// <summary>The icons the interface is drawn with: "SpaceSharp" for the app's own set, "Lucide" for the Lucide icons; anything else counts as "SpaceSharp".</summary>
+    public string IconSet { get; set; } = FacetIcons.SetName;
     /// <summary>True leaves out movement that is only for show: the zoom between folders and the flash on a selection.</summary>
     public bool ReduceMotion
     {
@@ -371,6 +391,7 @@ internal sealed class AppSettings
         InsightsOpenRow = defaults.InsightsOpenRow;
         TextScale = defaults.TextScale;
         ReadingFont = defaults.ReadingFont;
+        IconSet = defaults.IconSet;
         ReduceMotion = defaults.ReduceMotion;
         HighContrast = defaults.HighContrast;
         ColorVision = defaults.ColorVision;

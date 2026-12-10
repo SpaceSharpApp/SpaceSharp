@@ -323,8 +323,8 @@ public partial class MainWindow
     /// <returns>The panel, ready to add to the recent list.</returns>
     private Control FeaturedScan(RecentScan scan)
     {
-        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 26 };
-        Grid ring = ScanTile(scan, 104);
+        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = FeaturedSpacing };
+        Grid ring = ScanTile(scan, FeaturedTile);
         ToolTip.SetTip(ring, scan.Info.RootPath);
         grid.Children.Add(ring);
 
@@ -343,7 +343,7 @@ public partial class MainWindow
         text.Children.Add(name);
         text.Children.Add(new TextBlock
         {
-            Text = Strings.Format("Start_ScannedSize", SizeFormatter.Format(scan.Info.Bytes)) + " · " + Usage(scan),
+            Text = WholeFacts(Strings.Format("Start_ScannedSize", SizeFormatter.Format(scan.Info.Bytes)) + FactSeparator + Usage(scan)),
             FontSize = FontSizes.Lead,
             Margin = new Thickness(0, 4, 0, 0),
             TextWrapping = TextWrapping.Wrap,
@@ -365,8 +365,9 @@ public partial class MainWindow
 
         grid.Children.Add(text);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(26, 0, 0, 0) };
-        Grid.SetColumn(buttons, 2);
+        // A wrap panel, so in a narrow window the buttons go onto a second line instead of running out of the panel.
+        var buttons = new WrapPanel { Orientation = Orientation.Horizontal, ItemSpacing = 10, LineSpacing = 8, VerticalAlignment = VerticalAlignment.Center };
+        PlaceFeaturedButtons(buttons, beside: true);
         var openButton = new Button
         {
             Content = Icons.WithText("Treemap", Strings.Get("Start_OpenTheMap")),
@@ -390,9 +391,46 @@ public partial class MainWindow
             DockPanel.SetDock(strip, Dock.Bottom);
             body.Children.Add(strip);
         }
-        body.Children.Add(new Border { Child = grid, Padding = new Thickness(28, 22) });
-        return new Border { Child = body, Classes = { "start-panel" }, ContextMenu = ScanMenu(scan) };
+        body.Children.Add(new Border { Child = grid, Padding = new Thickness(FeaturedPadding, 22) });
+        var panel = new Border { Child = body, Classes = { "start-panel" }, ContextMenu = ScanMenu(scan) };
+        // The buttons stand beside the text while the text keeps room for its line of facts, and under it when the window is narrower.
+        panel.SizeChanged += (_, e) =>
+        {
+            double buttonsWidth = buttons.Children.Sum(button => button.DesiredSize.Width) + Math.Max(0, buttons.Children.Count - 1) * buttons.ItemSpacing;
+            double textRoom = e.NewSize.Width - 2 * FeaturedPadding - FeaturedTile - 3 * FeaturedSpacing - buttonsWidth;
+            PlaceFeaturedButtons(buttons, beside: textRoom >= FeaturedTextRoom);
+        };
+        return panel;
     }
+
+    /// <summary>The side of the featured scan's cube tile.</summary>
+    private const double FeaturedTile = 104;
+    /// <summary>The space between the featured scan's tile, text and buttons.</summary>
+    private const double FeaturedSpacing = 26;
+    /// <summary>The featured panel's padding at its left and right.</summary>
+    private const double FeaturedPadding = 28;
+    /// <summary>The width the featured scan's text needs for its line of facts; with less, the buttons move under the text.</summary>
+    private const double FeaturedTextRoom = 310;
+    /// <summary>What stands between two facts on one line.</summary>
+    private const string FactSeparator = " · ";
+
+    /// <summary>Puts the featured scan's buttons beside its text or on a row of their own under it.</summary>
+    /// <param name="buttons">The buttons' panel, a child of the featured scan's grid.</param>
+    /// <param name="beside">True for the third column, centered on the text; false for a second row across the whole panel.</param>
+    private static void PlaceFeaturedButtons(WrapPanel buttons, bool beside)
+    {
+        Grid.SetRow(buttons, beside ? 0 : 1);
+        Grid.SetColumn(buttons, beside ? 2 : 0);
+        Grid.SetColumnSpan(buttons, beside ? 1 : 3);
+        buttons.Margin = beside ? new Thickness(FeaturedSpacing, 0, 0, 0) : new Thickness(0, 18, 0, 0);
+    }
+
+    /// <summary>Keeps each fact of a line on one line: the line may break between two facts and never inside one, so "59.56 GB free"
+    /// is not left with "GB free" alone on a second line.</summary>
+    /// <param name="facts">Facts joined by <see cref="FactSeparator"/>.</param>
+    /// <returns>The same text with the spaces inside each fact made non-breaking.</returns>
+    private static string WholeFacts(string facts) =>
+        string.Join(FactSeparator, facts.Split(FactSeparator).Select(fact => fact.Replace(' ', '\u00A0')));
 
     /// <summary>The panel's foot: the drive's largest top-level items as one strip, left to right by size, from the header when the save stored
     /// them, otherwise from the file in the background.</summary>

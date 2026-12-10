@@ -38,14 +38,14 @@ public static class AchievementMap
     /// <returns>Its group; every achievement has exactly one.</returns>
     public static AchievementGroup GroupOf(Achievement achievement) => achievement switch
     {
-        Achievement.MirrorMirror or Achievement.BreathingRoom or Achievement.SpringCleaning or Achievement.NothingHappened
+        Achievement.BreathingRoom or Achievement.SpringCleaning or Achievement.NothingHappened
             or Achievement.PlotTwist or Achievement.Archaeologist => AchievementGroup.BetweenScans,
         Achievement.Speedrun or Achievement.LongWayRound or Achievement.NightShift or Achievement.TerabyteClub
             or Achievement.Regular or Achievement.FullHouse => AchievementGroup.Scanning,
         Achievement.Encyclopedia or Achievement.DeepDive or Achievement.Hoarder or Achievement.Whale
             or Achievement.HallOfMirrors or Achievement.Dust or Achievement.Twins => AchievementGroup.Finds,
         Achievement.Tidy or Achievement.SecondThoughts or Achievement.Housekeeper => AchievementGroup.CleaningUp,
-        Achievement.Tourist or Achievement.Polyglot or Achievement.Painter => AchievementGroup.AroundTheApp,
+        Achievement.Tourist or Achievement.Polyglot or Achievement.Painter or Achievement.OldFlame => AchievementGroup.AroundTheApp,
         Achievement.Collector => AchievementGroup.Last,
         _ => throw new ArgumentOutOfRangeException(nameof(achievement), achievement, "An achievement without a group.")
     };

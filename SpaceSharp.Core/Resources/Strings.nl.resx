@@ -1321,8 +1321,6 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Vergrendeld. Hoe je hem verdient blijft geheim tot je hem hebt.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>Alle prestaties ontgrendeld</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>Dat waren ze allemaal. De app heeft niets meer uit te delen, dus vanaf nu laat hij u gewoon uw schijf zien. Nou ja, één ding: Instellingen › Uiterlijk heeft nu een Goud-thema.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Spiegeltje, spiegeltje</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Vroeg de schijf wat er sinds zichzelf was veranderd. De schijf, schijf zijnde, zei niets.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Speedrun</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>Een hele schijf in minder dan vijf seconden uit de bestandstabel gelezen.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>De lange weg</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys en swapfile.sys zijn virtueel geheugen. Hun grootte wordt ingesteld
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Opnieuw installeren</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>Versie {0} is geïnstalleerd</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>Bijwerken naar {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Schijfrapport (PDF) …</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Schijfrapport</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>Een pdf over {0}, gemaakt om af te drukken of door te geven. Het is altijd in het Engels geschreven.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Kaart en grootste items</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>Bestandstypen</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Leeftijd van de bestanden</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>Grootste bestanden</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>Wat kan worden opgeruimd</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Wijzigingen sinds de vergeleken scan</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Notities</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Donker voorblad</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Papier</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>Pdf opslaan …</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>Rapport wordt geschreven …</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Rapport opgeslagen in {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Rapport openen na het opslaan</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{0} van {1} gekozen</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Pictogrammen</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>De eigen pictogrammen van SpaceSharp, of de Lucide-pictogrammen die de app eerder gebruikte.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Oude liefde</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Terug naar de oude pictogrammen. Ze waren niet veranderd.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Zojuist</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Journaal openen</value></data>
 </root>

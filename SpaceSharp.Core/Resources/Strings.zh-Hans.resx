@@ -1321,8 +1321,6 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="Ach_HiddenHint" xml:space="preserve"><value>未解锁。怎么拿到它，拿到之前是个秘密。</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>全部成就已解锁</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>这就是全部了。应用没有什么可以再发的了，从现在起它只会给你看你的磁盘。好吧，还有一件事：设置 › 外观 现在有了金色主题。</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>魔镜魔镜</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>问驱动器自它自己以来有什么变化。驱动器毕竟是驱动器，什么也没说。</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>速通</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>不到五秒就从文件表读完了整个驱动器。</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>绕远路</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys 和 swapfile.sys 是虚拟内存。它们的大小在“系统 › 
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>重新安装</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>已安装版本 {0}</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>更新到 {0}</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>驱动器报告 (PDF)…</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>驱动器报告</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>关于 {0} 的 PDF，便于打印或转交他人。报告始终以英文书写。</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>地图和最大的项目</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>文件类型</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>文件的新旧</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>最大的文件</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>可以清理的内容</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>自对比扫描以来的变化</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>深色封面</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>纸张</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>保存 PDF…</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>正在写入报告…</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>报告已保存到 {0}</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>保存后打开报告</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>已选 {0}/{1}</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>图标</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>SpaceSharp 自己的图标，或应用之前使用的 Lucide 图标。</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>旧情</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>换回了旧图标。它们一点没变。</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>刚刚</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>打开记录</value></data>
 </root>

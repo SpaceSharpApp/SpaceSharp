@@ -1321,8 +1321,6 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="Ach_HiddenHint" xml:space="preserve"><value>Kilitli. Nasıl kazanıldığı, kazanana kadar sır olarak kalır.</value></data>
   <data name="Ach_AllUnlocked" xml:space="preserve"><value>Tüm başarımlar açıldı</value></data>
   <data name="Ach_CollectorMessage" xml:space="preserve"><value>Hepsi buydu. Uygulamanın dağıtacak bir şeyi kalmadı, bundan sonra size yalnızca diskinizi gösterecek. Şey, bir şey var: Ayarlar › Görünüm'de artık bir Altın teması var.</value></data>
-  <data name="Ach_MirrorMirror_Name" xml:space="preserve"><value>Ayna, ayna</value></data>
-  <data name="Ach_MirrorMirror_Hint" xml:space="preserve"><value>Sürücüye kendisinden bu yana nelerin değiştiği soruldu. Sürücü, bir sürücü olarak, hiçbir şey söylemedi.</value></data>
   <data name="Ach_Speedrun_Name" xml:space="preserve"><value>Speedrun</value></data>
   <data name="Ach_Speedrun_Hint" xml:space="preserve"><value>Bir sürücünün tamamı dosya tablosundan beş saniyeden kısa sürede okundu.</value></data>
   <data name="Ach_LongWayRound_Name" xml:space="preserve"><value>Uzun yol</value></data>
@@ -1635,4 +1633,27 @@ pagefile.sys ve swapfile.sys sanal bellektir. Boyutları Sistem › Gelişmiş s
   <data name="VsCode_InstallAgain" xml:space="preserve"><value>Yeniden yükle</value></data>
   <data name="VsCode_Older" xml:space="preserve"><value>{0} sürümü yüklü</value></data>
   <data name="VsCode_Update" xml:space="preserve"><value>{0} sürümüne güncelle</value></data>
+  <data name="Menu_Report" xml:space="preserve"><value>Sürücü raporu (PDF)…</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Sürücü raporu</value></data>
+  <data name="Report_Sub" xml:space="preserve"><value>{0} hakkında, yazdırılmak veya başkasına iletilmek üzere hazırlanan bir PDF. Her zaman İngilizce yazılır.</value></data>
+  <data name="Report_Section_Items" xml:space="preserve"><value>Harita ve en büyük öğeler</value></data>
+  <data name="Report_Section_Types" xml:space="preserve"><value>Dosya türleri</value></data>
+  <data name="Report_Section_Ages" xml:space="preserve"><value>Dosyaların yaşı</value></data>
+  <data name="Report_Section_LargestFiles" xml:space="preserve"><value>En büyük dosyalar</value></data>
+  <data name="Report_Section_Cleanup" xml:space="preserve"><value>Neler temizlenebilir</value></data>
+  <data name="Report_Section_Changes" xml:space="preserve"><value>Karşılaştırılan taramadan bu yana değişiklikler</value></data>
+  <data name="Report_Section_Notes" xml:space="preserve"><value>Notlar</value></data>
+  <data name="Report_Cover" xml:space="preserve"><value>Koyu kapak sayfası</value></data>
+  <data name="Report_Paper" xml:space="preserve"><value>Kağıt</value></data>
+  <data name="Report_Save" xml:space="preserve"><value>PDF'yi kaydet…</value></data>
+  <data name="Report_Saving" xml:space="preserve"><value>Rapor yazılıyor…</value></data>
+  <data name="Status_ReportSaved" xml:space="preserve"><value>Rapor {0} konumuna kaydedildi</value></data>
+  <data name="Report_Open" xml:space="preserve"><value>Kaydedildiğinde raporu aç</value></data>
+  <data name="Report_Chosen" xml:space="preserve"><value>{0}/{1} seçildi</value></data>
+  <data name="Settings_Icons" xml:space="preserve"><value>Simgeler</value></data>
+  <data name="Settings_Icons_Desc" xml:space="preserve"><value>SpaceSharp'ın kendi simgeleri veya uygulamanın daha önce kullandığı Lucide simgeleri.</value></data>
+  <data name="Ach_OldFlame_Name" xml:space="preserve"><value>Eski aşk</value></data>
+  <data name="Ach_OldFlame_Hint" xml:space="preserve"><value>Eski simgelere dönüldü. Hiç değişmemişler.</value></data>
+  <data name="Ach_JustNow" xml:space="preserve"><value>Az önce</value></data>
+  <data name="Ach_OpenJournal" xml:space="preserve"><value>Günlüğü aç</value></data>
 </root>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 24 24">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #f5b82e;
+      }
+
+      .st1 {
+        stroke-linecap: square;
+      }
+
+      .st1, .st2 {
+        stroke: #e6edf3;
+      }
+
+      .st1, .st2, .st3 {
+        fill: none;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+
+      .st2, .st3 {
+        stroke-linecap: round;
+      }
+
+      .st3 {
+        stroke: #8b949e;
+      }
+    </style>
+  </defs>
+  <path id="amber-1" class="st0" d="M14,2l6,6h-6V2Z"/>
+  <path id="gray-2" class="st3" d="M8.5,12.5h5"/>
+  <path id="gray-3" class="st3" d="M8.5,16h3.5"/>
+  <path id="main-4" class="st1" d="M19,10.06v-1.06"/>
+  <path id="main-41" data-name="main-4" class="st2" d="M10.76,3h-4.26c-.83,0-1.5.67-1.5,1.5v15c0,.83.67,1.5,1.5,1.5h11c.83,0,1.5-.67,1.5-1.5v-9.44"/>
+  <path id="main-42" data-name="main-4" class="st1" d="M13,3h-2.24"/>
+</svg>

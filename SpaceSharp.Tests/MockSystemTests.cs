@@ -235,7 +235,7 @@ public class MockSystemTests
         Assert.Equal(4, store.UnlockedAt.Count);
         Assert.True(store.IsUnlocked(Achievement.Speedrun));
         Assert.False(store.IsUnlocked(Achievement.Collector));
-        Assert.False(store.IsUnlocked(Achievement.MirrorMirror));
+        Assert.False(store.IsUnlocked(Achievement.Whale));
     }
 
     [Fact]
